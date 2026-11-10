@@ -1,12 +1,12 @@
 {
     "bedrock": {
-        "supported": "26.0-26.45",
+        "supported": "26.30-26.63",
         "latest": {
-            "id": 2169,
-            "name": "26.45"
+            "id": 2225,
+            "name": "26.63"
         }
     },
     "java": {
-        "supported": "26.2"
+        "supported": "26.3"
     }
 }
