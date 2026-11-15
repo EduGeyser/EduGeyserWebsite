@@ -1,8 +1,8 @@
 # EduGeyser Website
 
-This is the EduGeyser documentation website, built using [Docusaurus 3](https://docusaurus.io/).
+The website of [EduGeyser](https://github.com/EduGeyser/EduGeyser), online at [edugeyser.org](https://edugeyser.org). It is built with [Docusaurus 3](https://docusaurus.io/).
 
-This repository is a fork of the original Geyser website adapted for **EduGeyser**. Documentation, examples, links, and development references should target the EduGeyser project instead of upstream GeyserMC.
+This repository is a fork of [GeyserMC/GeyserWebsite](https://github.com/GeyserMC/GeyserWebsite). The homepage, the download page and the Education pages in the wiki are EduGeyser's own. Most other wiki pages come from upstream and describe Geyser, which EduGeyser is built on.
 
 ## Contributing
 
@@ -13,8 +13,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
 - [`blog/`](/blog/): Blog markdown files
 - [`wiki/`](/wiki/): Wiki markdown files
     - [`api/`](/wiki/api/): REST API documentation
-    - [`floodgate/`](/wiki/floodgate/): EduFloodgate documentation
-    - [`geyser/`](/wiki/geyser/): EduGeyser documentation
+    - [`floodgate/`](/wiki/floodgate/): Floodgate and EduFloodgate documentation
+    - [`geyser/`](/wiki/geyser/): Geyser and EduGeyser documentation
+        - [`education/`](/wiki/geyser/education/): Education documentation
     - [`other/`](/wiki/other/): Other projects documentation
 - [`i18n/`](/i18n/): Translations for the website
 - [`openapi/`](/openapi/): OpenAPI specification files used to generate REST API documentation
@@ -23,6 +24,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
     - [`css/`](/src/css/): Styles
     - [`data/`](/src/data/): Data files, such as hosting providers and supported Minecraft versions
     - [`pages/`](/src/pages/): Pages of the website
+    - [`plugins/`](/src/plugins/): Docusaurus plugins of this site
     - [`renderer/`](/src/renderer/): Renderer for thumbnails
     - [`theme/`](/src/theme/): Overrides to the base Docusaurus theme, such as Font Awesome icons
     - [`types/`](/src/types/): TypeScript types
@@ -36,27 +38,26 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
 
 ## API Documentation Generation
 
-The REST API documentation is generated from the OpenAPI specifications in `openapi/` using the Docusaurus OpenAPI Docs plugin. The generated documentation should be regenerated when its source specifications change.
-
-With the project's Yarn scripts, run:
-
-```sh
-yarn gen-all
-```
-
-To clean the generated API documentation before regenerating it, run:
+The REST API pages in `wiki/api/` are generated from the OpenAPI files in `openapi/`. Regenerate them when those files change:
 
 ```sh
 yarn re-gen
 ```
 
-The individual scripts are also available: `gen-api-docs`, `clean-api-docs`, `gen-api-docs:version`, and `clean-api-docs:version`. The `gen-all` and `re-gen` scripts include the versioned API documentation tasks defined in `package.json`.
+`yarn re-gen` deletes the generated pages (`yarn clean-all`) and creates them again (`yarn gen-all`).
 
 ## Quick Start
 
-The project requires Node.js 22 or later and uses Yarn 4. Clone the repository, install dependencies, and start the local development server:
+You need Node.js 22 or later. Yarn 4 runs through [Corepack](https://github.com/nodejs/corepack). Node.js 25 and later do not include Corepack, so install it first on those versions:
 
 ```sh
+npm install --global corepack
+```
+
+Then enable Corepack, clone the repository, install the dependencies and start the development server:
+
+```sh
+corepack enable
 git clone https://github.com/EduGeyser/EduGeyserWebsite
 cd EduGeyserWebsite
 yarn
@@ -70,4 +71,4 @@ yarn build
 yarn serve
 ```
 
-The development server reflects most changes automatically. The production build is useful for catching build-time errors and broken links before submitting changes.
+The production build finds broken links, which the development server does not. If the build runs out of memory, set `NODE_OPTIONS=--max-old-space-size=8192`, as the deploy workflow does.
