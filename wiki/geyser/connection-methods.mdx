@@ -9,7 +9,7 @@ Bedrock Edition players connect with the server's address instead, see [Setup](/
 
 ## Connection ID
 
-The default method. The ID works for players from every organization, is generated on the first start, and stays the same across restarts. EduGeyser prints it to the console on every start:
+The default method. The ID works for players from every organization and is generated on the first start. It is permanent: it stays the same for as long as you do not change or delete the [file that stores it](#changing-the-id). EduGeyser prints it to the console on every start:
 
 ```
 [Nethernet] Listening on connection ID: 1234567890123456785daffd38c5bbac52ba313d53d9354b58
@@ -39,6 +39,8 @@ connection-id: "123456789012345678"
 
 Generated numbers are 18 digits; edited values may be 10 to 18 digits. Delete the file to generate a fresh one, which regenerates both halves.
 
+A new connection ID also replaces every join code: the old codes and share links stop working.
+
 :::caution
 Keep the number random. Predictable values invite collisions with other servers worldwide.
 :::
@@ -46,6 +48,10 @@ Keep the number random. Predictable values invite collisions with other servers 
 ## Join Codes (optional)
 
 Join codes let players connect by entering symbols on Education Edition's join code screen, or with one click through a share link. Each code is tied to one organization: it only works for players in the same Microsoft tenant as the account that created it.
+
+:::caution
+Join codes are not permanent. See [When join codes change](#when-join-codes-change). If players need something that never changes, give them the [connection ID](#connection-id).
+:::
 
 ### Quick start
 
@@ -79,9 +85,19 @@ Configure and enforce player limits in the backend server software. Discovery re
 | `/edu joincode add` | Create a join code for a new tenant |
 | `/edu joincode remove <number>` | Remove a join code by its index |
 
+### When join codes change
+
+A join code and its share link change when one of these happens:
+
+* The server was offline for more than a few hours.
+* The same code has been in use for more than 10 days.
+
+EduGeyser then creates a new code and share link by itself, without a new sign in. Run `/edu joincode` to see them, and give them to your players again.
+
+A shorter restart does not change the code: EduGeyser restores it when it starts.
+
 ### Notes
 
-* Join codes and share links are restored across restarts while their saved registration remains active; expired registrations are replaced automatically
 * Codes stay alive through a heartbeat while the server is running
 * No Global Admin access is needed, any education account works
 
