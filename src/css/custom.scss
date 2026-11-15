@@ -269,6 +269,21 @@ html[data-theme='dark'] {
     font-family: var(--ifm-font-family-monospace);
 }
 
+.release-mirror {
+    margin-top: 8px;
+}
+
+// Release notes can be long, so they scroll inside their column
+.release-notes {
+    max-height: 420px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+
+    h1, h2, h3 {
+        font-size: 1.1rem;
+    }
+}
+
 .host-select select {
     font-family: var(--ifm-font-family-base);
     vertical-align: middle;

@@ -14,6 +14,8 @@ import ViaProxyIcon from '@site/static/img/icons/viaproxy.png';
 import StandaloneIcon from '@site/static/img/icons/geyser.png';
 import PlatformIcon from '@site/src/components/PlatformIcon';
 import { ProjectDownload } from '@site/src/components/ProjectDownload';
+import { ReleaseDownload } from '@site/src/components/ReleaseDownload';
+import { Versions } from '@site/src/components/Versions';
 import { Collapsibles, Collapsible } from '@site/src/components/Collapsibles';
 import Layout from '@theme/Layout';
 import Translate from '@docusaurus/Translate';
@@ -28,45 +30,36 @@ const DownloadPage: React.FC = () => (
 
         <Tabs queryString="project">
             <TabItem value="geyser" label="EduGeyser" default>
-                <ProjectDownload
-                    projectId="geyser"
-                    description={<Translate id='pages.download.description.geyser'>A bridge/proxy allowing you to connect to Minecraft: Java Edition servers with Minecraft: Bedrock Edition.</Translate>}
+                <ReleaseDownload
+                    repository="EduGeyser/EduGeyser"
+                    mirror="SendableMetatype/EduGeyser"
+                    description={<Translate id='pages.download.description.geyser'>A bridge/proxy allowing Minecraft: Education Edition and Bedrock Edition clients to connect to Minecraft: Java Edition servers.</Translate>}
                     setup="/wiki/geyser/setup"
-                    downloadUrl="https://github.com/EduGeyser/EduGeyser/releases"
-                    downloadsInfo={{
-                        bungeecord: <PlatformIcon svg={WaterfallBungeeCordIcon} text="BungeeCord" />,
-                        fabric: <PlatformIcon img={FabricIcon} text="Fabric" />,
-                        neoforge: <PlatformIcon img={NeoForgeIcon} text="NeoForge" />,
-                        spigot: <PlatformIcon img={PaperSpigotIcon} text="Spigot/Paper" />,
-                        standalone: <PlatformIcon img={StandaloneIcon} text="Standalone" />,
-                        velocity: <PlatformIcon img={VelocityIcon} text="Velocity" />,
-                        viaproxy: <PlatformIcon img={ViaProxyIcon} text="ViaProxy" />,
-                    }}
+                    versions={`Java ${Versions.java()} · Bedrock ${Versions.bedrock()}`}
+                    files={[
+                        { label: <PlatformIcon svg={WaterfallBungeeCordIcon} text="BungeeCord" />, file: 'EduGeyser-BungeeCord.jar' },
+                        { label: <PlatformIcon img={FabricIcon} text="Fabric" />, file: 'EduGeyser-Fabric.jar' },
+                        { label: <PlatformIcon img={NeoForgeIcon} text="NeoForge" />, file: 'EduGeyser-NeoForge.jar' },
+                        { label: <PlatformIcon img={PaperSpigotIcon} text="Spigot/Paper" />, file: 'EduGeyser-Spigot.jar' },
+                        { label: <PlatformIcon img={StandaloneIcon} text="Standalone" />, file: 'EduGeyser-Standalone.jar' },
+                        { label: <PlatformIcon img={VelocityIcon} text="Velocity" />, file: 'EduGeyser-Velocity.jar' },
+                        { label: <PlatformIcon img={ViaProxyIcon} text="ViaProxy" />, file: 'EduGeyser-ViaProxy.jar' },
+                    ]}
                 />
             </TabItem>
             <TabItem value="floodgate" label="EduFloodgate">
-                <ProjectDownload
-                    projectId="floodgate"
-                    description={<Translate id='pages.download.description.floodgate'>Hybrid mode plugin to allow for connections from Geyser to join online mode servers.</Translate>}
+                <ReleaseDownload
+                    repository="EduGeyser/EduFloodgate"
+                    mirror="SendableMetatype/EduFloodgate"
+                    description={<Translate id='pages.download.description.floodgate'>Hybrid mode plugin that lets EduGeyser players join online mode servers without a Java Edition account.</Translate>}
                     setup="/wiki/floodgate/setup"
-                    downloadUrl="https://github.com/EduGeyser/EduFloodgate/releases"
-                    downloadsInfo={{
-                        bungee: <PlatformIcon svg={WaterfallBungeeCordIcon} text="BungeeCord" />,
-                        spigot: <PlatformIcon img={PaperSpigotIcon} text="Spigot/Paper" />,
-                        velocity: <PlatformIcon img={VelocityIcon} text="Velocity" />,
-                        fabric: <PlatformIcon img={FabricIcon} text="Fabric" />,
-                        neoforge: <PlatformIcon img={NeoForgeIcon} text="NeoForge" />
-                    }}
-                    additionalDownloads={{
-                        fabric: {
-                            url: "https://github.com/EduGeyser/EduFloodgate-Modded/releases",
-                            file: "edufloodgate-fabric.jar"
-                        },
-                        neoforge: {
-                            url: "https://github.com/EduGeyser/EduFloodgate-Modded/releases",
-                            file: "edufloodgate-neoforge.jar"
-                        }
-                    }}
+                    files={[
+                        { label: <PlatformIcon svg={WaterfallBungeeCordIcon} text="BungeeCord" />, file: 'edufloodgate-bungee.jar' },
+                        { label: <PlatformIcon img={PaperSpigotIcon} text="Spigot/Paper" />, file: 'edufloodgate-spigot.jar' },
+                        { label: <PlatformIcon img={VelocityIcon} text="Velocity" />, file: 'edufloodgate-velocity.jar' },
+                        { label: <PlatformIcon img={FabricIcon} text="Fabric" />, file: 'edufloodgate-fabric.jar', repository: 'EduGeyser/EduFloodgate-Modded' },
+                        { label: <PlatformIcon img={NeoForgeIcon} text="NeoForge" />, file: 'edufloodgate-neoforge.jar', repository: 'EduGeyser/EduFloodgate-Modded' },
+                    ]}
                 />
             </TabItem>
             <TabItem value="other-projects" label="Other Projects">
