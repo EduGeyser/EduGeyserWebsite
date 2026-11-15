@@ -1,11 +1,19 @@
 {
-    "extends": "@docusaurus/tsconfig",
+    // Repeats the options of @docusaurus/tsconfig instead of extending it:
+    // that config sets "baseUrl", which TypeScript 7 removed.
     "compilerOptions": {
+        "allowJs": true,
+        "esModuleInterop": true,
+        "jsx": "preserve",
         "lib": ["DOM", "DOM.Iterable", "ESNext"],
         "target": "ESNext",
-        "ignoreDeprecations": "6.0",
-        "baseUrl": ".",
-        "esModuleInterop": true
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "noEmit": true,
+        "paths": {
+            "@site/*": ["./*"]
+        },
+        "skipLibCheck": true
     },
     "exclude": [
         "**/node_modules",

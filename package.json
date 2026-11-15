@@ -48,12 +48,11 @@
     },
     "devDependencies": {
         "@docusaurus/module-type-aliases": "3.10.2",
-        "@docusaurus/tsconfig": "3.10.2",
         "@docusaurus/types": "3.10.2",
         "@types/adm-zip": "0.6.0",
         "docusaurus-plugin-sass": "0.2.7",
         "sass": "1.108.1",
-        "typescript": "6.0.3"
+        "typescript": "7.0.2"
     },
     "browserslist": {
         "production": [
