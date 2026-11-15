@@ -253,7 +253,7 @@ const buildConfig = (provider: HostingProvider, selfHost: boolean) => {
         lines.push(`  webrtc-port: ${portValue(udp, 'UDP_PORT')}`);
     }
 
-    lines.push('  transport: nethernet');
+    // EduGeyser has no `transport` option: it serves Bedrock players over NetherNet only
 
     // Built-in signaling is the default, so the signaling section only needs changes for hosts that confirmed something else.
     // Sharing the Java server's port always ends up on external signaling, so say so instead of relying on Geyser's fallback.
@@ -281,9 +281,6 @@ const ConfigSnippet = ({ provider, configLocation, selfHost }: { provider: Hosti
     const others = notes.filter(note => !note.placeholder);
     return (
         <>
-            <p className={styles.transportExplainer}>
-                <MDXTranslatable.setup.transport_nethernet_explainer />
-            </p>
             <CodeBlock language="yaml" title={configLocation}>{yaml}</CodeBlock>
             {placeholders.length > 0 && (
                 <table className={styles.placeholders}>

@@ -23,7 +23,7 @@ export const MDXTranslatable = {
         standalone: () => <Translate id="mdx.setup.standalone">Standalone</Translate>,
 
         checking_server_version: () => <Translate id="mdx.setup.checking_server_version">Checking your server version</Translate>,
-        installing_geyser: () => <Translate id="mdx.setup.installing_geyser">Installing Geyser</Translate>,
+        installing_geyser: () => <Translate id="mdx.setup.installing_geyser">Installing EduGeyser</Translate>,
         download_jar: ({ jarName }: { jarName: string }) => (
             <Translate id="mdx.setup.download_jar" values={{
                 jarName: <Link to='/download'><InlineCode>{jarName}</InlineCode></Link>
@@ -62,12 +62,12 @@ export const MDXTranslatable = {
         ),
         version_step_proxy: () => (
             <Translate id="mdx.setup.version_step_proxy" values={{ version: Versions.java() }}>
-                {"All servers on the network must accept {version} Java clients, as Geyser imitates one."}
+                {"All servers on the network must accept {version} Java clients, as EduGeyser imitates one."}
             </Translate>
         ),
         proxy_install_only: ({ proxy }: { proxy: string }) => (
             <Translate id="mdx.setup.proxy_install_only" values={{ proxy }}>
-                {"Install Geyser only on the {proxy} server! You can install Floodgate on all servers for better skin support and network-wide Floodgate API availability for other plugins."}
+                {"Install EduGeyser only on the {proxy} server! You can install EduFloodgate on all servers for better skin support and network-wide Floodgate API availability for other plugins."}
             </Translate>
         ),
         modded_requirements: ({ jarName }: { jarName: string }) => (
@@ -83,17 +83,17 @@ export const MDXTranslatable = {
         // Self-hosted guides
         self_port_choice: ({ platform }: { platform: string }) => (
             <Translate id="mdx.setup.self_port_choice" values={{ platform }}>
-                {"Since you are self-hosting, you can choose the port freely; the default is 19132. Geyser uses it over both TCP and UDP, so it cannot be the port of the {platform} server."}
+                {"Since you are self-hosting, you can choose the port freely; the default is 19132. EduGeyser uses it over both TCP and UDP, so it cannot be the port of the {platform} server."}
             </Translate>
         ),
         self_port_choice_standalone: () => (
             <Translate id="mdx.setup.self_port_choice_standalone">
-                Since you are self-hosting, you can choose the port freely; the default is 19132. Geyser uses it over both TCP and UDP.
+                Since you are self-hosting, you can choose the port freely; the default is 19132. EduGeyser uses it over both TCP and UDP.
             </Translate>
         ),
         self_port_sharing: () => (
             <Translate id="mdx.setup.self_port_sharing" values={{ important: bold(<Translate id="mdx.setup.self_port_sharing.important">Important</Translate>) }}>
-                {"{important}: No other program can use the Geyser port, over either protocol. This includes programs that use UDP, such as voice chat mods or Query, and programs that use TCP, such as another server, a web map, or a website."}
+                {"{important}: No other program can use the EduGeyser port, over either protocol. This includes programs that use UDP, such as voice chat mods or Query, and programs that use TCP, such as another server, a web map, or a website."}
             </Translate>
         ),
         connect_local_title: () => <Translate id="mdx.setup.connect_local_title">Connecting from the same network</Translate>,
@@ -110,12 +110,12 @@ export const MDXTranslatable = {
         connect_remote_title: () => <Translate id="mdx.setup.connect_remote_title">Connecting from a different network</Translate>,
         connect_remote: () => (
             <Translate id="mdx.setup.connect_remote">
-                To let players from outside your network join, you need to make the Geyser port reachable from the internet.
+                To let players from outside your network join, you need to make the EduGeyser port reachable from the internet.
             </Translate>
         ),
         connect_tcp_udp: () => (
             <Translate id="mdx.setup.connect_tcp_udp">
-                {"The Geyser port has to be forwarded for both TCP and UDP. Before NetherNet, forwarding UDP was enough. Now, players use TCP to find your server and UDP to play on it, so without TCP your server will not show up."}
+                {"The EduGeyser port has to be forwarded for both TCP and UDP. Players use TCP to find your server and UDP to play on it, so without TCP your server will not show up."}
             </Translate>
         ),
         connect_options: () => <Translate id="mdx.setup.connect_options">You have two options:</Translate>,
@@ -124,7 +124,7 @@ export const MDXTranslatable = {
                 portForwarding: bold(<Translate id="mdx.setup.connect_port_forwarding.title">Port forwarding</Translate>),
                 guide: <Link to='/wiki/geyser/port-forwarding'><Translate id="mdx.setup.connect_port_forwarding.guide">Port forwarding</Translate></Link>
             }}>
-                {"{portForwarding}: open the Geyser port (e.g. 19132) for both TCP and UDP in your router and in your firewall. Players then connect with your public IPv4 address and the port. For detailed steps, see {guide}."}
+                {"{portForwarding}: open the EduGeyser port (e.g. 19132) for both TCP and UDP in your router and in your firewall. Players then connect with your public IPv4 address and the port. For detailed steps, see {guide}."}
             </Translate>
         ),
         connect_playit: () => (
@@ -135,18 +135,17 @@ export const MDXTranslatable = {
                 {"{playit}: if you cannot open a port, or do not want to expose your home IP address, playit.gg can create a tunnel for you. See {guide}. Ngrok does not work, since it does not support UDP."}
             </Translate>
         ),
-        https_step_title: () => <Translate id="mdx.setup.https_step_title">Recommended: Set up HTTPS for signaling</Translate>,
+        https_step_title: () => <Translate id="mdx.setup.https_step_title">HTTPS for signaling</Translate>,
         https_step: () => (
             <Translate id="mdx.setup.https_step" values={{
-                httpsGuide: <Link to='/wiki/geyser/nethernet-https'><Translate id="mdx.setup.https_step.guide">HTTPS for NetherNet</Translate></Link>,
-                warden: <Link to='https://warden.cloud'>Warden</Link>
+                httpsGuide: <Link to='/wiki/geyser/nethernet-https'><Translate id="mdx.setup.https_step.guide">HTTPS for NetherNet</Translate></Link>
             }}>
-                {"Geyser's built-in signaling server uses plain HTTP by default, so Minecraft shows players a \"Trust on First Use?\" prompt the first time they join. To avoid this prompt, serve signaling over HTTPS, as explained in {httpsGuide}. Some external signaling services, such as {warden}, provide HTTPS as well."}
+                {"EduGeyser gets a certificate for your server's IP address from Let's Encrypt and serves signaling over HTTPS, so you do not have to set anything up. Without a valid certificate it uses plain HTTP, and Minecraft shows players a \"Trust on First Use?\" prompt the first time they join. To use a certificate of your own, see {httpsGuide}."}
             </Translate>
         ),
         floodgate_info: () => (
-            <Translate id="mdx.setup.floodgate_info" values={{ floodgate: <Link to='/wiki/floodgate/setup/'>Floodgate</Link> }}>
-                {"To allow Bedrock Edition players to join your server without a paid Java Edition account, you can use {floodgate}."}
+            <Translate id="mdx.setup.floodgate_info" values={{ floodgate: <Link to='/wiki/floodgate/setup/'>EduFloodgate</Link> }}>
+                {"To allow Education Edition and Bedrock Edition players to join your server without a paid Java Edition account, install {floodgate}."}
             </Translate>
         ),
 
@@ -156,7 +155,7 @@ export const MDXTranslatable = {
             <Translate id="mdx.setup.viaproxy_not_plugin" values={{
                 plugins: code('plugins'), mods: code('mods')
             }}>
-                {"ViaProxy is a standalone program that runs separately from your Minecraft server. Do not put the ViaProxy jar into your server's {plugins} or {mods} folder. To run Geyser as a plugin or mod on your server instead, pick your server software in the tabs above."}
+                {"ViaProxy is a standalone program that runs separately from your Minecraft server. Do not put the ViaProxy jar into your server's {plugins} or {mods} folder. To run EduGeyser as a plugin or mod on your server instead, pick your server software in the tabs above."}
             </Translate>
         ),
         viaproxy_setup: () => (
@@ -165,7 +164,7 @@ export const MDXTranslatable = {
             </Translate>
         ),
         viaproxy_accounts: () => (
-            <Translate id="mdx.setup.viaproxy_accounts" values={{ floodgate: <Link to='/wiki/floodgate/setup'>Floodgate</Link> }}>
+            <Translate id="mdx.setup.viaproxy_accounts" values={{ floodgate: <Link to='/wiki/floodgate/setup'>EduFloodgate</Link> }}>
                 {"If you use the ViaProxy GUI, you can use its account management to join online mode servers with Bedrock Edition. If you use the ViaProxy CLI and want Bedrock players to join your online mode server, install and set up {floodgate}."}
             </Translate>
         ),
@@ -178,24 +177,24 @@ export const MDXTranslatable = {
         // Geyser Standalone
         standalone_java: () => (
             <Translate id="mdx.setup.standalone_java">
-                You need Java 21 or newer to run Geyser. To run Geyser Standalone on Android, see the end of this page.
+                You need Java 25 or newer to run EduGeyser.
             </Translate>
         ),
         standalone_not_plugin: () => (
             <Translate id="mdx.setup.standalone_not_plugin">
-                Geyser Standalone is not a plugin or mod. It is a separate Java program that runs alongside your Java Edition server.
+                EduGeyser Standalone is not a plugin or mod. It is a separate Java program that runs alongside your Java Edition server.
             </Translate>
         ),
         standalone_download: () => (
-            <Translate id="mdx.setup.standalone_download" values={{ standalone: <Link to='/download'>Geyser Standalone</Link> }}>
+            <Translate id="mdx.setup.standalone_download" values={{ standalone: <Link to='/download'>EduGeyser Standalone</Link> }}>
                 {"Download {standalone}."}
             </Translate>
         ),
-        standalone_folder: () => <Translate id="mdx.setup.standalone_folder">Create a new folder for Geyser, and put the jar in it.</Translate>,
-        standalone_start: () => <Translate id="mdx.setup.standalone_start">Start Geyser Standalone:</Translate>,
+        standalone_folder: () => <Translate id="mdx.setup.standalone_folder">Create a new folder for EduGeyser, and put the jar in it.</Translate>,
+        standalone_start: () => <Translate id="mdx.setup.standalone_start">Start EduGeyser Standalone:</Translate>,
         standalone_gui: () => (
             <Translate id="mdx.setup.standalone_gui" values={{ gui: bold('GUI') }}>
-                {"{gui} (recommended): double-click the jar file. Geyser creates all the files it needs."}
+                {"{gui} (recommended): double-click the jar file. EduGeyser creates all the files it needs."}
             </Translate>
         ),
         standalone_console: () => (
@@ -203,12 +202,12 @@ export const MDXTranslatable = {
                 console: bold(<Translate id="mdx.setup.standalone_console.console">Console</Translate>),
                 startupScript: <Link to='/wiki/geyser/creating-a-startup-script/'><Translate id="mdx.setup.standalone_console.startup_script">Creating a Startup Script</Translate></Link>
             }}>
-                {"{console}: create a startup script, like the one you would use for a Paper server. See {startupScript} for what to put into it. Run it, and Geyser creates all the files it needs."}
+                {"{console}: create a startup script, like the one you would use for a Paper server. See {startupScript} for what to put into it. Run it, and EduGeyser creates all the files it needs."}
             </Translate>
         ),
         standalone_remote_intro: () => (
             <Translate id="mdx.setup.standalone_remote_intro" values={{ java: code('java') }}>
-                {"To choose which Java Edition server Geyser Standalone sends players to, find the {java} section:"}
+                {"To choose which Java Edition server EduGeyser Standalone sends players to, find the {java} section:"}
             </Translate>
         ),
         standalone_remote: () => (
@@ -217,26 +216,7 @@ export const MDXTranslatable = {
                 floodgate: code('floodgate'), online: code('online'), offline: code('offline'),
                 floodgateSetup: <Link to='/wiki/floodgate/setup'><Translate id="mdx.setup.standalone_remote.floodgate_setup">Floodgate Setup</Translate></Link>
             }}>
-                {"Change {address} to the Java server's address, or leave it as it is if the server runs on the same machine as Geyser. Then change {port} to the Java server's port. Set {authType} to {floodgate} if you set up Floodgate on the Java server, otherwise to {online} for an online mode server or {offline} for an offline mode server. To use Floodgate with Geyser Standalone, see {floodgateSetup}."}
-            </Translate>
-        ),
-        standalone_android_title: () => <Translate id="mdx.setup.standalone_android_title">Running Geyser Standalone on Android</Translate>,
-        standalone_android_caution: () => (
-            <Translate id="mdx.setup.standalone_android_caution">
-                Apps such as Termux can run Geyser on Android, but how well this works depends on how powerful your device is. Do so at your own risk.
-            </Translate>
-        ),
-        standalone_termux_install: () => (
-            <Translate id="mdx.setup.standalone_termux_install" values={{ termux: <Link to='https://termux.com/'>Termux</Link> }}>
-                {"Download and install {termux}."}
-            </Translate>
-        ),
-        run_command: ({ command }: { command: string }) => (
-            <Translate id="mdx.setup.run_command" values={{ command: code(command) }}>{"Run {command}."}</Translate>
-        ),
-        standalone_termux_script: () => (
-            <Translate id="mdx.setup.standalone_termux_script">
-                Alternatively, there is an automated setup script for clean Termux installs. It might not work for everyone, so try it if the steps above do not work:
+                {"Change {address} to the Java server's address, or leave it as it is if the server runs on the same machine as EduGeyser. Then change {port} to the Java server's port. Set {authType} to {floodgate} if you set up EduFloodgate on the Java server, otherwise to {online} for an online mode server or {offline} for an offline mode server. To use EduFloodgate with EduGeyser Standalone, see {floodgateSetup}."}
             </Translate>
         ),
         https_note: () => (
@@ -245,7 +225,7 @@ export const MDXTranslatable = {
             </Translate>
         ),
 
-        configuring_geyser: () => <Translate id="mdx.setup.configuring_geyser">Configuring Geyser</Translate>,
+        configuring_geyser: () => <Translate id="mdx.setup.configuring_geyser">Configuring EduGeyser</Translate>,
         open_config_match: ({ configLocation }: { configLocation: string }) => (
             <Translate id="mdx.setup.open_config_simple" values={{ configLocation: <InlineCode>{configLocation}</InlineCode>, bedrock: <InlineCode>bedrock:</InlineCode> }}>
                 {"Now open the file {configLocation}. Find the part that starts with {bedrock}, and change the lines shown below."}
@@ -254,11 +234,6 @@ export const MDXTranslatable = {
         preconfigured: ({ name }: { name: string }) => (
             <Translate id="mdx.setup.preconfigured" values={{ name }}>
                 {"No changes needed. {name} automatically configures Geyser."}
-            </Translate>
-        ),
-        transport_nethernet_explainer: () => (
-            <Translate id="mdx.setup.transport_nethernet_simple">
-                NetherNet is supported fully by 26.50+. Connecting will still work on 26.40+.
             </Translate>
         ),
         placeholder: () => <Translate id="mdx.setup.placeholder_word">Replace this</Translate>,
@@ -298,6 +273,15 @@ export const MDXTranslatable = {
         ),
 
         additional_steps: () => <Translate id="mdx.setup.additional_steps">Additional Steps</Translate>,
+        connecting_on_education: () => <Translate id="mdx.setup.connecting_on_education">Connecting on Education Edition</Translate>,
+        connect_education: () => (
+            <Translate id="mdx.setup.connect_education" values={{
+                joinWorld: bold('Join World'),
+                guide: <Link to='/wiki/geyser/connection-methods'><Translate id="mdx.setup.connect_education.guide">Education Connection Methods</Translate></Link>
+            }}>
+                {"EduGeyser prints a connection ID to the console every time it starts. Education Edition players enter it under {joinWorld} and need nothing else. For the exact steps, and for join codes and the Education Edition server list, see {guide}."}
+            </Translate>
+        ),
         connecting_on_bedrock: () => <Translate id="mdx.setup.connecting_on_bedrock">Connecting on Bedrock</Translate>,
 
         hosting_provider_article: () => <Translate id="mdx.setup.hosting_provider_article_short">Host's Geyser guide</Translate>,

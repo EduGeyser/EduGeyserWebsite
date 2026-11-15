@@ -6,6 +6,9 @@
             "name": "26.63"
         }
     },
+    "education": {
+        "supported": "26.32-26.33"
+    },
     "java": {
         "supported": "26.3"
     }

@@ -25,7 +25,7 @@ type Platform = {
 const platforms: Record<Exclude<PlatformId, 'standalone'>, Platform> = {
     'paper-spigot': {
         name: 'Paper / Spigot',
-        jarName: 'Geyser-Spigot.jar',
+        jarName: 'EduGeyser-Spigot.jar',
         jarDirectory: 'plugins',
         configLocation: '/plugins/Geyser-Spigot/config.yml',
         versionStep: <t.version_step_viaversion />,
@@ -34,24 +34,24 @@ const platforms: Record<Exclude<PlatformId, 'standalone'>, Platform> = {
     fabric: {
         name: 'Fabric',
         restart: <t.restart_server />,
-        jarName: 'Geyser-Fabric.jar',
+        jarName: 'EduGeyser-Fabric.jar',
         jarDirectory: 'mods',
         configLocation: '/config/Geyser-Fabric/config.yml',
-        notice: <Admonition type="caution"><t.modded_requirements jarName="Geyser-Fabric" /></Admonition>,
+        notice: <Admonition type="caution"><t.modded_requirements jarName="EduGeyser-Fabric" /></Admonition>,
         installNote: <t.fabric_dependency />,
     },
     neoforge: {
         name: 'NeoForge',
         restart: <t.restart_server />,
-        jarName: 'Geyser-NeoForge.jar',
+        jarName: 'EduGeyser-NeoForge.jar',
         jarDirectory: 'mods',
         configLocation: '/config/Geyser-NeoForge/config.yml',
-        notice: <Admonition type="caution"><t.modded_requirements jarName="Geyser-NeoForge" /></Admonition>,
+        notice: <Admonition type="caution"><t.modded_requirements jarName="EduGeyser-NeoForge" /></Admonition>,
     },
     velocity: {
         name: 'Velocity',
         restart: <t.restart_velocity />,
-        jarName: 'Geyser-Velocity.jar',
+        jarName: 'EduGeyser-Velocity.jar',
         jarDirectory: 'plugins',
         configLocation: '/plugins/Geyser-Velocity/config.yml',
         notice: <Admonition type="info"><t.proxy_install_only proxy="Velocity" /></Admonition>,
@@ -60,7 +60,7 @@ const platforms: Record<Exclude<PlatformId, 'standalone'>, Platform> = {
     bungeecord: {
         name: 'BungeeCord',
         restart: <t.restart_bungeecord />,
-        jarName: 'Geyser-BungeeCord.jar',
+        jarName: 'EduGeyser-BungeeCord.jar',
         jarDirectory: 'plugins',
         configLocation: '/plugins/Geyser-BungeeCord/config.yml',
         notice: <Admonition type="info"><t.proxy_install_only proxy="BungeeCord" /></Admonition>,
@@ -69,7 +69,7 @@ const platforms: Record<Exclude<PlatformId, 'standalone'>, Platform> = {
     viaproxy: {
         name: 'ViaProxy',
         restart: <t.restart_viaproxy />,
-        jarName: 'Geyser-ViaProxy.jar',
+        jarName: 'EduGeyser-ViaProxy.jar',
         jarDirectory: 'plugins',
         configLocation: '/plugins/Geyser/config.yml',
         notice: <Admonition type="warning" title={<t.viaproxy_not_plugin_title />}><t.viaproxy_not_plugin /></Admonition>,
@@ -106,6 +106,12 @@ const ConnectStep = ({ lan = false }: { lan?: boolean }) => (
             <li><t.connect_port_forwarding /></li>
             <li><t.connect_playit /></li>
         </ul>
+    </Step>
+);
+
+const EducationConnectStep = () => (
+    <Step id="connecting-on-education" title={<t.connecting_on_education />}>
+        <p><t.connect_education /></p>
     </Step>
 );
 
@@ -153,19 +159,10 @@ const StandaloneGuide = () => (
                 <p><t.standalone_remote /></p>
             </Step>
             <ConnectStep lan />
+            <EducationConnectStep />
             <HttpsStep />
         </SetupSteps>
 
-        <h4 id="running-geyser-standalone-on-android"><t.standalone_android_title /></h4>
-        <Admonition type="caution"><t.standalone_android_caution /></Admonition>
-        <ol>
-            <li><t.standalone_termux_install /></li>
-            <li><t.run_command command="pkg install openjdk-21" /></li>
-            <li><t.run_command command="wget -O Geyser-Standalone.jar https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/standalone" /></li>
-            <li><t.run_command command="java -jar Geyser-Standalone.jar" /></li>
-        </ol>
-        <p><t.standalone_termux_script /></p>
-        <CodeBlock language="bash">curl https://gist.githubusercontent.com/rtm516/e3e07d6595ee41e05a38b03c0f4d7a80/raw/install.sh | bash</CodeBlock>
     </>
 );
 
@@ -200,6 +197,7 @@ export const SelfHostGuide = ({ platform }: { platform: PlatformId }) => {
                     {configNotes}
                 </Step>
                 <ConnectStep />
+                <EducationConnectStep />
                 <HttpsStep />
             </SetupSteps>
             <Admonition type="info"><t.floodgate_info /></Admonition>

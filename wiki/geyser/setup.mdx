@@ -1,9 +1,11 @@
 ---
 title: Setup
 page_sidebar: false
-description: Guides to setup Geyser on all supported platforms
+description: Guides to set up EduGeyser on all supported platforms
 crowdin_page_id: c0450f30-546a-4420-a3a6-5ff077a6a924
 ---
+
+import { Versions } from '@site/src/components/Versions'
 
 import Tabs from '@theme/Tabs'
 import TabItem from '@theme/TabItem'
@@ -26,12 +28,34 @@ import { ProviderSelector, SelectedProvider } from '@site/src/components/Provide
 import { MDXTranslatable } from '@site/src/components/MDXTranslatable'
 import { useState } from 'react'
 
+EduGeyser lets Minecraft: Education Edition and Minecraft: Bedrock Edition players join your Minecraft: Java Edition server. Both can play on the same server at the same time.
+
+## Requirements
+
+**Server:**
+
+* A Java Edition server on Paper or Spigot, Fabric, NeoForge, Velocity or BungeeCord. EduGeyser also runs in ViaProxy, or as a standalone program next to any Java Edition server.
+* Java 25 or newer
+* Recommended: [EduFloodgate](/wiki/floodgate/setup), which lets players join without a Java Edition account. It replaces standard Floodgate.
+
+**Players:**
+
+* Minecraft: Education Edition <Versions.education/> and a Microsoft 365 Education account, on Windows, macOS, iPad, Chromebook or Android
+* Minecraft: Bedrock Edition <Versions.bedrock/>
+
+## Installation
+
+EduGeyser replaces standard Geyser. If a Geyser jar is installed already, remove it. Then choose how your server is hosted.
+
 ````mdx-code-block
 export const SetupGuide = () => {
     const [provider, setProvider] = useState(null)
     return (
         <Tabs queryString='host' className='tabs-host-type'>
             <TabItem value='provider' label={<MDXTranslatable.setup.host_provider/>} default>
+                <Admonition type="info">
+                    Hosts that install Geyser for you install standard Geyser, not EduGeyser. Install the EduGeyser jar yourself with the steps below. If your host updates Geyser automatically, turn that off, or it replaces EduGeyser with standard Geyser again.
+                </Admonition>
                 <ProviderSelector setProvider={setProvider} />
                 {provider ? (
                     <SelectedProvider.Provider value={provider}>
