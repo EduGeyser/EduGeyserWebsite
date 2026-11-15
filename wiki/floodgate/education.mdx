@@ -1,9 +1,9 @@
 ---
-title: EduFloodgate
+title: Education Players
 description: How EduFloodgate handles usernames and UUIDs for Education Edition players.
 ---
 
-EduFloodgate replaces standard Floodgate and adds handling for Education Edition players' usernames and UUIDs. Install and configure it exactly like standard Floodgate (see the [Floodgate setup guide](/wiki/floodgate/setup/)), with one difference: on Fabric and NeoForge servers, use **EduFloodgate Modded** instead, available on the [download page](/download/?project=floodgate).
+EduFloodgate gives Education Edition players a Java identity, as it does for Bedrock Edition players. This page covers what is different for them.
 
 ## Education prefix
 
@@ -22,3 +22,14 @@ Education Edition display names often collide: the default Entra format is the f
 
 * First "Mark" to join: `+Mark`
 * Second "Mark" to join: `+Mark_2`
+
+## UUID scheme
+
+The UUID format for Education players is set in `uuid/scheme.yml`. The file exists in the Geyser folder and in the data folder of every EduFloodgate instance.
+
+* `modern`, the default, derives the UUID from the identity verified by Microsoft.
+* `legacy` derives it from the tenant and username only. It is insecure and should only be used if you have a specific reason to.
+
+:::caution
+The setting must be the same in EduGeyser and in every EduFloodgate instance, on proxies and on backend servers. If it differs, a player gets different UUIDs on different servers.
+:::

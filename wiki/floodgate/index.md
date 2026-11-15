@@ -2,23 +2,20 @@
 title: Overview
 permalink: /floodgate/
 description: >-
-  Floodgate is a hybrid mode plugin that allows Minecraft: Bedrock Accounts to
-  join Minecraft: Java Edition servers without needing a Minecraft: Java Edition
-  account.
+  EduFloodgate is a hybrid mode plugin that allows Minecraft: Education Edition
+  and Minecraft: Bedrock Edition players to join Minecraft: Java Edition servers
+  without needing a Minecraft: Java Edition account.
 crowdin_page_id: 8305f35d-f481-4fd7-92cb-0f8203151788
 ---
 
 # Overview
 
-:::info
-EduGeyser servers use **EduFloodgate**, a fork of Floodgate that also handles Education Edition players. It replaces standard Floodgate. Install and configure it in the same way, so the Floodgate pages here apply to it too. Get it from the [download page](/download/?project=floodgate), and see [EduFloodgate](/wiki/geyser/education/edufloodgate) for the Education settings.
-:::
-
-Floodgate is a hybrid mode server-plugin. It introduces new features:
-- Ability for clients to join Minecraft: Java Edition servers with Minecraft: Bedrock accounts without needing a paid Minecraft: Java Edition account. 
+EduFloodgate is a fork of Floodgate, a hybrid mode server-plugin. It replaces standard Floodgate, and you install and configure it in the same way. It adds these features:
+- Ability for clients to join Minecraft: Java Edition servers with Minecraft: Education Edition or Minecraft: Bedrock Edition accounts without needing a paid Minecraft: Java Edition account.
+- A separate username prefix and a configurable UUID scheme for [Education players](/wiki/floodgate/education).
 - Ability to [see Bedrock player skins on Java edition](/wiki/floodgate/features#what-is-skin-uploading).
 - Ability for plugins to [send Bedrock forms](/wiki/geyser/forms/).
 - Ability to query players through the [Global Api](/wiki/api/api.geysermc.org/global-api/), 
 - Allowing Bedrock players to link to a Java account using [Global Linking](/wiki/floodgate/linking#what-is-global-linking), or Local Linking.
 
-This is something you install in addition to Geyser. Unlike Geyser, Floodgate can only be installed as a plugin on Spigot (including Paper and forks), Bungeecord, Velocity, and as a mod on Fabric servers, and can only be utilized on servers that have it installed.
+This is something you install in addition to EduGeyser. Unlike EduGeyser, EduFloodgate can only be installed as a plugin on Spigot (including Paper and forks), Bungeecord and Velocity, and can only be utilized on servers that have it installed. On Fabric and NeoForge servers, use EduFloodgate Modded instead. Both are on the [download page](/download/?project=floodgate).

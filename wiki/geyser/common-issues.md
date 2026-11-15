@@ -1,16 +1,31 @@
 ---
 title: Common Issues
 description: >-
-  Common issues that people may encounter with Geyser and potential fixes for
+  Common issues that people may encounter with EduGeyser and potential fixes for
   them.
 crowdin_page_id: 301468c5-271b-4c31-b7a3-35fa55db0bf2
 ---
 
 # Common Issues
 
-Commonly, people may have issues with Geyser not showing up in their server list or run into similar issues. 
+Commonly, people may have issues with EduGeyser not showing up in their server list or run into similar issues. 
 This page contains a few common issues people may encounter that you might have as well as potential fixes for them. 
-If you still can't make it work, join [our Discord](https://discord.gg/geysermc) for support.
+If you still can't make it work, join [our Discord](https://edugeyser.org/discord) for support.
+
+# Education Edition
+
+### "An error occurred" immediately after connecting {/* #an-error-occurred-immediately-after-connecting */}
+This usually means the server is not running EduGeyser. Verify you are using the EduGeyser jar, not standard Geyser.
+Hosts and tools that update Geyser automatically can replace EduGeyser with standard Geyser, because both use the same plugin name.
+
+### Education players have usernames like `+Mark` or `+Mark_2` {/* #education-players-have-usernames-like-mark-or-mark_2 */}
+This is expected. Education players get a prefix (configurable in the EduFloodgate config), and a `_N` suffix appears when two education players with the same display name are online at the same time. See [Education Players](/wiki/floodgate/education).
+
+### Regular Bedrock players can no longer connect {/* #regular-bedrock-players-can-no-longer-connect */}
+EduGeyser supports Education and Bedrock clients at the same time. If Bedrock players cannot connect, make sure EduFloodgate is installed alongside EduGeyser and set up as described in the [Floodgate setup guide](/wiki/floodgate/setup/).
+
+### Players get "Invalid Tenant ID" or are disconnected immediately {/* #players-get-invalid-tenant-id-or-are-disconnected-immediately */}
+The player's education sign in may have expired. Have them restart Education Edition to get a fresh session.
 
 # Floodgate
 For Floodgate issues see: [Floodgate: Known Issues/Caveats](/wiki/floodgate/issues/).

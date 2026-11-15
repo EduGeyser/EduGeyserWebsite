@@ -41,19 +41,6 @@ const sidebars: SidebarsConfig = {
         'geyser/index',
         {
             type: 'category',
-            label: 'Education',
-            link: {
-                type: 'doc',
-                id: 'geyser/education/setup'
-            },
-            items: [
-                'geyser/education/connection-methods',
-                'geyser/education/edufloodgate',
-                'geyser/education/troubleshooting'
-            ]
-        },
-        {
-            type: 'category',
             label: 'Setup',
             link: {
                 type: 'doc',
@@ -66,6 +53,7 @@ const sidebars: SidebarsConfig = {
                 //     label: 'Hosting Providers',
                 //     href: '/hosting'
                 // },
+                'geyser/connection-methods',
                 'geyser/using-geyser-with-consoles',
                 'geyser/nethernet-https',
                 'geyser/port-forwarding',
@@ -140,6 +128,7 @@ const sidebars: SidebarsConfig = {
     floodgateSidebar: [
         'floodgate/index',
         'floodgate/setup',
+        'floodgate/education',
         'floodgate/issues',
         'floodgate/faq',
         'floodgate/features',

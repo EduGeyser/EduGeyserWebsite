@@ -1,15 +1,34 @@
 ---
-title: Connection Methods
-description: The ways Education Edition players can connect to an EduGeyser server.
+title: Education Connection Methods
+description: The ways Minecraft Education Edition players can connect to an EduGeyser server.
 ---
 
-There are three ways players can connect to your server. The Connection ID works out of the box; join codes and the server list are optional and need a Microsoft account sign in.
+Education Edition players have three ways to connect to your server. The connection ID works without any setup. Join codes and the server list are optional and need a Microsoft account sign in.
+
+Bedrock Edition players connect with the server's address instead, see [Setup](/wiki/geyser/setup).
 
 ## Connection ID
 
-The default method. Players enter the connection ID in Education Edition's connection dialog (see [How players join](/wiki/geyser/education/setup#how-players-join)). The ID works for players from every organization, is generated automatically on first start, and stays the same across restarts.
+The default method. The ID works for players from every organization, is generated on the first start, and stays the same across restarts. EduGeyser prints it to the console on every start:
 
-The ID is a number stored in `nethernet/connection-id.yml` inside the Geyser folder, followed by an account identifier that EduGeyser stores alongside it, so the full value is stable across restarts:
+```
+[Nethernet] Listening on connection ID: 1234567890123456785daffd38c5bbac52ba313d53d9354b58
+```
+
+You can also run `/edu joincode` in the console to see it at any time.
+
+### How players join
+
+1. Open Education Edition and press **Play**
+2. Press **Join World**
+3. Press the small **...** button to the right of the confirm button
+4. Enter the connection ID and confirm
+
+Players need nothing else. They only have to be signed in to Education Edition.
+
+### Changing the ID
+
+The ID is a number stored in `nethernet/connection-id.yml` inside the [Geyser folder](#files), followed by an account identifier that EduGeyser stores alongside it:
 
 ```yaml
 # Nethernet connection ID. Clients enter this to connect via WebRTC.
@@ -43,7 +62,7 @@ Run `/edu joincode add` once per tenant. Each run needs a sign in with an accoun
 
 ### Configuration
 
-Edit `extensions/edu/joincode_config.yml` inside the Geyser folder:
+Edit `joincode_config.yml` in the [Education folder](#files):
 
 ```yaml
 world-name: "World Name"
@@ -70,7 +89,9 @@ Configure and enforce player limits in the backend server software. Discovery re
 
 Broadcasts your server to Education Edition's own server browser. This requires Global Admin access to each Microsoft 365 Education tenant.
 
-1. Edit `extensions/edu/serverlist_config.yml`:
+Players who join from the server list connect to the server's address directly, so the Bedrock port must be reachable over TCP and UDP, as described in [Setup](/wiki/geyser/setup).
+
+1. Edit `serverlist_config.yml` in the [Education folder](#files):
 
 ```yaml
 server-name: "Server Name"
@@ -80,7 +101,7 @@ max-players: 40
 ```
 
 :::caution
-Always set `server-ip` and `server-port` explicitly. Automatic detection is best effort and picks wrong values behind NAT, tunnels, and reverse proxies, or when the external port differs from the port Geyser binds.
+Always set `server-ip` and `server-port` explicitly. Automatic detection is best effort and picks wrong values behind NAT, tunnels, and reverse proxies, or when the external port differs from the port EduGeyser binds.
 :::
 
 The player count shown on the server list tile is capped just below `max-players` so the server always stays joinable. Configure and enforce real player limits in the backend server software.
@@ -102,7 +123,7 @@ To broadcast to several organizations, run `/edu serverlist add` once per tenant
 
 ## Tenant Whitelist (optional)
 
-Restricts which organizations (Microsoft Entra tenants) are allowed to join. Edit `extensions/edu/tenant_whitelist.yml`:
+Restricts which organizations (Microsoft Entra tenants) are allowed to join. Edit `tenant_whitelist.yml` in the [Education folder](#files):
 
 ```yaml
 enabled: true
@@ -121,13 +142,25 @@ This is an advanced feature. A wrong tenant list stops legitimate players from j
 
 ## Files
 
-All paths are relative to the Geyser folder, which depends on your platform: `plugins/Geyser-Spigot/` on Paper and Spigot, `plugins/geyser/` on Velocity, `config/Geyser-Fabric/` on Fabric, or the working directory for standalone.
+The Geyser folder is the folder that holds EduGeyser's `config.yml`. It depends on your platform:
+
+| Platform | Geyser folder |
+|----------|---------------|
+| Paper and Spigot | `plugins/Geyser-Spigot/` |
+| Velocity | `plugins/Geyser-Velocity/` |
+| BungeeCord | `plugins/Geyser-BungeeCord/` |
+| Fabric | `config/Geyser-Fabric/` |
+| NeoForge | `config/Geyser-NeoForge/` |
+| ViaProxy | `plugins/Geyser/` |
+| Standalone | The folder you start EduGeyser in |
+
+The Education folder is the `education` folder inside the Geyser folder. Older EduGeyser versions keep these files in `extensions/edu` instead, and EduGeyser moves them when you update.
 
 | File | Purpose |
 |------|---------|
-| `nethernet/connection-id.yml` | The connection ID and signaling account identity, owned by EduGeyser |
-| `extensions/edu/joincode_config.yml` | World and host names shown for join codes |
-| `extensions/edu/sessions_joincode.yml` | Join code sign in tokens, managed automatically |
-| `extensions/edu/serverlist_config.yml` | Server list name, IP, port, and max players |
-| `extensions/edu/sessions_serverlist.yml` | Server list sign in tokens, managed automatically |
-| `extensions/edu/tenant_whitelist.yml` | Allowed tenants |
+| `nethernet/connection-id.yml` | The connection ID and signaling account identity |
+| `education/joincode_config.yml` | World and host names shown for join codes |
+| `education/sessions_joincode.yml` | Join code sign in tokens, managed automatically |
+| `education/serverlist_config.yml` | Server list name, IP, port, and max players |
+| `education/sessions_serverlist.yml` | Server list sign in tokens, managed automatically |
+| `education/tenant_whitelist.yml` | Allowed tenants |

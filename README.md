@@ -2,7 +2,7 @@
 
 The website of [EduGeyser](https://github.com/EduGeyser/EduGeyser), online at [edugeyser.org](https://edugeyser.org). It is built with [Docusaurus 3](https://docusaurus.io/).
 
-This repository is a fork of [GeyserMC/GeyserWebsite](https://github.com/GeyserMC/GeyserWebsite). The homepage, the download page and the Education pages in the wiki are EduGeyser's own. Most other wiki pages come from upstream and describe Geyser, which EduGeyser is built on.
+This repository is a fork of [GeyserMC/GeyserWebsite](https://github.com/GeyserMC/GeyserWebsite). The wiki keeps upstream's structure and documents EduGeyser: pages are rewritten where EduGeyser differs from Geyser, and the rest still applies as upstream wrote it.
 
 ## Contributing
 
@@ -15,7 +15,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
     - [`api/`](/wiki/api/): REST API documentation
     - [`floodgate/`](/wiki/floodgate/): Floodgate and EduFloodgate documentation
     - [`geyser/`](/wiki/geyser/): Geyser and EduGeyser documentation
-        - [`education/`](/wiki/geyser/education/): Education documentation
     - [`other/`](/wiki/other/): Other projects documentation
 - [`i18n/`](/i18n/): Translations for the website
 - [`openapi/`](/openapi/): OpenAPI specification files used to generate REST API documentation

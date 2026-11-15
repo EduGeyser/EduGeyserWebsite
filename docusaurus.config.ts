@@ -5,8 +5,7 @@ import { docOgRenderer, blogOgRenderer, pageOgRenderer } from './src/renderer/Im
 
 const defaultLocale = 'en';
 
-// English only. The upstream translations in i18n/ describe Geyser, not EduGeyser:
-// they do not cover the strings this site overrides in i18n/en or the Education pages.
+// English only. The upstream translations in i18n/ are of upstream's text, not of this site's.
 const locales = [defaultLocale];
 
 const customLocaleConfigs: Record<string, Record<string, any>> = {
@@ -152,6 +151,18 @@ const config: Config = {
                     'item.label.Floodgate'
                 ]
             }
+        ],
+        [
+            '@docusaurus/plugin-client-redirects',
+            {
+                // The Education pages were a section of their own until they moved into the main documentation
+                redirects: [
+                    { from: '/wiki/geyser/education/setup', to: '/wiki/geyser/setup' },
+                    { from: '/wiki/geyser/education/connection-methods', to: '/wiki/geyser/connection-methods' },
+                    { from: '/wiki/geyser/education/edufloodgate', to: '/wiki/floodgate/education' },
+                    { from: '/wiki/geyser/education/troubleshooting', to: '/wiki/geyser/common-issues' },
+                ],
+            },
         ],
         './src/plugins/output-locales.ts',
         './src/plugins/modify-webpack.ts',
