@@ -194,7 +194,7 @@ export const providersData: HostingProvider[] = [
                 message: "Aternos automatically installs the latest version of Geyser and Floodgate, but does not auto update it. To update, reinstall the plugin (no need to uninstall Geyser/deleting the plugin files)."
             })
         },
-        proxies_banned: true
+        proxies_unsupported: true
     },
     {
         name: 'AxentHost',
@@ -391,6 +391,30 @@ export const providersData: HostingProvider[] = [
             confirmed: false,
             notes: [javaAddressInstruction]
         }
+    },
+    {
+        name: 'Eytak',
+        url: 'https://eytak.com/minecraft',
+        updated: '2026-11-12',
+        links: {
+            article: 'https://eytak.com/minecraft/crossplay',
+            support: 'https://eytak.com/contact',
+            discord: 'https://discord.gg/eytak'
+        },
+        install: translate({
+            id: 'providers.provider.eytak.install',
+            message: "In the Extra ports section of your server in the Eytak panel, turn on 'Bedrock support'. Geyser runs on Eytak's side, so do not install the Geyser plugin yourself."
+        }),
+        // Geyser runs at the node edge with transport=both: RakNet on UDP 19132,
+        // NetherNet with built-in signaling on TCP 19132 and WebRTC on UDP 19133.
+        config: { preconfigured: true, port: 19132 },
+        notices: {
+            info: translate({
+                id: 'providers.provider.eytak.info',
+                message: "Bedrock support works on Paper, Purpur and Spigot servers. Floodgate is installed on your server when you turn it on."
+            })
+        },
+        proxies_unsupported: true
     },
     {
         name: 'FadeHost',
@@ -808,7 +832,7 @@ export const providersData: HostingProvider[] = [
         },
         install: customInstallLocations.settings_tab_bedrock_crossplay,
         config: { preconfigured: true, port: 19132 },
-        proxies_banned: true
+        proxies_unsupported: true
     },
     {
         name: 'PlanetNode',
