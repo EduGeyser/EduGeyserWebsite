@@ -9,6 +9,11 @@ crowdin_page_id: 8305f35d-f481-4fd7-92cb-0f8203151788
 ---
 
 # Overview
+
+:::info
+EduGeyser servers use **EduFloodgate**, a fork of Floodgate that also handles Education Edition players. It replaces standard Floodgate. Install and configure it in the same way, so the Floodgate pages here apply to it too. Get it from the [download page](/download/?project=floodgate), and see [EduFloodgate](/wiki/geyser/education/edufloodgate) for the Education settings.
+:::
+
 Floodgate is a hybrid mode server-plugin. It introduces new features:
 - Ability for clients to join Minecraft: Java Edition servers with Minecraft: Bedrock accounts without needing a paid Minecraft: Java Edition account. 
 - Ability to [see Bedrock player skins on Java edition](/wiki/floodgate/features#what-is-skin-uploading).
