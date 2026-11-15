@@ -18,10 +18,10 @@ function HomepageHeader() {
                 <img src={HeroImage} alt="EduGeyser Logo" className={styles.heroImageBackgroundBlur} />
                 <div className={styles.textSection}>
                     <Heading as="h1" className="hero__title">
-                        <Translate id='pages.main.title'>Connect Education Edition to Java Servers</Translate>
+                        <Translate id='pages.main.title'>Connect Minecraft Education Edition to Java Servers</Translate>
                     </Heading>
                     <p className="hero__subtitle">
-                        <Translate id='pages.main.subtitle'>Enable Minecraft Education Edition clients to join your Minecraft Java server</Translate>
+                        <Translate id='pages.main.subtitle'>Enable Minecraft: Education Edition clients to join your Minecraft: Java Edition server</Translate>
                     </p>
                 </div>
             </div>
@@ -33,7 +33,7 @@ export default function Home(): JSX.Element {
     return (
         <Layout
             title="EduGeyser"
-            description="Enable Minecraft Education Edition clients to join your Minecraft Java server."
+            description="Enable Minecraft: Education Edition clients to join your Minecraft: Java Edition server."
         >
             <HomepageHeader />
 
@@ -44,9 +44,9 @@ export default function Home(): JSX.Element {
                         image={Crossplatform2Img}
                         wide
                     >
-                        <Translate id="components.homepage_features.1.line1">EduGeyser is a Geyser fork that allows Minecraft Education Edition clients to join Minecraft Java Edition servers. Both Education and regular Bedrock players can connect simultaneously.</Translate>
+                        <Translate id="components.homepage_features.1.line1">EduGeyser is a Geyser fork that allows Minecraft: Education Edition clients to join Minecraft: Java Edition servers. Regular Bedrock Edition players can connect at the same time, for true crossplay across editions.</Translate>
                         <br /><br />
-                        <Translate id="components.homepage_features.1.line2">Players authenticate through their Microsoft 365 Education accounts. Player identity is cryptographically verified via Microsoft Education Services.</Translate>
+                        <Translate id="components.homepage_features.1.line2">The goal of this project is to let Minecraft: Education Edition players join standard Java Edition servers as seamlessly as possible.</Translate>
                     </HomepageFeature>
 
                     <HomepageFeature
@@ -54,16 +54,16 @@ export default function Home(): JSX.Element {
                         image={Crossplatform1Img}
                         flipped
                     >
-                        <Translate id="components.homepage_features.2">EduGeyser acts as a translator between the Minecraft Education or Bedrock client and the Java server. It takes data from the Bedrock client and translates it into a format the Java server understands and vice versa. EduGeyser supports compatible Minecraft versions and can be installed as a server plugin or run as a standalone program.</Translate>
+                        <Translate id="components.homepage_features.2">EduGeyser acts as a translator which sits between the Education Edition client and the Java server. It takes data from the client and translates it into a format the Java server understands and vice versa. EduGeyser works with any modern Minecraft version and can be installed either as a plugin or run as a standalone program.</Translate>
                     </HomepageFeature>
 
                     <HomepageFeature
                         title="Join from anywhere"
                         image={Crossplatform0Img}
                     >
-                        <Translate id="components.homepage_features.3.line1">EduGeyser supports Minecraft Education Edition clients, alongside compatible Bedrock clients. EduGeyser supports compatible hosting setups and can also run as a standalone proxy.</Translate>
+                        <Translate id="components.homepage_features.3.line1">EduGeyser can be joined from Minecraft: Education Edition on Windows, iPad, Chromebook, and Mac. It works with a wide array of hosting providers, but can also be used as its own standalone proxy to join any Minecraft server!</Translate>
                         <br /><br />
-                        <Translate id="components.homepage_features.3.line2">For Education Edition authentication, use the compatible EduFloodgate project where your setup requires it.</Translate>
+                        <Translate id="components.homepage_features.3.line2">Players authenticate through their Microsoft 365 Education accounts, and their identity is cryptographically verified through Microsoft Education services. Install our EduFloodgate plugin so Education Edition players can join without a Java Edition account!</Translate>
                     </HomepageFeature>
                 </div>
             </main>
