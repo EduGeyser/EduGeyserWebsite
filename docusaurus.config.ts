@@ -303,11 +303,15 @@ const config: Config = {
                     items: [
                         {
                             label: 'EduGeyser',
-                            href: 'https://github.com/EduGeyser/EduGeyser/releases',
+                            to: 'download?project=geyser',
                         },
                         {
                             label: 'EduFloodgate',
-                            href: 'https://github.com/EduGeyser/EduFloodgate/releases',
+                            to: 'download?project=floodgate',
+                        },
+                        {
+                            label: 'Other',
+                            to: 'download?project=other-projects',
                         }
                     ],
                 },
@@ -319,16 +323,12 @@ const config: Config = {
                             href: 'https://discord.gg/WUHDqBxwdD',
                         },
                         {
-                            label: 'GitHub source',
-                            href: 'https://github.com/EduGeyser/EduGeyser',
+                            label: 'GitHub',
+                            href: 'https://github.com/EduGeyser',
                         },
                         {
                             label: 'Codeberg mirror',
                             href: 'https://codeberg.org/SendableMetatype/EduGeyser',
-                        },
-                        {
-                            label: 'EduFloodgate',
-                            href: 'https://github.com/EduGeyser/EduFloodgate',
                         },
                     ],
                 },
@@ -342,10 +342,6 @@ const config: Config = {
                         {
                             label: 'Website source',
                             href: 'https://github.com/EduGeyser/EduGeyserWebsite',
-                        },
-                        {
-                            label: 'EduGeyser releases',
-                            href: 'https://github.com/EduGeyser/EduGeyser/releases',
                         },
                     ],
                 },
