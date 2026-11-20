@@ -13,6 +13,7 @@ crowdin_page_id: 8305f35d-f481-4fd7-92cb-0f8203151788
 EduFloodgate is a fork of Floodgate, a hybrid mode server-plugin. It replaces standard Floodgate, and you install and configure it in the same way. It adds these features:
 - Ability for clients to join Minecraft: Java Edition servers with Minecraft: Education Edition or Minecraft: Bedrock Edition accounts without needing a paid Minecraft: Java Edition account.
 - A separate username prefix and a configurable UUID scheme for [Education players](/wiki/floodgate/education).
+- A [whitelist command](/wiki/floodgate/features#whitelist-command) that works for Education players and Bedrock players.
 - Ability to [see Bedrock player skins on Java edition](/wiki/floodgate/features#what-is-skin-uploading).
 - Ability for plugins to [send Bedrock forms](/wiki/geyser/forms/).
 - Ability to query players through the [Global Api](/wiki/api/api.geysermc.org/global-api/), 

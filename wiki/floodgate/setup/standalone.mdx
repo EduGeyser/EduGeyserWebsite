@@ -1,19 +1,19 @@
 ---
-title: Floodgate Geyser Standalone Setup
-description: Learn how to set up Floodgate with Geyser Standalone.
+title: EduFloodgate EduGeyser Standalone Setup
+description: Learn how to set up EduFloodgate with EduGeyser Standalone.
 hide_title: true
 crowdin_page_id: ee83157d-b355-4409-9f5f-476b47fd1738
 ---
 
 :::info
-To be able to use Floodgate authentication, you need to be able to install Floodgate on the Java server you are connecting to.
+To be able to use Floodgate authentication, you need to be able to install EduFloodgate on the Java server you are connecting to.
 :::
 
-1. Download and install the platform-specific Floodgate jar (e.g. floodgate-spigot, or floodgate-fabric) [here](/download/?project=floodgate).
+1. Download and install the platform-specific EduFloodgate jar (e.g. `edufloodgate-spigot.jar`, or `edufloodgate-fabric.jar`) [here](/download/?project=floodgate).
 See the platform setup instructions for a detailed, platform specific setup guide. Then, continue with the instructions below.
-2. Change `auth-type` in Geyser Standalone's config to `floodgate`.
-3. Copy the `key.pem` file in the Floodgate config folder to the same directory as Geyser Standalone. 
-4. Restart Geyser-Standalone.
+2. Change `auth-type` in EduGeyser Standalone's config to `floodgate`.
+3. Copy the `key.pem` file in the EduFloodgate config folder (`plugins/floodgate/`, or `config/floodgate/` on Fabric and NeoForge) to the same directory as EduGeyser Standalone. 
+4. Restart EduGeyser Standalone.
 
 :::danger
 DO NOT DISTRIBUTE THIS KEY TO ANYBODY! This key is what allows for Bedrock accounts to bypass the Java Edition authentication, and if anyone gets ahold of this, they can wreak havoc on your server.

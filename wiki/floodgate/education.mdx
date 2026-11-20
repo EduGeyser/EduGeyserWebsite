@@ -21,7 +21,9 @@ The default is `+`. Regular Bedrock players keep the normal Floodgate prefix.
 Education Edition display names often collide: the default Entra format is the first name plus the last initial, which is not unique per user. When two education players with the same display name are online at the same time, EduFloodgate appends a `_N` suffix to keep them apart:
 
 * First "Mark" to join: `+Mark`
-* Second "Mark" to join: `+Mark_2`
+* Second "Mark" to join: `+Mark_1`
+
+The suffix depends on who is online when a player joins, so the same player can have a different username on the next join. The UUID of the player does not change.
 
 ## UUID scheme
 
@@ -30,6 +32,16 @@ The UUID format for Education players is set in `uuid/scheme.yml`. The file exis
 * `modern`, the default, derives the UUID from the identity verified by Microsoft.
 * `legacy` derives it from the tenant and username only. It is insecure and should only be used if you have a specific reason to.
 
+If the file is missing, EduGeyser and EduFloodgate create it with `modern`. If the file exists but does not contain one of the two values, they refuse to start.
+
 :::caution
 The setting must be the same in EduGeyser and in every EduFloodgate instance, on proxies and on backend servers. If it differs, a player gets different UUIDs on different servers.
 :::
+
+## Whitelist
+
+Use `fwhitelist add <name> edu` to whitelist an Education player. EduFloodgate cannot look up an Education player before the player joins, so it stores the name and adds the player to the whitelist on the next join. See [Whitelist command](/wiki/floodgate/features#whitelist-command).
+
+## Account linking
+
+[Global Linking](/wiki/floodgate/linking#what-is-global-linking) is for Bedrock players only. Education players do not sign in with an Xbox account, so EduFloodgate never looks them up in Global Linking.

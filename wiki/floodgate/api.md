@@ -1,13 +1,13 @@
 ---
 title: Floodgate API
 description: >-
-  Floodgate has an API to allow servers to get information about the Bedrock
-  client. It also allows plugins access to Cumulus, an API to send and collect
-  form data from Bedrock players.
+  EduFloodgate provides the Floodgate API to allow servers to get information
+  about the Bedrock client. It also allows plugins access to Cumulus, an API to
+  send and collect form data from Bedrock players.
 crowdin_page_id: a610e670-c667-4028-9d22-dfd79e299424
 ---
 
-Floodgate has an API to extend what is possible and allow servers to get information about the Bedrock client. It also allows other plugins access to [Cumulus](/wiki/geyser/forms/)
+EduFloodgate provides the Floodgate API to extend what is possible and allow servers to get information about the Bedrock client. It also allows other plugins access to [Cumulus](/wiki/geyser/forms/)
 
 This page will contain information about class FloodgateApi.  
 See the sidebar for more information about other parts of the API.
@@ -26,7 +26,7 @@ FloodgateApi.getInstance();
 
 After you got the instance, you have access to all the methods.  
 Use the documentation in the API module to see (and get info about) every single method available.  
-Most [API methods have a simple explanation](https://github.com/GeyserMC/Floodgate/tree/master/api/src/main/java/org/geysermc/floodgate/api).
+Most [API methods have a simple explanation](https://github.com/EduGeyser/EduFloodgate/tree/master/api/src/main/java/org/geysermc/floodgate/api).
 
 :::note
 
@@ -46,7 +46,7 @@ Click [here](/wiki/floodgate/player/) to get more information about the Floodgat
 You can even use them in the pre-login events.
 
 `FloodgateApi#getPlayerLink()`  
-Used to get the PlayerLink instance used by Floodgate to check for linked accounts.  
+Used to get the PlayerLink instance used by EduFloodgate to check for linked accounts.  
 Click [here](/wiki/floodgate/linking/) to get more information about the PlayerLink class
 
 `FloodgateApi#sendForm(UUID, Form(Builder))`  
@@ -54,4 +54,4 @@ Used to send a form to the Bedrock player with the given UUID.
 Click [here](/wiki/geyser/forms/) to get more information about Forms.
 
 ### Using the API on backend servers {/* #using-the-api-on-backend-servers */}
-In order to successfully use the API on backend Spigot servers when using a proxy, `send-floodgate-data` must be set to `true` on the proxy Floodgate's config, and the `key.pem` file must be identical between all Floodgate instances.
+In order to successfully use the API on backend Spigot servers when using a proxy, `send-floodgate-data` must be set to `true` in the EduFloodgate config of the proxy, and the `key.pem` file must be identical between all EduFloodgate instances.
