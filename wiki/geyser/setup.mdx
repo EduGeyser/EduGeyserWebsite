@@ -54,7 +54,7 @@ export const SetupGuide = () => {
         <Tabs queryString='host' className='tabs-host-type'>
             <TabItem value='provider' label={<MDXTranslatable.setup.host_provider/>} default>
                 <Admonition type="info">
-                    Hosts that install Geyser for you install standard Geyser, not EduGeyser. Install the EduGeyser jar yourself with the steps below. If your host updates Geyser automatically, turn that off, or it replaces EduGeyser with standard Geyser again.
+                    The instructions for each host are written for standard Geyser. Hosts that install Geyser for you install standard Geyser, not EduGeyser, so install the EduGeyser jar yourself. If your host updates Geyser automatically, turn that off, or it replaces EduGeyser with standard Geyser again.
                 </Admonition>
                 <ProviderSelector setProvider={setProvider} />
                 {provider ? (
