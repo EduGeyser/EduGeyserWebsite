@@ -1,14 +1,14 @@
 ---
-title: Using Geyser with Consoles
+title: Using EduGeyser with Consoles
 description: >-
-  Information on how to use Geyser with consoles, including how to join servers
+  Information on how to use EduGeyser with consoles, including how to join servers
   on console versions of Bedrock Edition.
 crowdin_page_id: 2b692367-58d4-469b-a795-0621539456eb
 ---
 
-# Using Geyser with Consoles
+# Using EduGeyser with Consoles
 
-Consoles can't join third-party servers like Geyser out of the box, but there are a few ways around it:
+Consoles can't join third-party servers like an EduGeyser server out of the box, but there are a few ways around it:
 
 - **[BedrockConnect](#bedrockconnect)** - change your console's DNS and pick a server from an in-game menu.
 - **[MCXboxBroadcast](#mcxboxbroadcast)** - advertises your server through a bot account so it appears in game as a friend's world.
@@ -16,7 +16,7 @@ Consoles can't join third-party servers like Geyser out of the box, but there ar
 
 ## BedrockConnect {/* #bedrockconnect */}
 
-[BedrockConnect](https://github.com/Pugmatt/BedrockConnect) is a program (not affiliated with GeyserMC) that lets console players join third-party servers by changing the console's DNS. Once it's set, joining one of the featured servers in Minecraft's Servers tab opens the BedrockConnect menu, where you can add and connect to any Geyser server.
+[BedrockConnect](https://github.com/Pugmatt/BedrockConnect) is a program (not affiliated with GeyserMC) that lets console players join third-party servers by changing the console's DNS. Once it's set, joining one of the featured servers in Minecraft's Servers tab opens the BedrockConnect menu, where you can add and connect to any EduGeyser server.
 
 Setup instructions for each console are on the [BedrockConnect GitHub page](https://github.com/Pugmatt/BedrockConnect).
 
@@ -30,13 +30,15 @@ try one of the other BedrockConnect servers on the [BedrockConnect GitHub page](
 
 ## MCXboxBroadcast {/* #mcxboxbroadcast */}
 
-[MCXboxBroadcast](https://github.com/MCXboxBroadcast/Broadcaster) puts your Geyser server on a bot Xbox account's friends list, so it shows up on the Worlds tab in game. Players friend that account and join from there, with no DNS changes. Unlike the other methods, this one is set up by the server owner rather than each player. It runs alongside the server, either on its own or as a Geyser extension.
+[MCXboxBroadcast](/wiki/other/mcxboxbroadcast) puts your EduGeyser server on a bot Xbox account's friends list, so it shows up on the Worlds tab in game. Players friend that account and join from there, with no DNS changes. Unlike the other methods, this one is set up by the server owner rather than each player. It runs as a Geyser extension.
 
-Setup instructions are on the [MCXboxBroadcast GitHub page](https://github.com/MCXboxBroadcast/Broadcaster#installation).
+Use the EduGeyser build of MCXboxBroadcast, not the standard one. It advertises the NetherNet endpoint of EduGeyser itself, so players connect to your server directly.
+
+Setup instructions are on the [MCXboxBroadcast page](/wiki/other/mcxboxbroadcast#installation).
 
 ## LAN Emulation {/* #lan-emulation */}
 
-These apps make your server look like a LAN game. Run one on another device, point it at your Geyser server, and it'll show up on the Worlds tab on your console.
+These apps make your server look like a LAN game. Run one on another device, point it at your EduGeyser server, and it'll show up on the Worlds tab on your console.
 
 | App | iOS | Android | Desktop | Notes |
 | --- | --- | --- | --- | --- |

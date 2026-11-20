@@ -140,7 +140,7 @@ export const MDXTranslatable = {
             <Translate id="mdx.setup.https_step" values={{
                 httpsGuide: <Link to='/wiki/geyser/nethernet-https'><Translate id="mdx.setup.https_step.guide">HTTPS for NetherNet</Translate></Link>
             }}>
-                {"EduGeyser gets a certificate for your server's IP address from Let's Encrypt and serves signaling over HTTPS, so you do not have to set anything up. Without a valid certificate it uses plain HTTP, and Minecraft shows players a \"Trust on First Use?\" prompt the first time they join. To use a certificate of your own, see {httpsGuide}."}
+                {"EduGeyser gets a certificate for your server's IP address from Let's Encrypt and serves signaling over HTTPS. For this, TCP port 80 or 443 of your server must be reachable from the internet. Without a valid certificate it uses plain HTTP, and Minecraft shows players a \"Trust on First Use?\" prompt the first time they join. To use a certificate of your own, see {httpsGuide}."}
             </Translate>
         ),
         floodgate_info: () => (

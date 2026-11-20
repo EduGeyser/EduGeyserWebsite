@@ -1,11 +1,11 @@
 ---
 title: Port forwarding
-description: Information on how to set up port forwarding required for Geyser.
+description: Information on how to set up port forwarding required for EduGeyser.
 crowdin_sync: true
 crowdin_page_id: be7c5a22-1e8e-4ffe-8d13-7d763dd75886
 ---
 
-This page contains information on how to set up port forwarding required for Geyser to work when self-hosting.
+This page contains information on how to set up port forwarding required for EduGeyser to work when self-hosting.
 There are also guides for specific configurations, such as Docker/Pterodactyl, or on specific VPS/KVM providers, such as OVH or Oracle Cloud. 
 
 :::caution
@@ -16,14 +16,15 @@ If you are using a Minecraft server hosting provider (e.g. Aternos, or Nodecraft
 
 :::info[Ports that need to be opened]
 
-With NetherNet, the Geyser port (by default 19132) has to be open for **both TCP and UDP**: players find the server over TCP (signaling), and play on it over UDP.
-If you use the "NetherNet and RakNet" option, also open the `webrtc-port` for UDP.
-With external signaling, such as [Warden](https://warden.cloud), only UDP for WebRTC is needed.
+The EduGeyser port (by default 19132) has to be open for **both TCP and UDP**: players find the server over TCP (signaling), and play on it over UDP.
+If you set `webrtc-port` or `port` under `signaling` in the `bedrock` section of the config, open those ports instead: the `webrtc-port` for UDP, and the signaling `port` for TCP.
+In the `nxs` signaling mode, EduGeyser does not use the TCP port, so only UDP is needed. Education players cannot join through the default signaling service, [Warden](https://warden.cloud), so they can then only join with a connection ID or a join code.
+For the [automatic HTTPS certificate](/wiki/geyser/nethernet-https), TCP port 80 or 443 also has to reach this machine. This is optional: without it, players see a trust prompt on their first join.
 
 :::
 
 ## Port forwarding on Linux/Windows/macOS {/* #port-forwarding-on-linuxwindowsmacos */}
-To allow others to play on your server, you will need to set up port forwarding on the device hosting Geyser.
+To allow others to play on your server, you will need to set up port forwarding on the device hosting EduGeyser.
 Additionally, you will need to port forward the port on your router/modem (in other words, allow and route traffic on that port to the proper machine) if you want the server to be accessible outside your own home network. 
 Forward it for both TCP and UDP; many routers offer a "TCP/UDP" or "Both" option for this.
 See [here](https://www.howtogeek.com/66214/how-to-forward-ports-on-your-router/) or [here](https://www.lifewire.com/how-to-port-forward-4163829) for helpful guides.
@@ -62,7 +63,7 @@ To open a port on Windows, you will need to open the port through the Windows Fi
   9. Repeat these steps, selecting "TCP" in step 5 and naming the rule e.g. "Geyser (TCP)".
 
 ### Linux {/* #linux */}
-Different Linux distributions, even different VPS providers ship and configure different firewalls. In the following examples, we will use `19132` as the port to open, but you should replace this with the port you are using for Geyser.
+Different Linux distributions, even different VPS providers ship and configure different firewalls. In the following examples, we will use `19132` as the port to open, but you should replace this with the port you are using for EduGeyser.
 
 - `ufw` is a simple firewall front-end for iptables that is commonly used on Ubuntu and Debian. To open a port on TCP and UDP, run the following commands:
   ```bash
@@ -102,7 +103,7 @@ See [here](https://pterodactyl.io/community/games/minecraft.html#allocations-in-
 
 ![Pterodactyl panel, Network section](/img/wiki/port-forwarding/pterodactyl-1.png)
 
-There are also different Geyser eggs for Pterodactyl, which can be found [here](https://github.com/GeyserMC/pterodactyl-stuff).
+GeyserMC's [Geyser eggs for Pterodactyl](https://github.com/GeyserMC/pterodactyl-stuff) download standard Geyser, not EduGeyser, so do not use them to install EduGeyser.
 
 :::caution
 
@@ -111,7 +112,7 @@ If you are not able to allocate ports in the Pterodactyl panel, you will need to
 :::
 
 ### Docker {/* #docker */}
-For Geyser to work under Docker (e.g. using [Itzg's Docker image](https://github.com/itzg/docker-minecraft-server)), you will need to add the Geyser port on TCP and UDP to the docker-compose file. This is done by adding the following to the `ports` section:
+For EduGeyser to work under Docker (e.g. using [Itzg's Docker image](https://github.com/itzg/docker-minecraft-server)), you will need to add the EduGeyser port on TCP and UDP to the docker-compose file. This is done by adding the following to the `ports` section:
 ```yaml
 ports:
     - "25565:25565"
@@ -123,12 +124,12 @@ Alternatively, add the ports with the `-p 19132:19132 -p 19132:19132/udp` flags 
 
 
 ## Issues with specific VPS/KVM providers {/* #issues-with-specific-vpskvm-providers */}
-Some providers, such as OVH, Oracle Cloud, and SoYouStart, have a firewall that blocks the ports Geyser needs by default/in most cases.
+Some providers, such as OVH, Oracle Cloud, and SoYouStart, have a firewall that blocks the ports EduGeyser needs by default/in most cases.
 
 ### OVH and SoYouStart {/* #ovh-and-soyoustart */}
 OVH's GAME firewall filters traffic with rules made for specific games. The Minecraft Bedrock and Minecraft Pocket Edition rules currently only support RakNet, the protocol Bedrock used before NetherNet.
 With NetherNet, players find the server over HTTP (TCP) and play over WebRTC (UDP), which these rules currently do not support.
-For now, use the `Other` rule for the Geyser port(s) instead.
+For now, use the `Other` rule for the EduGeyser port(s) instead.
 
 :::caution
 
@@ -141,20 +142,20 @@ If you do not have access to these firewall settings, but got linked to this pag
 OVH:
 1. Navigate to `Network interfaces`
 2. Click on the `...` button on the table for your IP -> then `...` and `Configure the GAME firewall` -> `Add rule` -> `Other protocol`
-3. Add your Geyser port into `outgoing port`. If you use the "NetherNet and RakNet" option, add a rule for the `webrtc-port` as well.
-4. If you use OVH's Edge Network Firewall, make sure it allows the Geyser port over both TCP and UDP.
+3. Add your EduGeyser port into `outgoing port`. If you set a separate `webrtc-port`, add a rule for it as well.
+4. If you use OVH's Edge Network Firewall, make sure it allows the EduGeyser port over both TCP and UDP.
 
 SoYouStart (subsidiary of OVH):
 1. Click the IP tab.
 2. Click the gear at the right of the public IP address; select "Game mitigation".
 3. Pick "Add a rule".
-4. Select "Other" in the dropdown list and enter the Geyser port. If you use the "NetherNet and RakNet" option, add the `webrtc-port` as well.
+4. Select "Other" in the dropdown list and enter the EduGeyser port. If you set a separate `webrtc-port`, add it as well.
 5. Save and wait a few seconds for the changes to come into effect.
 
 ### Oracle Cloud/OCI {/* #oracle-cloudoci */}
-By default, Oracle Cloud will block all incoming traffic except for SSH and RDP. This must be resolved within Oracle Cloud itself and the Compute Instance running Geyser.
+By default, Oracle Cloud will block all incoming traffic except for SSH and RDP. This must be resolved within Oracle Cloud itself and the Compute Instance running EduGeyser.
 
-The steps below assume that you are using the default ports for the Java server and Geyser, and should be adjusted accordingly.
+The steps below assume that you are using the default ports for the Java server and EduGeyser, and should be adjusted accordingly.
 
 1. Find your Compute Instance in the OCI Console
 2. Click on the instances Virtual Cloud Network (this will be under "Instance details")
@@ -165,7 +166,7 @@ The steps below assume that you are using the default ports for the Java server 
    - Set "Source CIDR" to `0.0.0.0/0`
    - Set "Destination Port Range" to `25565-25565`
    - Select "Another Ingress Rule"
-7. Configure rules for Geyser, once for TCP and once for UDP
+7. Configure rules for EduGeyser, once for TCP and once for UDP
    - Set "Source CIDR" to `0.0.0.0/0`
    - Set "Destination Port Range" to `19132-19132`
    - Set "IP Protocol" to TCP
@@ -174,7 +175,7 @@ The steps below assume that you are using the default ports for the Java server 
 
 #### Oracle Linux {/* #oracle-linux */}
 
-Run the following commands to allow Minecraft and Geyser through the OS firewall:
+Run the following commands to allow Minecraft and EduGeyser through the OS firewall:
 
 ```bash
 sudo firewall-cmd --add-port=25565/tcp --permanent
@@ -185,7 +186,7 @@ sudo firewall-cmd --reload
 
 #### Ubuntu {/* #ubuntu */}
 
-Run the following commands to allow Minecraft and Geyser through the OS firewall:
+Run the following commands to allow Minecraft and EduGeyser through the OS firewall:
 
 ```bash
 sudo ufw allow 25565/tcp
