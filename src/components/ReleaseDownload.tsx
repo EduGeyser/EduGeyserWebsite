@@ -102,7 +102,7 @@ export const ReleaseDownload: React.FC<ReleaseDownloadProps> = ({ repository, mi
  * Asks GitHub for the latest release, then the Codeberg mirror.
  *
  * GitHub answers only 60 requests per hour from one address without a login,
- * and a school network shares one address.
+ * which a network that shares one address can use up.
  */
 async function fetchLatestRelease(repository: string, mirror?: string): Promise<Release | undefined> {
     const urls = [`https://api.github.com/repos/${repository}/releases/latest`];
