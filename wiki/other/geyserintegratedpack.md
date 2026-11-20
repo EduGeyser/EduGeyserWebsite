@@ -7,7 +7,7 @@ crowdin_page_id: 6fa53f1f-ce87-4a0e-9a57-df4ce90b0023
 ---
 
 :::info
-Geyser includes the GeyserIntegratedPack (previously called "GeyserOptionalPack"), you do not need to add it manually!
+EduGeyser includes the GeyserIntegratedPack (previously called "GeyserOptionalPack"), you do not need to add it manually!
 See the "[Migration](#migration)" section for further details.
 :::
 
@@ -34,22 +34,22 @@ Implementation details for those interested in how features are added can be fou
 
 ## Migration from GeyserOptionalPack {/* #migration */}
 
-Users previously using the GeyserOptionalPack should remove it to allow Geyser to serve the GeyserIntegratedPack instead.
+Users previously using the GeyserOptionalPack should remove it to allow EduGeyser to serve the GeyserIntegratedPack instead.
 This change has one main benefit: automatic updates, and it is a preparation for advanced features that are tied-in to Geyser (such 
 as a proper Java-style attack indicator!). 
 
-You can also disable the GeyserIntegratedPack in Geyser's config if you do not wish to have these changes applied.
+You can also disable the GeyserIntegratedPack in EduGeyser's config (`enable-integrated-pack`) if you do not wish to have these changes applied.
 
 ### What changed? {/* #what-changed */}
 - The resource pack uuid and version have been changed
 - The GeyserIntegratedPack is being sent with a lower priority in the clients resource pack stack (the order in which 
 resource packs are applied), so manual overrides are possible
-- With Geyser including the pack, you no longer need to worry about updating the pack yourself!
+- With EduGeyser including the pack, you no longer need to worry about updating the pack yourself!
 
 ### How to migrate? {/* #how-to-migrate */}
 
-If you previously downloaded the GeyserOptionalPack from Geyser's download page, you can simply remove it from Geyser's
-`packs` folder and let Geyser apply the GeyserIntegratedPack - and you're done!
+If you previously downloaded the GeyserOptionalPack from Geyser's download page, you can simply remove it from EduGeyser's
+`packs` folder and let EduGeyser apply the GeyserIntegratedPack - and you're done!
 
 However, if you were applying modifications to the resource pack, there are more things to be done:
 - You should separate out your changes into a separate resource pack. The GeyserIntegratedPack has a low priority in the 
@@ -57,8 +57,8 @@ resource pack stack, so your changes in your resource pack will take priority.
 - If you modify entity definitions that the GeyserIntegratedPack changes, make sure to merge the definitions manually!
 
 Users utilizing the UrlPackCodec should also serve the GeyserIntegratedPack instead (available [here](https://github.com/GeyserMC/GeyserIntegratedPack)).
-Geyser will still perform checks to ensure the "manually" included version isn't outdated, so we recommend to regularly poll 
-Geyser's downloads API for pack updates.
+EduGeyser will still perform checks to ensure the "manually" included version isn't outdated, so we recommend to regularly poll 
+Geyser's downloads API for pack updates. EduGeyser expects the version of the pack that its own release includes.
 
 ## Resource pack conflicts {/* #resource-pack-conflicts */}
 

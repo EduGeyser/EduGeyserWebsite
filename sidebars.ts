@@ -139,6 +139,8 @@ const sidebars: SidebarsConfig = {
 
     otherSidebar: [
         'other/index',
+        'other/mcxboxbroadcast',
+        'other/signing-relay',
         'other/geyserconnect',
         'other/thirdpartycosmetics',
         'other/geyserintegratedpack',

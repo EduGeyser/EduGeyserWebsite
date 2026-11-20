@@ -10,6 +10,6 @@ crowdin_page_id: 364493c4-0184-4baa-bf19-29cd5a523491
 
 :::info
 This page has been [moved](/wiki/other/geyserintegratedpack/).
-Geyser now includes the GeyserIntegratedPack, so users no longer need to manually add this resource pack as it is natively integrated
-into Geyser!
+EduGeyser now includes the GeyserIntegratedPack, so users no longer need to manually add this resource pack as it is natively integrated
+into EduGeyser!
 :::

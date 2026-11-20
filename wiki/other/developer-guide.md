@@ -1,31 +1,31 @@
 ---
 title: Developer Guide
-description: A guide for developers who want to contribute to GeyserMC projects.
+description: A guide for developers who want to build EduGeyser or contribute to it.
 crowdin_page_id: 4bb5f78c-33f5-4fb1-8950-a01e8f896f39
 ---
 
 # Compiling {/* #compiling */}
-1. Clone the repo to your computer.
-2. Make sure that you have Java 21 installed.
-3. Navigate to the Geyser root directory and run `git submodule update --init --recursive`. This command downloads all the needed submodules for Geyser and is a crucial step in this process.
-4. Run `./gradlew build` and locate to `bootstrap/<platform>/build/` folder.
+1. Clone the [EduGeyser repository](https://github.com/EduGeyser/EduGeyser) to your computer.
+2. Make sure that you have JDK 27 installed.
+3. Navigate to the EduGeyser root directory and run `git submodule update --init --recursive`. This command downloads all the needed submodules for EduGeyser and is a crucial step in this process.
+4. Run `./gradlew build` and locate to `bootstrap/<platform>/build/libs/` folder. The Fabric and NeoForge jars are in `bootstrap/mod/<platform>/build/libs/`.
 
 # Project layout {/* #project-layout */}
 
-Geyser's code is divided into different modules. For example:
+EduGeyser's code is divided into different modules. For example:
 
-- `bootstrap` is where we hold the specific platform code. So if you're porting Geyser to a new platform, or working with platform-specific code, you likely want to be in here.
-- `core` is where connections are handled and the data/packet conversion is done. The majority of Geyser work is held here.
+- `bootstrap` is where we hold the specific platform code. So if you're porting EduGeyser to a new platform, or working with platform-specific code, you likely want to be in here.
+- `core` is where connections are handled and the data/packet conversion is done. The majority of EduGeyser work is held here.
 - `api` is where the Geyser API is found.
-- `build-logic` is where the Kotlin Gradle plugins used to build Geyser are.
+- `build-logic` is where the Kotlin Gradle plugins used to build EduGeyser are.
 
 # Compiler/IDE Tools {/* #compiler-ide-tools */}
 
 ## Lombok {/* #lombok */}
 
-*Note that the latest version of IntelliJ IDEA does not require additional setup in order to develop with Geyser.*
+*Note that the latest version of IntelliJ IDEA does not require additional setup in order to develop with EduGeyser.*
 
-If you're using an IDE for editing any of the GeyserMC projects you will most likely need to install the Project Lombok plugin as it is used to generate a bunch of handy functions. 
+If you're using an IDE for editing EduGeyser you will most likely need to install the Project Lombok plugin as it is used to generate a bunch of handy functions. 
 You can edit without it but you may get missing functions and or other issues displayed in your IDE. Please see the IDE section on their site for the supported plugins and install methods [https://projectlombok.org/setup/overview](https://projectlombok.org/setup/overview).
 
 # Protocol Information {/* #protocol-information */}
@@ -64,4 +64,4 @@ NBTExplorer is a tool for viewing and editing NBT data for Java edition, this al
 ## Windows 10 Multi-Version Launcher {/* #windows-10-multi-version-launcher */}
 The Windows 10 Multi-Version launcher allows you to switch between release and beta versions of Minecraft Bedrock. Its GitHub repository can be viewed [here](https://github.com/MCMrARM/mc-w10-version-launcher/).
 Alternatively, use FoxyNoTail's Version Switcher, found [here](https://foxynotail.com/software/mcbe-switcher).
-Note: To apply the [loopback fix](/wiki/geyser/fixing-unable-to-connect-to-world#windows-1011) for Minecraft Preview, use the following loopback restriction lifting command with the different app ID: `CheckNetIsolation LoopbackExempt -a -n="Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe"`
+Note: To apply the loopback fix for Minecraft Preview, use the following loopback restriction lifting command with the different app ID: `CheckNetIsolation LoopbackExempt -a -n="Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe"`

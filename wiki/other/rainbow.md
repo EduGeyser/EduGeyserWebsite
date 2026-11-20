@@ -8,7 +8,7 @@ Rainbow is a client-sided Minecraft mod to convert resource packs with custom co
 an equivalent resource pack for Bedrock Edition, together with custom mappings to be used in Geyser. Rainbow is available
 for the Fabric modloader.
 
-Rainbow can be downloaded at [our website](https://geysermc.org/download?project=other-projects&rainbow=expanded),
+Rainbow can be downloaded at the [downloads page](/download/?project=other-projects&rainbow=expanded),
 or over at [Modrinth](https://modrinth.com/mod/rainbow-mod).
 
 :::info
@@ -28,11 +28,11 @@ This project is in early development! Any bugs and issues should be reported at 
 
 You can use Rainbow to convert custom content of datapacks (that require a resource pack), custom content plugins like Nexo or ItemsAdder, or even
 server-side only Fabric/NeoForge mods, such as Polymer mods. However, these custom content providers may use
-[item displays](https://minecraft.wiki/w/Display), which Geyser does not yet support. This may result in your custom blocks or items
+[item displays](https://minecraft.wiki/w/Display), which EduGeyser does not yet support. This may result in your custom blocks or items
 not rendering on Bedrock when placed in the world.
 
 You can use extensions created by the community, such as [GeyserDisplayEntity](https://github.com/GeyserExtensionists/GeyserDisplayEntity),
-to add support for item displays to Geyser. However, keep in mind that these are not created by or affiliated with Geyser,
+to add support for item displays to Geyser. However, keep in mind that these are not created by or affiliated with Geyser or EduGeyser,
 and as such any issues that may occur should not be reported to us.
 
 ## Usage {/* #usage */}
@@ -48,12 +48,12 @@ Generally, you use Rainbow as follows:
 3. You can then start converting (or "mapping") custom content to be exported in your Bedrock resource pack. You can find a full list of ways to map custom content below.
 4. Run `/rainbow finish` to finish your conversion. Rainbow will then output the generated resource pack and additional files to `.minecraft/rainbow/<pack name>`. You can click the `Wrote pack to disk` message in chat to open that folder.
 5. In this folder, you'll find 4 important files/folders:
-    - `custom_mappings`: you need to put the files in here in the `custom_mappings` folder in Geyser's config folder. These are the generated Geyser mappings.
-    - `pack.zip`: this is the generated resource pack for Bedrock Edition. You need to put this file in the `packs` folder in Geyser's config folder.
-    - `lang`: you need to put all files in this folder in the `locales/overrides` folder in Geyser's config folder.
+    - `custom_mappings`: you need to put the files in here in the `custom_mappings` folder in EduGeyser's config folder. These are the generated Geyser mappings.
+    - `pack.zip`: this is the generated resource pack for Bedrock Edition. You need to put this file in the `packs` folder in EduGeyser's config folder.
+    - `lang`: you need to put all files in this folder in the `locales/overrides` folder in EduGeyser's config folder.
       - The folder can be empty or non-existent if no language files were found. This is usually not an issue!
     - `report.txt`: you don't need to do anything with this file, but it contains information about generated assets and possible problems that occurred. It can be useful to diagnose potential issues with Rainbow, and you should upload it when filing a bug report.
-6. Once you've taken all the necessary steps and uploaded the generated content to your Geyser server, restart your server. If everything went well, Bedrock users should now see your custom content!
+6. Once you've taken all the necessary steps and uploaded the generated content to your EduGeyser server, restart your server. If everything went well, Bedrock users should now see your custom content!
 
 ### Mapping custom blocks {/* #mapping-custom-blocks */}
 
@@ -164,7 +164,7 @@ Rainbow is currently capable of the following:
       - Is able to translate display transformations for the head, first-person and third-person item slots.
    - Custom sounds.
 - Generating working animated (flipbook) textures for 2D items and 3D items that make use of a single texture only.
-- Exporting merged language files from loaded resource packs to a folder, for easy copying to Geyser's `locales/overrides` folder.
+- Exporting merged language files from loaded resource packs to a folder, for easy copying to EduGeyser's `locales/overrides` folder.
    - Files from different resource packs for the same language are merged together.
 
 ## Contributing {/* #contributing */}

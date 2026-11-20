@@ -25,7 +25,7 @@ Not only is this project in early beta, it does **not** convert custom items! Pl
 3. Change the output pack name. This is the name shown to the Bedrock client.
 4. Hit the convert button to start the conversion process. This step may take a while.
 5. Once completed, the converter Bedrock edition resource pack will be in the same place as where your Java pack was. 
-You can now either use the pack on the Bedrock client, or place it in the `packs` folder in your Geyser server.
+You can now either use the pack on the Bedrock client, or place it in the `packs` folder in your EduGeyser server.
 
 ## Download {/* #download */}
 

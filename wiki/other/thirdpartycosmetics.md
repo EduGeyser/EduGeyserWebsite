@@ -1,6 +1,6 @@
 ---
 title: ThirdPartyCosmetics
-description: An optional Bedrock resource pack to extend Geyser functionality.
+description: An extension that adds support for loading ears and other third party cosmetics on Java players.
 crowdin_page_id: d5a3bd38-3b97-4068-8051-f0247e12acc1
 ---
 
@@ -8,7 +8,11 @@ crowdin_page_id: d5a3bd38-3b97-4068-8051-f0247e12acc1
 
 ThirdPartyCosmetics is an extension that adds support for loading ears and other third party cosmetics on java players.
 
+:::note
+ThirdPartyCosmetics is a GeyserMC project made for Geyser. EduGeyser keeps Geyser's API, so it loads extensions made for Geyser. Whether every feature of ThirdPartyCosmetics works with EduGeyser has not been verified.
+:::
+
 ## Installation {/* #installation */}
-1. Install Geyser for your platform
-2. Drop the `ThirdPartyCosmetics.jar` into the Geyser `extensions` folder (EG: `plugins/Geyser-Spigot/extensions`)
+1. Install EduGeyser for your platform
+2. Drop the `ThirdPartyCosmetics.jar` into EduGeyser's `extensions` folder (EG: `plugins/Geyser-Spigot/extensions`)
 3. Start the server

@@ -1,7 +1,7 @@
 ---
 title: Overview
 permalink: /other/
-description: Other projects or guides not directly referring to Geyser or Floodgate.
+description: Other projects or guides not directly referring to EduGeyser or EduFloodgate.
 crowdin_page_id: 7b8484bd-79ef-4867-ae1b-6d35acf96c48
 ---
 
@@ -10,11 +10,18 @@ import { useDocById } from '@docusaurus/plugin-content-docs/client'
 
 # Overview of Other projects {/* #overview-of-other-projects */}
 
-The "other" category provides you with information about different projects that are not Geyser or Floodgate.
-This includes community projects, but also other projects by the GeyserMC team, such as Hurricane or Hydraulic.
+The "other" category provides you with information about different projects that are not EduGeyser or EduFloodgate.
+This includes EduGeyser's own companion projects: its build of MCXboxBroadcast and the Signing Relay.
+It also includes community projects and projects by the GeyserMC team, such as Hurricane or Hydraulic.
+
+The community projects and the projects by the GeyserMC team are made for Geyser. EduGeyser keeps Geyser's plugin name
+and API, so plugins and extensions made for Geyser load. That alone does not mean that each of these projects
+works with EduGeyser.
 
 ````mdx-code-block
 <DocCardList items={[
+    'mcxboxbroadcast',
+    'signing-relay',
     'community-geyser-projects',
     'hurricane',
     'thunder',

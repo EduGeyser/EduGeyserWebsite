@@ -10,10 +10,13 @@ Below is a list of community-compiled plugins, extensions and tools that work wi
 
 :::note
 
-As these are unofficial, the main Geyser Discord will likely be unable to help with any bugs or issues you run into. 
+As these are unofficial, the EduGeyser Discord will likely be unable to help with any bugs or issues you run into. 
 Please check the linked pages for their support systems.
 
 :::
+
+These projects are made for Geyser. EduGeyser keeps Geyser's plugin name and API, so plugins and extensions made for Geyser load.
+That alone does not mean that each of these projects works with EduGeyser.
 
 If you wish to add your own plugin to this list, please reach out in the #development channel of Geyser first!
 
@@ -127,6 +130,12 @@ Creator: [Camotoy](https://github.com/Camotoy)
 
 ## GeyserUpdater {/* #geyserupdater */}
 This is a Spigot/BungeeCord/Velocity plugin that can be used to automatically update Geyser.
+
+:::caution
+
+Do not use GeyserUpdater on a server that runs EduGeyser. EduGeyser keeps Geyser's plugin name, so a tool that updates Geyser automatically can replace EduGeyser with standard Geyser.
+
+:::
 
 - [GitHub](https://github.com/kejonaMC/GeyserUpdater)
 - [Spigot page](https://www.spigotmc.org/resources/88555/)

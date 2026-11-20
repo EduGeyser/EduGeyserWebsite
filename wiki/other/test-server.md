@@ -4,6 +4,10 @@ description: Information about joining and using the Geyser test server.
 crowdin_page_id: aa554cbe-0e59-4d71-b185-59af743471d8
 ---
 
+:::info
+This page describes the public test server of the Geyser project, which does not belong to EduGeyser.
+:::
+
 ### Details {/* #details */}
 - IP: `test.geysermc.org` (default ports on both Bedrock and Java)
 - World size: 20k x 20k
@@ -16,7 +20,7 @@ Geyser has a test server for those who want to test how Java \<-\> Bedrock cross
 
 If you can't build/destroy/interact with the world in the test server, run `/rtp` to get away from the protected spawn area.
 
-If you have any questions or problems be sure to join our [Discord](https://discord.gg/geysermc)!
+If you have any questions or problems be sure to join the GeyserMC [Discord](https://discord.gg/geysermc)!
 
 ### Commands: {/* #commands */}
 
