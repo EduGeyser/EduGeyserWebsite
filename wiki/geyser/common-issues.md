@@ -40,7 +40,7 @@ EduGeyser does not announce itself on the local network, so it does not appear i
 
 - *If using Windows 10, iOS, or Android*: add the server to the Servers list in-game.
 - *If using a console* (Xbox One, PS4, or Nintendo Switch): see the [console guide](/wiki/geyser/using-geyser-with-consoles/) for how to connect.
-- *If Bedrock players should join from their Xbox friends list*: use MCXboxBroadcast. The standard extension works, and we recommend the [EduGeyser build](/wiki/other/mcxboxbroadcast). Education Edition has no Xbox friends list.
+- *If Bedrock players should join from their Xbox friends list*: use MCXboxBroadcast. The standard extension works, but we recommend the [EduGeyser build](/wiki/other/mcxboxbroadcast). Education Edition has no Xbox friends list.
 
 *If the EduGeyser instance is locally hosted:* try using `localhost` or `0.0.0.0` as the IP address.
 *If that doesn't work, or your EduGeyser instance is on another computer in the network*: use your **local** IPv4 address.
@@ -54,11 +54,11 @@ See [here](/wiki/geyser/fixing-unable-to-connect-to-world/) for fixing "Unable t
 ### `java.net.BindException: Address already in use: bind` on startup. {/* #javanetbindexception-address-already-in-use-bind-on-startup */}
 This means something (likely another instance of EduGeyser) is running on the port you have specified in the config. Please make sure you close all applications running on this port. If you don't recall opening anything, usually restarting your computer fixes this.
 
-EduGeyser uses the Bedrock port over both TCP and UDP. If another program holds the TCP side, such as a Java server on the same port number, EduGeyser logs `HTTP signaling unavailable on TCP` with the address, and joins by address and from the Education server list do not work. In that case, set `port` under `bedrock.signaling` in the config to another TCP port, and open that port.
+EduGeyser uses the Bedrock port over both TCP and UDP. If another program holds the TCP side, such as a Java server on the same port number, EduGeyser logs `HTTP signaling unavailable on TCP` with the address. Joins by address and from the Education server list then do not work. In that case, set `port` under `bedrock.signaling` in the config to another TCP port, and open that port.
 
 ### [...]` has been compiled by a more recent version of the Java Runtime (class file version 69.0)` {/* #-has-been-compiled-by-a-more-recent-version-of-the-java-runtime */}
 
-EduGeyser needs Java 25 or newer. See this link for updating Java: https://docs.papermc.io/misc/java-install.
+EduGeyser and EduFloodgate need Java 25 or newer. See this link for updating Java: https://docs.papermc.io/misc/java-install.
 
 ### Hosting provider will not immediately open up UDP. {/* #hosting-provider-will-not-immediately-open-up-udp */}
 
@@ -71,7 +71,7 @@ One way to get around this (if you're using an online host) is to shut down your
 
 # Stuck on "Locating Server" with no errors
 
-You may need to update your Java version: EduGeyser needs Java 25 or newer. If so, update at [Adoptium.net](https://adoptium.net/).
+You may need to update your Java version: EduGeyser and EduFloodgate need Java 25 or newer. If so, update at [Adoptium.net](https://adoptium.net/).
 
 The `mtu` option of older versions is gone: it was for RakNet, which EduGeyser does not serve. To see what a connection attempt does, enable `advanced.bedrock.nethernet-debug` in the EduGeyser config, and run `geyser nethernet diagnostics` in the server console.
 

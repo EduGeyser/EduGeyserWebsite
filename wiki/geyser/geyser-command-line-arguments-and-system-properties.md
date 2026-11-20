@@ -49,7 +49,7 @@ HTTP signaling is what the config calls built-in signaling: the signaling that E
   - EduGeyser never changes the mode by itself. If the HTTP signaling port is the Java server's port, it logs an error and does not use external signaling instead.
 
 - `-DgeyserWebrtcPort=19133`
-  - The UDP port NetherNet (WebRTC) connections use. Overrides `webrtc-port`, and takes priority over `-DgeyserUdpPort`.
+  - The UDP port NetherNet (WebRTC) connections use. Overrides `webrtc-port` and takes priority over `-DgeyserUdpPort`.
   - When not set, the NetherNet port is the port from `-DgeyserUdpPort`, or else `webrtc-port` from the config, or else the Bedrock `port`.
 
 - `-DgeyserSignalingPort=19134`

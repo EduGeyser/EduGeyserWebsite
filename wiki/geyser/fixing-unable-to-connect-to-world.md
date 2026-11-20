@@ -70,7 +70,7 @@ Your server does need to be port forwarded to allow connections from outside the
 
 ### Forwarding only TCP or only UDP {/* #using-tcp-in-dns-optionsport-forwarding-instead-of-udp */}
 
-Minecraft: Java Edition uses TCP for connecting. EduGeyser uses the Bedrock Edition port over both TCP and UDP: players find the server over TCP (signaling), and play on it over UDP.
+Minecraft: Java Edition uses TCP for connecting. EduGeyser uses the Bedrock Edition port over both TCP and UDP: players find the server over TCP (signaling) and play on it over UDP.
 Forward your Bedrock Edition port with `TCP/UDP` (both protocols). With only TCP, no player can join. With only UDP, players cannot join with the server's address or from the Education server list.
 
 ### Bedrock port is less than 10000 {/* #bedrock-port-is-less-than-10000 */}

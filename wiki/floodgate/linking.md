@@ -10,7 +10,7 @@ crowdin_page_id: 34a0347b-bc2a-4239-a663-1a831e503ad6
 
 Instructions and information about how to link can also be found here: [https://link.geysermc.org/](https://link.geysermc.org/)
 
-Global Linking is a service of GeyserMC, and EduFloodgate uses it in the same way as Floodgate does. Before GeyserMC introduced Global Linking, you always had to link your Java and Bedrock account on every individual server you visited (that has Floodgate). Global Linking is here to fix that problem. Link once, join everywhere.  
+Global Linking is a service of GeyserMC, which EduFloodgate uses in the same way as Floodgate does. Before GeyserMC introduced Global Linking, you always had to link your Java and Bedrock account on every individual server you visited (that has Floodgate). Global Linking is here to fix that problem. Link once, join everywhere.  
 
 Global Linking is for Bedrock players only. Education players do not sign in with an Xbox account, so EduFloodgate never looks them up in Global Linking.
 

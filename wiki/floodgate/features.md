@@ -22,7 +22,7 @@ The command exists on Spigot, Paper, Fabric and NeoForge servers. It does not ex
 
 EduFloodgate cannot look up an Education player by name before that player joins. For this reason `fwhitelist add <name>` also stores the name in a pending whitelist. When a player with that name next joins, EduFloodgate adds the player to the whitelist and removes the pending entry. This also covers a Bedrock player when the Xbox lookup fails.
 
-- Add `edu` or `bedrock` after the name to limit the entry to that player type: `fwhitelist add Mark edu`. Without it, the entry applies to both types, and EduFloodgate also whitelists the Bedrock player whose gamertag is that name, if one exists. Use `edu` for Education players.
+- Add `edu` or `bedrock` after the name to limit the entry to that player type: `fwhitelist add Mark edu`. Without it, the entry applies to both types, so EduFloodgate also whitelists the Bedrock player whose gamertag is that name, if one exists. Use `edu` for Education players.
 - Use the name that the player has in Education Edition, with or without the prefix. Upper and lower case do not matter.
 - If the name contains spaces, wrap it in quotes: `fwhitelist add "Mark S" edu`.
 - `fwhitelist remove <name>` removes a pending entry. To remove an Education player who is already on the whitelist, use the UUID: `fwhitelist remove <uuid>`. EduFloodgate writes the UUID to the server log when it uses a pending entry.

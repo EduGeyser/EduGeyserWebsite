@@ -19,4 +19,4 @@ EduFloodgate is a fork of Floodgate, a hybrid mode server-plugin. It replaces st
 - Ability to query players through the [Global Api](/wiki/api/api.geysermc.org/global-api/), 
 - Allowing Bedrock players to link to a Java account using [Global Linking](/wiki/floodgate/linking#what-is-global-linking), or Local Linking.
 
-This is something you install in addition to EduGeyser. Unlike EduGeyser, EduFloodgate can only be installed as a plugin on Spigot (including Paper and forks), Bungeecord and Velocity, and can only be utilized on servers that have it installed. On Fabric and NeoForge servers, use EduFloodgate Modded instead. Both are on the [download page](/download/?project=floodgate).
+This is something you install in addition to EduGeyser. Unlike EduGeyser, EduFloodgate can only be installed as a plugin on Spigot (including Paper and forks), Bungeecord and Velocity, and can only be utilized on servers that have it installed. On Fabric and NeoForge servers, use EduFloodgate Modded instead. EduFloodgate needs Java 25 or newer. Both are on the [download page](/download/?project=floodgate).

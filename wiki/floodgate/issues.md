@@ -25,7 +25,7 @@ If EduGeyser and EduFloodgate are on the same server, shut down your server, del
 If EduGeyser and EduFloodgate are not on the same server and you had to copy the key file, this could also be an error related to uploading through FTP. Using ASCII will not work here, and you need to make sure you're on binary when uploading. We recommend using [WinSCP](https://winscp.net) if you need to use FTP.
 
 :::caution
-The `floodgate` folder also holds `uuid/scheme.yml` and the pending whitelist (`pending-whitelist.yml`). If you set the [UUID scheme](/wiki/floodgate/education) to `legacy`, back up `uuid/scheme.yml` and put it back before you start the server. EduFloodgate creates a missing file with `modern`, and Education players then get different UUIDs.
+The `floodgate` folder also holds `uuid/scheme.yml` and the pending whitelist (`pending-whitelist.yml`). If you set the [UUID scheme](/wiki/floodgate/education) to `legacy`, back up `uuid/scheme.yml` and put it back before you start the server. EduFloodgate creates a missing file with `modern`, so Education players then get different UUIDs.
 :::
 
 ## java.lang.NumberFormatException: For input string: "" {/* #javalangnumberformatexception-for-input-string- */}
@@ -42,7 +42,7 @@ Ensure that EduFloodgate and EduGeyser are both up-to-date.
 
 ## "Is Geyser up-to-date?" disconnect message {/* #is-geyser-up-to-date-disconnect-message */}
 
-The full message is `Expected {} arguments, got {}. Is Geyser up-to-date?`. EduGeyser sends more data about each player than standard Geyser does, and EduFloodgate expects that data. This message appears when one side is the standard project: standard Geyser with EduFloodgate, or EduGeyser with standard Floodgate.
+The full message is `Expected {} arguments, got {}. Is Geyser up-to-date?`. EduFloodgate expects more data about each player than standard Geyser sends. Only EduGeyser sends it. This message appears when one side is the standard project: standard Geyser with EduFloodgate, or EduGeyser with standard Floodgate.
 
 Use EduGeyser, and replace every Floodgate instance with EduFloodgate, on the proxy and on the backend servers. Hosts and tools that update Geyser or Floodgate automatically can replace them with the standard versions.
 
