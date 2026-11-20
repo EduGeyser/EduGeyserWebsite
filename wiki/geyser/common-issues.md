@@ -18,7 +18,7 @@ If you still can't make it work, join [our Discord](https://edugeyser.org/discor
 This usually means the server is not running EduGeyser. Verify you are using the EduGeyser jar, not standard Geyser.
 Hosts and tools that update Geyser automatically can replace EduGeyser with standard Geyser, because both use the same plugin name.
 
-### Education players have usernames like `+Mark` or `+Mark_2` {/* #education-players-have-usernames-like-mark-or-mark_2 */}
+### Education players have usernames like `+Mark` or `+Mark_1` {/* #education-players-have-usernames-like-mark-or-mark_1 */}
 This is expected. Education players get a prefix (configurable in the EduFloodgate config), and a `_N` suffix appears when two education players with the same display name are online at the same time. See [Education Players](/wiki/floodgate/education).
 
 ### Regular Bedrock players can no longer connect {/* #regular-bedrock-players-can-no-longer-connect */}
@@ -27,8 +27,8 @@ EduGeyser supports Education and Bedrock clients at the same time. If Bedrock pl
 ### Players get "Invalid Tenant ID" or are disconnected immediately {/* #players-get-invalid-tenant-id-or-are-disconnected-immediately */}
 The player's education sign in may have expired. Have them restart Education Edition to get a fresh session.
 
-# Floodgate
-For Floodgate issues see: [Floodgate: Known Issues/Caveats](/wiki/floodgate/issues/).
+# EduFloodgate {/* #floodgate */}
+For EduFloodgate issues see: [EduFloodgate: Known Issues/Caveats](/wiki/floodgate/issues/).
 
 # I can't connect! (Either the server doesn't show up in the friends list or I get "Unable to connect to world")
 * If you don't use a reverse proxy such as TCPShield make sure that `advanced.java.use-haproxy-protocol` is set to false.
@@ -36,11 +36,14 @@ To fix "Unable to connect to world" with no console errors, see [here](/wiki/gey
 
 ## If the server doesn't show up in the friends list {/* #if-the-server-doesnt-show-up-in-the-friends-list */}
 
-- *If using Windows 10, iOS, or Android*: try adding the server to the Servers list in-game.
-- *If using a console* (Xbox One, PS4, or Nintendo Switch): see [Using Geyser with Consoles](/wiki/geyser/using-geyser-with-consoles/) for how to connect.
+EduGeyser does not announce itself on the local network, so it does not appear in the friends list as a LAN game.
 
-*If the Geyser instance is locally hosted:* try using `localhost` or `0.0.0.0` as the IP address.
-*If that doesn't work, or your Geyser instance is on another computer in the network*: use your **local** IPv4 address.
+- *If using Windows 10, iOS, or Android*: add the server to the Servers list in-game.
+- *If using a console* (Xbox One, PS4, or Nintendo Switch): see the [console guide](/wiki/geyser/using-geyser-with-consoles/) for how to connect.
+- *If Bedrock players should join from their Xbox friends list*: use the [EduGeyser build of MCXboxBroadcast](/wiki/other/mcxboxbroadcast). Education Edition has no Xbox friends list.
+
+*If the EduGeyser instance is locally hosted:* try using `localhost` or `0.0.0.0` as the IP address.
+*If that doesn't work, or your EduGeyser instance is on another computer in the network*: use your **local** IPv4 address.
 
 :::warning
 
@@ -49,43 +52,44 @@ See [here](/wiki/geyser/fixing-unable-to-connect-to-world/) for fixing "Unable t
 :::
 
 ### `java.net.BindException: Address already in use: bind` on startup. {/* #javanetbindexception-address-already-in-use-bind-on-startup */}
-This means something (likely another instance of Geyser) is running on the port you have specified in the config. Please make sure you close all applications running on this port. If you don't recall opening anything, usually restarting your computer fixes this.
+This means something (likely another instance of EduGeyser) is running on the port you have specified in the config. Please make sure you close all applications running on this port. If you don't recall opening anything, usually restarting your computer fixes this.
 
-### [...]` has been compiled by a more recent version of the Java Runtime (class file version 65.0)` {/* #-has-been-compiled-by-a-more-recent-version-of-the-java-runtime */}
+EduGeyser uses the Bedrock port over both TCP and UDP. If another program holds the TCP side, such as a Java server on the same port number, EduGeyser logs `HTTP signaling unavailable on TCP` with the address, and joins by address and from the Education server list do not work. In that case, set `port` under `bedrock.signaling` in the config to another TCP port, and open that port.
 
-See this link for updating to Java 21: https://docs.papermc.io/misc/java-install.
+### [...]` has been compiled by a more recent version of the Java Runtime (class file version 69.0)` {/* #-has-been-compiled-by-a-more-recent-version-of-the-java-runtime */}
+
+EduGeyser needs Java 25 or newer. See this link for updating Java: https://docs.papermc.io/misc/java-install.
 
 ### Hosting provider will not immediately open up UDP. {/* #hosting-provider-will-not-immediately-open-up-udp */}
 
-These steps only apply for the standalone version of Geyser.
-This usually has something to do on your host's end. Most commonly, it's because they do not open up ports over the UDP protocol, which is what Minecraft: Bedrock Edition uses, opposed to Minecraft: Java Edition using TCP. 
+These steps only apply for the standalone version of EduGeyser.
+This usually has something to do on your host's end. Most commonly, it's because they do not open up ports over the UDP protocol, which carries all Bedrock and Education player traffic, opposed to Minecraft: Java Edition using TCP.
+EduGeyser also uses the Bedrock port over TCP, for HTTP signaling, so the port must be open over both.
 One way to get around this (if you're using an online host) is to shut down your server, and when asking for a server jar, select Nukkit, or any other Bedrock edition server software (you won't actually be switching to Nukkit). Afterward, open up your FTP file manager and find the Nukkit jar. Then, replace this jar with the server software you're using. Upon starting up the server, it should open up ports over UDP whilst still allowing you to use the server jar you desire.
 
 **PLEASE NOTE:** If your server automatically redownloads jars upon startup, such as with an autoupdate system, this workaround will not work. Please contact your host if this does not work for you as there is nothing we can do.
 
 # Stuck on "Locating Server" with no errors
 
-You may need to update your Java version. If so, update at [Adoptium.net](https://adoptium.net/).
+You may need to update your Java version: EduGeyser needs Java 25 or newer. If so, update at [Adoptium.net](https://adoptium.net/).
 
-Sometimes this happens in poor-network environments. There is an `advanced.bedrock.mtu` option in the Geyser config; lower this number slowly (in batches of 100), restart each time, and re-test joining.
-
-This option will most likely not help if you are getting "Unable to Connect to World" with no console logs indicating a connection.
+The `mtu` option of older versions is gone: it was for RakNet, which EduGeyser does not serve. To see what a connection attempt does, enable `advanced.bedrock.nethernet-debug` in the EduGeyser config, and run `geyser nethernet diagnostics` in the server console.
 
 # Login Failed
 
-***If you are using a plugin version:*** in your Geyser config, set your remote address to `127.0.0.1`. If that does not work, check your startup log for a message about Docker, and use that address in the remote address
+***If you are using EduGeyser-Standalone:*** make sure that `java.address` and `java.port` in your EduGeyser config point to your Java server. The plugin versions connect to the server they run on and have no such setting.
 
 ### Cannot reply to EncryptionRequestPacket without profile and access token {/* #cannot-reply-to-encryptionrequestpacket-without-profile-and-access-token */}
 
 There are two causes of this message:
 
-*Floodgate issue*:
+*EduFloodgate issue*:
 
-This message can occur with a Floodgate setup. Usually, it means that a misconfiguration occurred, or another plugin is conflicting. If you copied the Floodgate key from its folder to the Geyser folder on the same server, this is now unnecessary and you can safely remove the Geyser copy, restart, and try again.
+This message can occur with an EduFloodgate setup. Usually, it means that a misconfiguration occurred, or another plugin is conflicting. If you copied the EduFloodgate key from its folder to the Geyser folder on the same server, this is now unnecessary and you can safely remove the copy in the Geyser folder, restart, and try again.
 
-*Server is in Online Mode while Geyser is in Offline Mode*:
+*Server is in Online Mode while EduGeyser is in Offline Mode*:
 
-If you have your configuration set up like this, put simply, it won't work. If authentication for the Java server is set to online, it is expected Geyser is configured the same way. The server requires a valid Minecraft: Java Edition account, and if you aren't logging into one with Geyser, then you will be unable to join the server. If your configuration is set up properly and you're still getting this issue, it could be that your credentials are invalid.
+If you have your configuration set up like this, put simply, it won't work. If authentication for the Java server is set to online, it is expected EduGeyser is configured the same way. The server requires a valid Minecraft: Java Edition account, and if you aren't logging into one with EduGeyser, then you will be unable to join the server. If your configuration is set up properly and you're still getting this issue, it could be that your credentials are invalid.
 
 ### Connection Refused: [INSERT IP AND/OR DOMAIN] {/* #connection-refused-insert-ip-andor-domain */}
 
@@ -100,37 +104,37 @@ See [this page](/wiki/floodgate/setup/) for more information.
 See [this page](/wiki/geyser/secure-chat/).
 
 ### Mojang Resetting Account Credentials {/* #mojang-resetting-account-credentials */}
-This is unfortunately something we have no control over, and is most likely the case when you're running Geyser as a plugin on a server host or joining a friend far away from your location. If you're running Geyser locally, this should not happen to you, but what we recommend for servers is a plugin we make called [Floodgate](https://github.com/GeyserMC/Floodgate), which allows for Bedrock clients to join your server without needing a Java Edition account. Take a look [here](/wiki/floodgate) for more information.
+This is unfortunately something we have no control over, and is most likely the case when you're running EduGeyser as a plugin on a server host or joining a friend far away from your location. If you're running EduGeyser locally, this should not happen to you, but what we recommend for servers is a plugin we make called [EduFloodgate](https://github.com/EduGeyser/EduFloodgate), which allows for Bedrock and Education clients to join your server without needing a Java Edition account. Take a look [here](/wiki/floodgate) for more information.
 
 # "Invalid IP address!" from Bedrock
 This can happen if the domain you are entering resolves to a SRV record, which Bedrock does not support. Try using the IPv4 address instead.
 Additionally, this can happen when trying to specify both the ip and port in the ip tab - in which case, see [here](/img/wiki/edit_server_form.png) for how to properly connect to "test.geysermc.org:19132".
 
 # Bedrock clients freeze when opening up commands for the first time
-Disable `command-suggestions` in your Geyser config. This will stop the freezing at the expense of removing command suggestions from Bedrock clients.
+Disable `gameplay.command-suggestions` in your EduGeyser config. This will stop the freezing at the expense of removing command suggestions from Bedrock clients.
 If you're a dedicated server admin, you can have a list of commands players should be using. This will remove any unnecessary commands from tab completion as well for Java players. 
 It has other benefits too. Here's a plugin that can just do that: 
 [CommandWhitelist](https://www.spigotmc.org/resources/81326/). Alternatively, use the [HideCommands](https://github.com/Redned235/HideCommands) Geyser extension to hide commands just for Bedrock players.
 
 # Failed to load locale asset cache: Unrecognized token 'Cannot'
-This or anything else related to failing to download a locale file on startup is usually caused by java trying to connect using IPv6 and Mojang only use IPv4, so start Geyser or the server up with this flag `-Djava.net.preferIPv4Stack=true`, EG: `java -Xms1024M -Djava.net.preferIPv4Stack=true -jar Geyser.jar`
+This or anything else related to failing to download a locale file on startup is usually caused by java trying to connect using IPv6 and Mojang only use IPv4, so start EduGeyser or the server up with this flag `-Djava.net.preferIPv4Stack=true`, EG: `java -Xms1024M -Djava.net.preferIPv4Stack=true -jar EduGeyser-Standalone.jar`
 
 # Outdated client! Please use 1.x.x
 
-The server is too new or Geyser is outdated. Make sure you're on the latest Geyser.
+The server is too new or EduGeyser is outdated. Make sure you're on the [latest EduGeyser](/download).
 
 # Outdated server! I'm still on 1.x.x
 
 Update the server or ask them to install [ViaVersion](https://viaversion.com/viaversion). You can also try [VIAaaS](https://github.com/ViaVersion/VIAaaS) (ViaVersion as a Service).
 
-# Only for BungeeCord with floodgate
+# Only for BungeeCord with EduFloodgate {/* #only-for-bungeecord-with-floodgate */}
 
-If you use floodgate ensure that it is installed on all of your Spigot backend servers as following:
+If you use EduFloodgate ensure that it is installed on all of your Spigot backend servers as following:
 
-1.  `Bungee: Geyser and Floodgate`
-2.  `Lobby: floodgate`
-3.  `Server-1: floodgate`
-4.  `Server-2: floodgate`
+1.  `Bungee: EduGeyser and EduFloodgate`
+2.  `Lobby: EduFloodgate`
+3.  `Server-1: EduFloodgate`
+4.  `Server-2: EduFloodgate`
 
 And so on.
 

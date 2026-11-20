@@ -1,5 +1,5 @@
 ---
-title: Geyser and Secure Chat
+title: EduGeyser and Secure Chat
 description: >-
   Information about disabling secure chat to allow Bedrock players to chat on
   Java servers.

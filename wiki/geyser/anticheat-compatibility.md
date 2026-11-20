@@ -8,8 +8,8 @@ crowdin_page_id: 9c8e7b0f-1b55-438e-b52f-0f13a26697b6
 
 :::caution
 
-The AntiCheats listed below have been categorized based on their compatibility with Geyser. 
-This is a community-compiled list and does not indicate any endorsement from GeyserMC. Use them at your own risk!
+The AntiCheats listed below have been categorized based on their compatibility with Geyser, the project EduGeyser is a fork of.
+This is a list compiled by the Geyser community and does not indicate any endorsement from GeyserMC or EduGeyser. Use them at your own risk!
 
 :::
 

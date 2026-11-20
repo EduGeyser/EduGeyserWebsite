@@ -1,17 +1,17 @@
 ---
 title: Current Limitations
-description: Current known limitations of Geyser.
+description: Current known limitations of EduGeyser.
 crowdin_page_id: f58bc543-fe55-45d5-a896-d2651c1f2827
 ---
 
 # Current Limitations
 
-With Geyser being a protocol translator between two different games with two different codebases, there are a handful of limitations that Geyser is unfortunately unable to handle. 
+With EduGeyser being a protocol translator between two different games with two different codebases, there are a handful of limitations that EduGeyser is unfortunately unable to handle. 
 Despite Minecraft Bedrock and Java being quite close in comparison, there are some vast differences in many areas.
 
 ## Unfixable {/* #unfixable */}
 
-The following things cannot be fixed without changes to Bedrock or the Java protocol in general. As of now, they are not fixable in Geyser.
+The following things cannot be fixed without changes to Bedrock or the Java protocol in general. As of now, they are not fixable in EduGeyser.
 
 - Clickable links in chat
 - Glowing effect
@@ -23,7 +23,7 @@ The following things cannot be fixed without changes to Bedrock or the Java prot
 - Unable to see banner layers past 6
 - Movement issues around bamboo due to offset differences between Java and Bedrock. Use [Hurricane](/wiki/other/hurricane) to work around it.
 - Custom anvil recipes or custom smithing table ingredients/patterns ([GeyserMC/Geyser#4706](https://github.com/GeyserMC/Geyser/issues/4706))
-- Heights lower than -512 or higher than 512 in the overworld (and custom dimensions mapped by Geyser to the overworld), and heights lower than 0 or higher than 256 in other dimensions ([GeyserMC/Geyser#3804](https://github.com/GeyserMC/Geyser/issues/3804))
+- Heights lower than -512 or higher than 512 in the overworld (and custom dimensions mapped by EduGeyser to the overworld), and heights lower than 0 or higher than 256 in other dimensions ([GeyserMC/Geyser#3804](https://github.com/GeyserMC/Geyser/issues/3804))
 - Dolphin's Grace potion effect visuals (effects should still work correctly)
 - Invisible item frames - however, there are Bedrock edition resource packs making *all* item frames invisible 
 - Blocks (excluding jack-o-lantern) on entity heads (E.G. armor stands, players)
