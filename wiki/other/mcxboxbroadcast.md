@@ -7,7 +7,7 @@ description: >-
 
 MCXboxBroadcast is a Geyser extension that broadcasts an EduGeyser server over Xbox Live. You sign the extension in to an Xbox account. Players who are friends with that account see the server in the Friends tab in game and can join it from there.
 
-The EduGeyser build is a fork of [rtm516/MCXboxBroadcast](https://github.com/rtm516/MCXboxBroadcast). It advertises EduGeyser's own NetherNet endpoint, so players connect directly and stay in the Xbox session while they play. There is no transfer step and no separate NetherNet server.
+The standard [MCXboxBroadcast](https://github.com/rtm516/MCXboxBroadcast) works on EduGeyser exactly as it does on standard Geyser. We recommend the EduGeyser build, a fork with optimizations made for EduGeyser: it advertises EduGeyser's own NetherNet endpoint, so players connect directly and stay in the Xbox session while they play. There is no transfer step and no separate NetherNet server. This page describes the EduGeyser build.
 
 - Download: [GitHub releases](https://github.com/EduGeyser/MCXboxBroadcast/releases) (file `MCXboxBroadcastExtension.jar`)
 - Source: [EduGeyser/MCXboxBroadcast](https://github.com/EduGeyser/MCXboxBroadcast)
@@ -31,7 +31,7 @@ Friends list joins use the same NetherNet UDP port as all other players, so ther
 
 ## Installation
 
-1. If the standard MCXboxBroadcast extension is installed, remove it first. Both use the extension id `mcxboxbroadcast`.
+1. If the standard MCXboxBroadcast extension is installed, remove it first. Both use the extension id `mcxboxbroadcast`, so only one of them can be installed.
 2. Download `MCXboxBroadcastExtension.jar` from the [releases page](https://github.com/EduGeyser/MCXboxBroadcast/releases).
 3. Put the file into EduGeyser's `extensions` folder (for example `plugins/Geyser-Spigot/extensions`).
 4. Restart the server.

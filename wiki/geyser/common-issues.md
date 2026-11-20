@@ -40,7 +40,7 @@ EduGeyser does not announce itself on the local network, so it does not appear i
 
 - *If using Windows 10, iOS, or Android*: add the server to the Servers list in-game.
 - *If using a console* (Xbox One, PS4, or Nintendo Switch): see the [console guide](/wiki/geyser/using-geyser-with-consoles/) for how to connect.
-- *If Bedrock players should join from their Xbox friends list*: use the [EduGeyser build of MCXboxBroadcast](/wiki/other/mcxboxbroadcast). Education Edition has no Xbox friends list.
+- *If Bedrock players should join from their Xbox friends list*: use MCXboxBroadcast. The standard extension works, and we recommend the [EduGeyser build](/wiki/other/mcxboxbroadcast). Education Edition has no Xbox friends list.
 
 *If the EduGeyser instance is locally hosted:* try using `localhost` or `0.0.0.0` as the IP address.
 *If that doesn't work, or your EduGeyser instance is on another computer in the network*: use your **local** IPv4 address.
