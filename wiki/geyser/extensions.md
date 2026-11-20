@@ -34,8 +34,8 @@ Check out Modrinth's Geyser extensions section under the "plugins" tab!
 
 ## Installing Extensions {/* #installing-extensions */}
 
-To install an extension, simply put the extension .jar file into Geyser's `extensions` folder. 
-Then, restart Geyser (or the server Geyser runs on).
+To install an extension, simply put the extension .jar file into EduGeyser's `extensions` folder. 
+Then, restart EduGeyser (or the server EduGeyser runs on).
 
 ## Updating Extensions {/* #updating-extensions */}
 To update extensions, use the `update` folder within the extensions directory as follows:
@@ -48,6 +48,8 @@ To update extensions, use the `update` folder within the extensions directory as
 
 The easiest way to create an extension would be utilizing [this official template](https://github.com/GeyserMC/GeyserExtensionTemplate/). 
 Simply create a new repository from the template, customize the `extension.yml` & `settings.gradle` files, and get started making the extension.
+
+EduGeyser loads extensions that are built for standard Geyser. Compile your extension against the Geyser API artifact of upstream Geyser. See [Getting Started with the API](/wiki/geyser/getting-started-with-the-api) for the API version that EduGeyser provides.
 
 Geyser recognizes extensions when they have a file called `extension.yml` in the jars `resources` folder.
 
@@ -73,6 +75,10 @@ Explanations for the individual fields:
 - api: The Geyser API version your extension targets.
 - authors: The author(s) of the extension. To add more than one entry, separate entries with a comma.
 - dependencies: The dependencies of the extension. Each dependency has a load order and required property with defaults of `BEFORE` and `true` respectively.
+
+:::warning
+Do not use the id `edu`. EduGeyser reserves it for its Education features and removes an extension that has this id.
+:::
 
 ## Creating the main class {/* #creating-the-main-class */}
 
@@ -149,6 +155,6 @@ See [here](/wiki/geyser/events) for documentation. You do not need to register t
 
 ## Facing troubles with extensions? {/* #facing-troubles-with-extensions */}
 
-- Make sure you are using the latest version of Geyser - older versions might not have the latest API changes.
+- Make sure you are using the latest version of EduGeyser - older versions might not have the latest API changes.
 - Add debug prints.
-- Ask in the #development channel in the [Geyser Discord server](https://discord.gg/geysermc).
+- Ask in the [EduGeyser Discord server](https://edugeyser.org/discord).

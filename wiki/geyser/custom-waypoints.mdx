@@ -1,7 +1,7 @@
 ---
 title: Custom Waypoint Icons
 description: >-
-  Geyser supports custom locator bar icons (also known as waypoint icons),
+  EduGeyser supports custom locator bar icons (also known as waypoint icons),
   though they have to be mapped manually.
 crowdin_page_id: eb3b4451-28ab-45e6-a683-d7857bc2002a
 ---
@@ -13,22 +13,22 @@ Minecraft: Java Edition supports showing custom icons on the locator bar. These 
 Java Edition, are implemented through custom "waypoint styles" in a resource pack. These waypoint styles specify a near
 and far distance in blocks, and a list of sprites to display on the locator bar.
 
-Bedrock Edition also supports custom waypoint icons through behaviour + resource packs. In Geyser, these are implemented through custom JSON mappings, similar to custom block or item mappings, alongside a Bedrock resource pack.
+Bedrock Edition also supports custom waypoint icons through behaviour + resource packs. In EduGeyser, these are implemented through custom JSON mappings, similar to custom block or item mappings, alongside a Bedrock resource pack.
 
 Geyser extensions can also make use out of Bedrock's support for custom waypoint icons. Unlike JSON mappings however,
 extensions have more freedom in how icons are displayed to the client.
 
-When an unknown custom waypoint style is sent to Geyser by the Java server,
-Geyser will display the waypoint using vanilla's default icons.
+When an unknown custom waypoint style is sent to EduGeyser by the Java server,
+EduGeyser will display the waypoint using vanilla's default icons.
 
 :::info
 This guide only describes the steps required to write custom waypoint style mappings. You still need to create a resource pack
-for Bedrock Edition, add the waypoint icons to it, and use it in Geyser. Geyser cannot automatically pull icons from
+for Bedrock Edition, add the waypoint icons to it, and use it in EduGeyser. EduGeyser cannot automatically pull icons from
 Java Edition resource packs.
 :::
 
 :::warning
-As with custom blocks and items, Geyser does not convert resource packs from Java Edition, and also does not generate
+As with custom blocks and items, EduGeyser does not convert resource packs from Java Edition, and also does not generate
 custom waypoint mappings automatically. However, [Rainbow](/wiki/other/rainbow/) has
 support for these conversions.
 :::
@@ -85,8 +85,8 @@ the same format as Java's custom waypoint styles and should feel very familiar.
         Just like on Java Edition, the default value for `near_distance` when not specified is 128, and for `far_distance`
         it is 332. And, just like on Java Edition, at least one texture sprite must be specified.
 
-        Since namespaces do not exist in Bedrock Edition's resource packs, Geyser must flatten the texture sprite identifier
-        to be used in the resource pack on Bedrock Edition. Geyser does this using the following format:
+        Since namespaces do not exist in Bedrock Edition's resource packs, EduGeyser must flatten the texture sprite identifier
+        to be used in the resource pack on Bedrock Edition. EduGeyser does this using the following format:
 
         > `textures/ui/<namespace>/locator_bar_dot/<path>`
 
@@ -129,7 +129,7 @@ the same format as Java's custom waypoint styles and should feel very familiar.
         }
         ```
 
-        As with JSON mappings, Geyser flattens the texture identifier into a string using the following format:
+        As with JSON mappings, EduGeyser flattens the texture identifier into a string using the following format:
 
         > `textures/ui/<namespace>/locator_bar_dot/<path>`
 

@@ -1,7 +1,7 @@
 ---
 title: Custom Items
 description: >-
-  Geyser allows custom Bedrock items to be added for an equivalency to Vanilla
+  EduGeyser allows custom Bedrock items to be added for an equivalency to Vanilla
   Java item predicates or modded items.
 crowdin_page_id: 9fc395f8-d2b8-4be3-9d35-8fa573e78c8d
 ---
@@ -14,29 +14,29 @@ further allows the customization of item behavior on a per-item-stack basis, suc
 and modifying item properties such as the ability to eat or equip an item.
 
 Unlike Java Edition, Bedrock natively supports adding custom items that are not based on vanilla items. However, Bedrock does not support
-extending vanilla items or modifying vanilla item behavior. Therefore, Geyser has a mapping system that allows mapping custom Bedrock items
-to modified vanilla Java items. Geyser further supports mapping custom Bedrock items to modded non-vanilla items which
+extending vanilla items or modifying vanilla item behavior. Therefore, EduGeyser has a mapping system that allows mapping custom Bedrock items
+to modified vanilla Java items. EduGeyser further supports mapping custom Bedrock items to modded non-vanilla items which
 would normally require mods to be installed on the Java client.
 
-To set up custom items in Geyser, you have to choose how you are going to register your items. The easiest is using a json mapping file,
+To set up custom items in EduGeyser, you have to choose how you are going to register your items. The easiest is using a json mapping file,
 but you can also use a Geyser extension which uses the [Geyser API](/wiki/geyser/api/). Further, a Bedrock edition resource pack must also be supplied to ensure Bedrock players can see custom items.
 
 For setting up JSON mappings, please see the instructions [here](/wiki/geyser/custom-content#json-mappings).
 
 :::warning
-Geyser does not convert resource packs from Java Edition, and also does not generate custom item mappings automatically.
+EduGeyser does not convert resource packs from Java Edition, and also does not generate custom item mappings automatically.
 However, you can use automatic tools such as [Rainbow](/wiki/other/rainbow/) to make converting content simpler.
 :::
 
 :::info
-Since the Geyser API version 2.9.3 (Build #1062 and up), the old custom item format (v1) is deprecated and is no
+Since the Geyser API version 2.9.3, the old custom item format (v1) is deprecated and is no
 longer being updated. Old docs can still be found [here](/wiki/geyser/custom-items-old)
 :::
 
 ## Custom items (v2) {/* #custom-items-v2 */}
-Geyser supports mapping items using `item_model` and item component features introduced in 1.21.4+. The previous `custom-model-data` approach continues to be supported using `legacy` definitions.
+EduGeyser supports mapping items using `item_model` and item component features introduced in 1.21.4+. The previous `custom-model-data` approach continues to be supported using `legacy` definitions.
 However, there are some caveats. Unlike Java Edition, Bedrock Edition does not support modifying item properties dynamically at runtime (e.g. making dirt edible with a command).
-For such use-cases, Geyser supports a predicate system which allows registering multiple custom Bedrock items with different properties to map
+For such use-cases, EduGeyser supports a predicate system which allows registering multiple custom Bedrock items with different properties to map
 to different item stacks with specific components.
 
 ## How does it work? {/* #how-does-it-work */}
@@ -219,8 +219,8 @@ when there are multiple custom item definitions.
 
         In this example, the Java item `minecraft:flint` has four mapped definitions:
         - The first is mapped using a "simple" definition for the `geyser_mc:test_item` model. Hence, it will always be used
-        when Geyser encounters a flint item with the `item_model` component being set to the `geyser_mc:test_item` model.
-        - The second is a "legacy" definition for the custom model data value of 42. Hence, if Geyser encounters a flint item with
+        when EduGeyser encounters a flint item with the `item_model` component being set to the `geyser_mc:test_item` model.
+        - The second is a "legacy" definition for the custom model data value of 42. Hence, if EduGeyser encounters a flint item with
         the first float value in the `floats` list set to `42`, it will use the second definition.
         Such an item could be retrieved using the following command: `/give @s flint[custom_model_data={floats:[42]}] 1`
         - The third and fourth definition is part of a `group` type, which maps multiple definitions to `minecraft:flint` items with the
@@ -283,7 +283,7 @@ and only has an effect if the item is equippable. Defaults to `0`.
 - `creative_category`: Sets the item's creative category (also shown in the recipe book). Can be `none`,
 `construction`, `nature`, `equipment`, or `items`. Defaults to `none`.
 - `creative_group`: Sets the item's creative group (for the recipe book). See [here](https://wiki.bedrock.dev/documentation/menu-categories#list-of-vanilla-groups)
-for a list of possible values. Creating custom creative groups is not currently supported by Geyser.
+for a list of possible values. Creating custom creative groups is not currently supported by EduGeyser.
 - `tags`: Sets tags that an item has. These can be used for Molang expressions in resource packs.
 - `dyeable`: Marks the item as dyeable, and sets the default colour of the item. On Java Edition, the dyeing of items is
 implemented through crafting recipes, however Bedrock Edition requires the item to be explicitly marked in mappings.
@@ -459,7 +459,7 @@ Just as is possible on Java edition, default components of the base item can be 
 
 ### Predicates {/* #predicates */}
 
-Predicates are used to tell Geyser which custom item definition to use for a particular combination of Java item and item model.
+Predicates are used to tell EduGeyser which custom item definition to use for a particular combination of Java item and item model.
 For simpler legacy mappings or custom items that don't have multiple component variants, predicates aren't required.
 
 For each combination of a Java item and a Java item model definition, there can be one item definition without predicates,
@@ -772,7 +772,7 @@ and decides if all predicates (`and`), or only one predicate (`or`) of an item d
 
 :::info
 When multiple predicates are specified using the API, it is important to list all predicates separately and use
-the provided predicates, where possible. Chaining predicates manually or creating custom predicates results in Geyser being
+the provided predicates, where possible. Chaining predicates manually or creating custom predicates results in EduGeyser being
 unable to cache results!
 
 <details>
@@ -789,7 +789,7 @@ Do this:
     .predicateStrategy(PredicateStrategy.AND)
 ```
 
-These have the same result, but only the result of the latter can be cached by Geyser.
+These have the same result, but only the result of the latter can be cached by EduGeyser.
 
 </details>
 :::
@@ -797,14 +797,14 @@ These have the same result, but only the result of the latter can be cached by G
 ### Sorting and Priority {/* #sorting-and-priority */}
 
 Custom item definitions are automatically sorted so that the definitions' predicates are checked in a correct order when translating items.
-Specifically, Geyser sorts custom item definitions in this order:
+Specifically, EduGeyser sorts custom item definitions in this order:
 
 1. First custom item definitions with a higher priority value are sorted above definitions with lower ones.
 2. Custom item definitions with similar range dispatch predicates are sorted by their threshold, with higher thresholds going first.
 3. Custom item definitions with more predicates are sorted over definitions with less.
 
 This system ensures that in most cases, item definitions with predicates are checked in proper order, no matter which order they are put in the mappings.
-In the few cases that Geyser does not sort definitions correctly (that will most likely occur when using multiple `range_dispatch` predicates, or using them in combination with other predicates),
+In the few cases that EduGeyser does not sort definitions correctly (that will most likely occur when using multiple `range_dispatch` predicates, or using them in combination with other predicates),
 the `priority` key can be used to specify which definitions should be checked first.
 
 If there is only one custom item definition for an item + item model combination, specifying priorities is not necessary!
@@ -827,7 +827,7 @@ If there is only one custom item definition for an item + item model combination
 </details>
 
 ## Resource Packs {/* #resource-packs */}
-Custom items also require a Bedrock Edition resource pack. Geyser does not generate or convert Java Edition resource packs into
+Custom items also require a Bedrock Edition resource pack. EduGeyser does not generate or convert Java Edition resource packs into
 Bedrock Edition resource packs, so you will need to set it up manually! You can also try using [Rainbow](/wiki/other/rainbow) or
 other third-party converters.
 
@@ -863,13 +863,13 @@ For example, an item registered with the Bedrock identifier `example:yummy_food`
 - [Creating textures for custom items](https://wiki.bedrock.dev/items/items-intro#applying-textures)
 
 ## Loading mappings and resource packs {/* #loading-mappings-and-resource-packs */}
-This section assumes you already set up and configured Geyser so Bedrock players are able to connect. Further, the `enable-custom-content`
-config option in Geyser's config must be set to `true` for custom items to work!
+This section assumes you already set up and configured EduGeyser so Bedrock players are able to connect. Further, the `enable-custom-content`
+config option in EduGeyser's config must be set to `true` for custom items to work!
 
 <Tabs groupId="custom-item-implementation">
     <TabItem value="json" label="Loading json mappings">
-        1. Find the `custom_mappings` folder created by Geyser. For plugin/mod versions of Geyser, it will be under
-        `plugins/Geyser-[platform]/custom_mappings` (or `config/Geyser-[platform]/custom_mappings`). For Geyser-Standalone,
+        1. Find the `custom_mappings` folder created by EduGeyser. For plugin/mod versions of EduGeyser, it will be under
+        `plugins/Geyser-[platform]/custom_mappings` (or `config/Geyser-[platform]/custom_mappings`). For EduGeyser-Standalone,
         it will be in the root folder.
         2. Place the mapping .json file into the folder. You can have multiple mapping files with different file names.
         3. Place the Bedrock edition resource pack into the `packs` folder.
@@ -877,10 +877,10 @@ config option in Geyser's config must be set to `true` for custom items to work!
     </TabItem>
 
     <TabItem value="api" label="Loading Geyser Extensions">
-        1. Place the extension jar file into the `extensions` folder. For plugin/mod versions of Geyser, it will be under
-        `plugins/Geyser-[platform]/extensions` (or `config/Geyser-[platform]/extensions`). For Geyser-Standalone,
+        1. Place the extension jar file into the `extensions` folder. For plugin/mod versions of EduGeyser, it will be under
+        `plugins/Geyser-[platform]/extensions` (or `config/Geyser-[platform]/extensions`). For EduGeyser-Standalone,
         it will be in the root folder.
-        2. If the extension also provides a resource pack, place that in Geyser's `packs` folder.
+        2. If the extension also provides a resource pack, place that in EduGeyser's `packs` folder.
         3. Restart the server.
     </TabItem>
 </Tabs>
@@ -1204,7 +1204,7 @@ The full Java Edition datapack + resource pack, as well as the relevant Geyser m
 
 ## Non-vanilla items {/* #non-vanilla-items */}
 
-Geyser also supports registering non-vanilla items (available on modded servers, such as Fabric/NeoForge), which are *not*
+EduGeyser also supports registering non-vanilla items (available on modded servers, such as Fabric/NeoForge), which are *not*
 based on vanilla items and require a modded Java client to join. These must be registered through the API, and cannot be registered
 with Json mappings.
 

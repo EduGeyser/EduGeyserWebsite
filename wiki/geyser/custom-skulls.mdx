@@ -1,6 +1,6 @@
 ---
 title: Custom Skulls
-description: Geyser allows mapping of custom skulls to custom blocks for use in inventories and on entities.
+description: EduGeyser allows mapping of custom skulls to custom blocks for use in inventories and on entities.
 crowdin_page_id: 87fb6484-9500-4cf8-b37c-745959a88072
 ---
 
@@ -8,18 +8,18 @@ import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
 Unlike Minecraft: Java Edition, Bedrock Edition does not have native support for custom skull items.
-As a result, any method to display custom skulls with Geyser is, to some extent, a workaround.
-Geyser has long supported in-world custom skulls via the spawning of player entities.
+As a result, any method to display custom skulls with EduGeyser is, to some extent, a workaround.
+EduGeyser supports in-world custom skulls via the spawning of player entities.
 This, however, does not allow for the use of custom skulls in inventories, nor does it allow them to be worn by entities.
 
-To resolve this, Geyser allows for the pre-registration of custom skulls via custom JSON mappings
-or the Geyser API. Geyser will then generate a custom resource pack on start that contains the geometry and textures
+To resolve this, EduGeyser allows for the pre-registration of custom skulls via custom JSON mappings
+or the Geyser API. EduGeyser will then generate a custom resource pack on start that contains the geometry and textures
 for the pre-registered custom skulls.
 
 To the client, these skulls are blocks. Therefore, they can be held in player inventories.
 In addition, attachables are defined for each skull block, so that it is displayed correctly when worn and held by entities.
 
-To set up custom skulls in Geyser, you have to choose how you are going to register them.
+To set up custom skulls in EduGeyser, you have to choose how you are going to register them.
 The easiest is using custom mappings via JSON files. Alternatively, you can also use the Geyser API, for example using a Geyser extension or a plugin.
 
 :::info
@@ -27,17 +27,17 @@ You can use tools such as [Rainbow](/wiki/other/rainbow/) to automatically gener
 :::
 
 :::info
-Custom skulls used to be registered using a YAML file in Geyser's config directory, `custom-skulls.yml`. This file
-is legacy and its contents will automatically be migrated to custom JSON mappings when Geyser starts.
+Custom skulls used to be registered using a YAML file in EduGeyser's config directory, `custom-skulls.yml`. This file
+is legacy and its contents will automatically be migrated to custom JSON mappings when EduGeyser starts.
 :::
 
 ## Registering custom skulls {/* #registering-custom-skulls */}
 
 Custom skulls can be registered through 4 methods:
 
-- By player username. These will be updated when Geyser starts. As a result, they may change if the player's username or skin changes.
+- By player username. These will be updated when EduGeyser starts. As a result, they may change if the player's username or skin changes.
     - Use this option for skulls marked `Dynamic` on Java Edition.
-- By player UUID. These will also be updated when Geyser starts. As a result, they may change if skin changes.
+- By player UUID. These will also be updated when EduGeyser starts. As a result, they may change if skin changes.
     - Use this option for skulls marked `Dynamic` on Java Edition.
 - By the base-64 encoded `textures` property of game profiles. These will only ever change when the registered value itself changes, as they hold a static reference to a skin.
     - You can get these values from a custom skull in your hand using the following command in Minecraft: Java Edition: `/data get entity @s SelectedItem.components."minecraft:profile".properties[{name:"textures"}].value`.

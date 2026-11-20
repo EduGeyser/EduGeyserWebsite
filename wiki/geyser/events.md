@@ -45,7 +45,7 @@ Extensions do not need to do that - they are automatically registered, so a simp
 ```yaml
   depend: ["Geyser-Spigot"]
 ```
-This ensures that your plugin loads after Geyser has, so the Geyser API would be available.
+This ensures that your plugin loads after Geyser has, so the Geyser API would be available. EduGeyser keeps the plugin name `Geyser-Spigot`, so this line is the same for EduGeyser.
 
 2. In your main class, implement the EventRegistrar interface and register the event bus in the onEnable method:
 ```java

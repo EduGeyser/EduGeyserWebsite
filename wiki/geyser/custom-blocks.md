@@ -1,17 +1,17 @@
 ---
 title: Custom Blocks
 description: >-
-  Geysers allows custom blocks to be mapped to Vanilla Java blockstates or
+  EduGeyser allows custom blocks to be mapped to Vanilla Java blockstates or
   modded blocks to allow custom block models.
 crowdin_page_id: 44954bd0-b952-447f-bf94-088e679a2d0f
 ---
 
-To setup custom blocks in geyser, you have to choose how you are going to register your blocks. The easiest is [using a json file](#json-mappings) but you can also [use a Geyser extension](#geyser-extensions).
+To setup custom blocks in EduGeyser, you have to choose how you are going to register your blocks. The easiest is [using a json file](#json-mappings) but you can also [use a Geyser extension](#geyser-extensions).
 
-It should be noted that blocks and their associated components are not very stable. Mojang tends to make changes to these much more often than they do for items. This means that any components Geyser allows you to register are liable to break in future versions of Bedrock.
+It should be noted that blocks and their associated components are not very stable. Mojang tends to make changes to these much more often than they do for items. This means that any components EduGeyser allows you to register are liable to break in future versions of Bedrock.
 
 :::warning
-Geyser does not convert resource packs from Java Edition, and also does not generate custom block mappings automatically.
+EduGeyser does not convert resource packs from Java Edition, and also does not generate custom block mappings automatically.
 However, you can use automatic tools such as [Rainbow](/wiki/other/rainbow/) to make converting content simpler.
 :::
 
@@ -32,7 +32,7 @@ enable-custom-content: true
 
 The JSON mappings use a similar structure to that of behavior packs registering blocks. The equivalent components are listed in the [Minecraft: Bedrock Edition Creator Documentation](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/blockcomponentslist).
 
-Custom mappings files that register blocks or items should be placed in the `custom_mappings` folder. This folder is created when you start your server. It is located in the same folder as the `Geyser-Standalone.jar` file for standalone and inside your Geyser data folder for a plugin. If you do not have this folder, ensure you are on the latest version of Geyser.
+Custom mappings files that register blocks or items should be placed in the `custom_mappings` folder. This folder is created when you start your server. It is located in the same folder as the `EduGeyser-Standalone.jar` file for standalone and inside your Geyser data folder for a plugin. If you do not have this folder, ensure you are on the latest version of EduGeyser.
 
 ### Example mappings file {/* #example-mappings-file */}
 

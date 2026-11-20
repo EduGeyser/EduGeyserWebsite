@@ -7,6 +7,7 @@ crowdin_page_id: c269f34d-2b0c-4da2-8997-162dd75f4c3f
 ---
 
 Geyser has an API to extend what is possible with Geyser, and to allow you to interact with Geyser in your own plugins, mods, or extensions.
+EduGeyser provides the same API, with one addition: [NetherNet](#nethernet).
 
 ### Where can I use the Geyser API? {/* #where-can-i-use-the-geyser-api */}
 You could use the Geyser API in:
@@ -95,6 +96,15 @@ The network package contains basic information about the remote server via the
 [RemoteServer](https://github.com/GeyserMC/Geyser/blob/master/api/src/main/java/org/geysermc/geyser/api/network/RemoteServer.java)
 interface, such as the server's IP address and port, and the protocol version of the remote server. Or the auth type.
 You can also get the port/IP that Geyser listens to via the [BedrockListener](https://github.com/GeyserMC/Geyser/blob/master/api/src/main/java/org/geysermc/geyser/api/network/BedrockListener.java) interface.
+On EduGeyser, `BedrockListener#broadcastPort()` is deprecated and returns the same value as `port()`, because NetherNet has no broadcast port.
+
+#### [NetherNet](https://github.com/EduGeyser/EduGeyser/blob/master/api/src/main/java/org/geysermc/geyser/api/network/NethernetManager.java) (EduGeyser only) {/* #nethernet */}
+EduGeyser adds `GeyserApi#nethernetManager()` to the Geyser API. It returns the `NethernetManager` of the NetherNet server that Bedrock and Education players connect to, or null if the NetherNet transport is not available.
+EduGeyser starts this server before it fires the `GeyserPostInitializeEvent`.
+Use the manager to check if the server is running (`isRunning()`) and if the Xbox signaling connection is alive (`isSignalingAlive()`).
+The connection ID that players enter has two parts: `getConnectionId()` returns the number at the start, and `getPmsgId()` returns the account identifier that follows it. The connection ID contains this identifier in lowercase and without dashes.
+
+The Geyser API artifact of upstream Geyser does not contain this interface. Code that uses it runs only on EduGeyser, and you need an API jar built from the `api` module of the [EduGeyser source](https://github.com/EduGeyser/EduGeyser) to compile it.
 
 #### [Skin](https://github.com/GeyserMC/Geyser/tree/master/api/src/main/java/org/geysermc/geyser/api/skin) {/* #skin */}
 The skin package contains some records representing skin data. If you want to change the skin of players, you can listen to the [SessionSkinApplyEvent](https://github.com/GeyserMC/Geyser/blob/master/api/src/main/java/org/geysermc/geyser/api/event/bedrock/SessionSkinApplyEvent.java), and set a new skin, skin geometry or cape there.
