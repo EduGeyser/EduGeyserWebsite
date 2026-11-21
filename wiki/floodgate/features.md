@@ -16,20 +16,20 @@ You can also specify a UUID: `fwhitelist add 00000000-0000-0000-0009-01f64f65c7c
 
 The permission node is `floodgate.command.fwhitelist`.
 
-The command exists on Spigot, Paper, Fabric and NeoForge servers. It does not exist on BungeeCord and Velocity proxies. Behind a proxy, [install EduFloodgate on the backend server](/wiki/floodgate/setup/?platform=proxy-servers) to use it.
+This command is available on Spigot, Paper, Fabric, and NeoForge servers, but not on BungeeCord or Velocity proxies. If you run a proxy, [install EduFloodgate on the backend server](/wiki/floodgate/setup/?platform=proxy-servers) to use it.
 
 ### Education players and the pending whitelist {/* #pending-whitelist */}
 
-EduFloodgate cannot look up an Education player by name before that player joins. For this reason `fwhitelist add <name>` also stores the name in a pending whitelist. When a player with that name next joins, EduFloodgate adds the player to the whitelist and removes the pending entry. This also covers a Bedrock player when the Xbox lookup fails.
+Because EduFloodgate cannot look up an Education player by name before they have joined, `fwhitelist add <name>` also saves the name to a pending whitelist. The next time a player with that name connects, EduFloodgate adds them to the whitelist and removes the pending entry. This also covers Bedrock players when the Xbox lookup fails.
 
-- Add `edu` or `bedrock` after the name to limit the entry to that player type: `fwhitelist add Mark edu`. Without it, the entry applies to both types. EduFloodgate then also whitelists the Bedrock player whose gamertag is that name, if one exists. Use `edu` for Education players.
-- Use the name that the player has in Education Edition, with or without the prefix. Upper and lower case do not matter.
+- Add `edu` or `bedrock` after the name to restrict the entry to that player type (for example, `fwhitelist add Mark edu`). If you leave this out, the entry applies to both types, and EduFloodgate will also whitelist any Bedrock player with that gamertag if one exists. Use `edu` for Education players.
+- Enter the player's Education Edition name, with or without the prefix. Capitalization does not matter.
 - If the name contains spaces, wrap it in quotes: `fwhitelist add "Mark S" edu`.
-- `fwhitelist remove <name>` removes a pending entry. To remove an Education player who is already on the whitelist, use the UUID: `fwhitelist remove <uuid>`. EduFloodgate writes the UUID to the server log when it uses a pending entry.
-- The pending entries are stored in `pending-whitelist.yml` in the EduFloodgate data folder.
+- Run `fwhitelist remove <name>` to remove a pending entry. To remove an Education player who is already whitelisted, use their UUID instead: `fwhitelist remove <uuid>`. EduFloodgate writes the UUID to the server log when it uses a pending entry.
+- Pending entries are stored in `pending-whitelist.yml` inside the EduFloodgate data folder.
 
 :::caution
-Education names are not unique. A pending entry whitelists the first Education player with that name who joins.
+Education names are not unique. A pending entry will whitelist whichever Education player with that name joins first.
 :::
 
 ## What is skin uploading? {/* #what-is-skin-uploading */}
@@ -38,7 +38,7 @@ If they aren't, it's most likely that the skin uploading queue has grown too lar
 
 Skin uploading is also a part of the [Global Api](/wiki/api/api.geysermc.org/global-api/). It is responsible for converting Bedrock skins to Java skins and uploading them to Mojang servers make them show up on Java Edition.
 
-Skins of Education players are uploaded in the same way. EduGeyser first has them signed by the [EduGeyser Signing Relay](https://github.com/EduGeyser/EduGeyser-Signing-Relay), because the Global Api only accepts skin data that is signed with a key from Minecraft services.
+Education players' skins are uploaded the same way, except EduGeyser first sends them to the [EduGeyser Signing Relay](https://github.com/EduGeyser/EduGeyser-Signing-Relay) to be signed, since the Global Api only accepts skin data signed with a key from Minecraft services.
 
 We're using MineSkin internally. MineSkin is running on accounts donated by the community. So if you want to support MineSkin and make the upload times faster, feel free to look at [this page](https://mineskin.org/account) for more info.
 

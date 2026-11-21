@@ -49,7 +49,7 @@ To update extensions, use the `update` folder within the extensions directory as
 The easiest way to create an extension would be utilizing [this official template](https://github.com/GeyserMC/GeyserExtensionTemplate/). 
 Simply create a new repository from the template, customize the `extension.yml` & `settings.gradle` files, and get started making the extension.
 
-EduGeyser loads extensions that are built for standard Geyser. Compile your extension against the Geyser API artifact of upstream Geyser. See [Getting Started with the API](/wiki/geyser/getting-started-with-the-api) for the API version that EduGeyser provides.
+EduGeyser loads extensions built for standard Geyser, so compile your extension against upstream Geyser's API artifact. See [Getting Started with the API](/wiki/geyser/getting-started-with-the-api) for the API version EduGeyser provides.
 
 Geyser recognizes extensions when they have a file called `extension.yml` in the jars `resources` folder.
 
@@ -77,7 +77,7 @@ Explanations for the individual fields:
 - dependencies: The dependencies of the extension. Each dependency has a load order and required property with defaults of `BEFORE` and `true` respectively.
 
 :::warning
-Do not use the id `edu`. EduGeyser reserves it for its Education features and removes an extension that has this id.
+Do not use `edu` as your extension ID. EduGeyser reserves it for its Education features and removes any extension that uses it.
 :::
 
 ## Creating the main class {/* #creating-the-main-class */}

@@ -58,7 +58,7 @@ resource pack stack, so your changes in your resource pack will take priority.
 
 Users utilizing the UrlPackCodec should also serve the GeyserIntegratedPack instead (available [here](https://github.com/GeyserMC/GeyserIntegratedPack)).
 EduGeyser will still perform checks to ensure the "manually" included version isn't outdated, so we recommend to regularly poll 
-Geyser's downloads API for pack updates. EduGeyser expects the version of the pack that its own release includes.
+Geyser's downloads API for pack updates. EduGeyser expects the pack version included in its own release.
 
 ## Resource pack conflicts {/* #resource-pack-conflicts */}
 

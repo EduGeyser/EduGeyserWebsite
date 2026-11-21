@@ -1,6 +1,6 @@
 ---
 title: ThirdPartyCosmetics
-description: An extension that adds support for loading ears and other third party cosmetics on Java players.
+description: An extension that adds support for loading ears and other third-party cosmetics on Java players.
 crowdin_page_id: d5a3bd38-3b97-4068-8051-f0247e12acc1
 ---
 
@@ -9,7 +9,7 @@ crowdin_page_id: d5a3bd38-3b97-4068-8051-f0247e12acc1
 ThirdPartyCosmetics is an extension that adds support for loading ears and other third party cosmetics on java players.
 
 :::note
-ThirdPartyCosmetics is a GeyserMC project made for Geyser. EduGeyser keeps Geyser's API, so it loads extensions made for Geyser. Whether every feature of ThirdPartyCosmetics works with EduGeyser has not been verified.
+ThirdPartyCosmetics is a GeyserMC project built for Geyser. Because EduGeyser keeps Geyser's API, it loads extensions made for Geyser, but it has not been verified whether every feature of ThirdPartyCosmetics works with EduGeyser.
 :::
 
 ## Installation {/* #installation */}

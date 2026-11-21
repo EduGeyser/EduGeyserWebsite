@@ -15,8 +15,7 @@ Please check the linked pages for their support systems.
 
 :::
 
-These projects are made for Geyser. EduGeyser keeps Geyser's plugin name and API, so plugins and extensions made for Geyser load.
-That alone does not mean that each of these projects works with EduGeyser.
+These projects are built for Geyser. Because EduGeyser keeps Geyser's plugin name and API, Geyser plugins and extensions will load, though that alone does not guarantee every project listed here works with EduGeyser.
 
 If you wish to add your own plugin to this list, please reach out in the #development channel of Geyser first!
 
@@ -133,7 +132,7 @@ This is a Spigot/BungeeCord/Velocity plugin that can be used to automatically up
 
 :::caution
 
-Do not use GeyserUpdater on a server that runs EduGeyser. EduGeyser keeps Geyser's plugin name, so a tool that updates Geyser automatically can replace EduGeyser with standard Geyser.
+Do not use GeyserUpdater on a server running EduGeyser. Because EduGeyser keeps Geyser's plugin name, an automatic Geyser updater can replace EduGeyser with standard Geyser.
 
 :::
 

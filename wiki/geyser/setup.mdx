@@ -28,24 +28,24 @@ import { ProviderSelector, SelectedProvider } from '@site/src/components/Provide
 import { MDXTranslatable } from '@site/src/components/MDXTranslatable'
 import { useState } from 'react'
 
-EduGeyser lets Minecraft: Education Edition and Minecraft: Bedrock Edition players join your Minecraft: Java Edition server. Both can play on the same server at the same time.
+EduGeyser lets Minecraft: Education Edition and Minecraft: Bedrock Edition players join your Minecraft: Java Edition server, and both can play together at the same time.
 
 ## Requirements
 
 **Server:**
 
-* A Java Edition server on Paper or Spigot, Fabric, NeoForge, Velocity or BungeeCord. EduGeyser also runs in ViaProxy, or as a standalone program next to any Java Edition server.
-* Java 25 or newer, for EduGeyser and for EduFloodgate
-* Recommended: [EduFloodgate](/wiki/floodgate/setup), which lets players join without a Java Edition account. It replaces standard Floodgate.
+* A Java Edition server running Paper, Spigot, Fabric, NeoForge, Velocity, or BungeeCord. EduGeyser can also run inside ViaProxy or as a standalone program alongside any Java Edition server.
+* Java 25 or newer (required for both EduGeyser and EduFloodgate)
+* Recommended: [EduFloodgate](/wiki/floodgate/setup), which replaces standard Floodgate and lets players join without a Java Edition account.
 
 **Players:**
 
-* Minecraft: Education Edition <Versions.education/> and a Microsoft 365 Education account, on Windows, macOS, iPad, Chromebook or Android
+* Minecraft: Education Edition <Versions.education/> with a Microsoft 365 Education account (on Windows, macOS, iPad, Chromebook, or Android)
 * Minecraft: Bedrock Edition <Versions.bedrock/>
 
 ## Installation
 
-EduGeyser replaces standard Geyser. If a Geyser jar is installed already, remove it. Then choose how your server is hosted.
+EduGeyser replaces standard Geyser. If you already have a Geyser jar installed, remove it first, then choose how your server is hosted below.
 
 ````mdx-code-block
 export const SetupGuide = () => {
@@ -54,7 +54,7 @@ export const SetupGuide = () => {
         <Tabs queryString='host' className='tabs-host-type'>
             <TabItem value='provider' label={<MDXTranslatable.setup.host_provider/>} default>
                 <Admonition type="info">
-                    The instructions for each host are written for standard Geyser. Hosts that install Geyser for you install standard Geyser, not EduGeyser, so install the EduGeyser jar yourself. If your host updates Geyser automatically, turn that off, or it replaces EduGeyser with standard Geyser again.
+                    The instructions for each host were written for standard Geyser. Hosts that install Geyser for you will install standard Geyser instead of EduGeyser, so install the EduGeyser jar yourself. If your host updates Geyser automatically, turn that off so it does not replace EduGeyser with standard Geyser.
                 </Admonition>
                 <ProviderSelector setProvider={setProvider} />
                 {provider ? (

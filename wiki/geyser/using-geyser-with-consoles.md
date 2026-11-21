@@ -32,7 +32,7 @@ try one of the other BedrockConnect servers on the [BedrockConnect GitHub page](
 
 [MCXboxBroadcast](/wiki/other/mcxboxbroadcast) puts your EduGeyser server on a bot Xbox account's friends list, so it shows up on the Worlds tab in game. Players friend that account and join from there, with no DNS changes. Unlike the other methods, this one is set up by the server owner rather than each player. It runs as a Geyser extension.
 
-The standard MCXboxBroadcast works on EduGeyser exactly as it does on standard Geyser. We recommend the EduGeyser build, which has optimizations made for EduGeyser: it advertises the NetherNet endpoint of EduGeyser itself, so players connect to your server directly.
+The standard MCXboxBroadcast works on EduGeyser just as it does on standard Geyser. However, we recommend using the EduGeyser build, which is optimized for EduGeyser and advertises EduGeyser's own NetherNet endpoint so players connect directly to your server.
 
 Setup instructions are on the [MCXboxBroadcast page](/wiki/other/mcxboxbroadcast#installation).
 

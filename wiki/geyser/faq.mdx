@@ -16,43 +16,43 @@ Here you can find answers to frequently asked questions about EduGeyser - if you
     <Q>
         Can Education and Bedrock players be on the same server?
         <A>
-            Yes. EduGeyser detects each client type automatically. Both play together.
+            Yes. EduGeyser detects each client type automatically. Education and Bedrock players play together.
         </A>
     </Q>
     <Q>
         Do Education players need to install anything?
         <A>
-            No. Players connect through Education Edition's own connection dialog with the connection ID, or through join codes if configured. See [Education Connection Methods](/wiki/geyser/connection-methods).
+            No. Players connect directly through Education Edition's built-in connection dialog using the connection ID, or with join codes if you have set them up. See [Education Connection Methods](/wiki/geyser/connection-methods).
         </A>
     </Q>
     <Q>
         How does EduGeyser know who a player is?
         <A>
-            Players authenticate through their Microsoft 365 Education accounts. Their identity is cryptographically verified through Microsoft education services. The server can identify each player's organization (tenant) and role.
+            Players authenticate with their Microsoft 365 Education accounts. Their identities are cryptographically verified through Microsoft education services. The server can identify each player's organization (tenant) and role.
         </A>
     </Q>
     <Q>
         Can players from different organizations join the same server?
         <A>
-            Yes. The connection ID works across all tenants, so players from any organization can join with the same ID. Join codes are per tenant. To restrict which organizations may join, use the [tenant whitelist](/wiki/geyser/connection-methods#tenant-whitelist-optional).
+            Yes. The connection ID works across all tenants, allowing players from any organization to join with the same ID, whereas join codes are specific to each tenant. To restrict which organizations can join, use the [tenant whitelist](/wiki/geyser/connection-methods#tenant-whitelist-optional).
         </A>
     </Q>
     <Q>
         Do plugins and extensions made for Geyser work with EduGeyser?
         <A>
-            Yes. EduGeyser keeps the plugin name and the API of Geyser, so plugins and extensions made for Geyser load and work as they do with Geyser.
+            Yes. Because EduGeyser keeps Geyser's plugin name and API, plugins and extensions built for Geyser load and work just as they do on Geyser.
         </A>
     </Q>
     <Q>
         Can I use MCXboxBroadcast for Xbox friends list joins?
         <A>
-            Yes, for regular Bedrock players. Education Edition has no Xbox friends list. The standard MCXboxBroadcast extension works on EduGeyser exactly as it does on standard Geyser. We recommend the [EduGeyser build of MCXboxBroadcast](/wiki/other/mcxboxbroadcast), which has optimizations made for EduGeyser: it advertises EduGeyser's own NetherNet endpoint, so players connect directly and stay in the Xbox session while they play.
+            Yes, for regular Bedrock players (Education Edition does not have an Xbox friends list). The standard MCXboxBroadcast extension works on EduGeyser just as it does on standard Geyser, though we recommend the [EduGeyser build of MCXboxBroadcast](/wiki/other/mcxboxbroadcast). It is optimized for EduGeyser and advertises EduGeyser's own NetherNet endpoint, so players connect directly and stay in the Xbox session while playing.
         </A>
     </Q>
     <Q>
         Does EduGeyser cost anything?
         <A>
-            The software is free. No Microsoft licenses, admin accounts, or subscriptions are needed for basic education support.
+            No, the software is free. Basic education support does not require any Microsoft licenses, admin accounts, or subscriptions.
         </A>
     </Q>
     <Q> 
@@ -70,7 +70,7 @@ Here you can find answers to frequently asked questions about EduGeyser - if you
     <Q>
         Is EduGeyser paid?
         <A>
-            No, EduGeyser is completely free and open-source, licensed under the MIT license, as is Geyser, the project it is a fork of.
+            No, EduGeyser is completely free and open-source under the MIT license, just like Geyser, the project it is forked from.
         </A>
     </Q>
     <Q>
@@ -161,7 +161,7 @@ Here you can find answers to frequently asked questions about EduGeyser - if you
         <A>
             There are three ways you can do this.
 
-            1. Use EduFloodgate’s built-in whitelist command: `/fwhitelist add <username>`. If the Xbox lookup does not find the player, which is normal for Education players, EduFloodgate keeps a pending entry and whitelists the player when they next join.
+            1. Use EduFloodgate’s built-in whitelist command: `/fwhitelist add <username>`. If the Xbox lookup cannot find the player (which is normal for Education players), EduFloodgate saves a pending entry and whitelists them the next time they join.
 
             2. Turn off the whitelist using `/whitelist off`, then get the Bedrock player to join. After that, run `/whitelist add ".<bedrock_username>"`, and finally, turn the whitelist back on using `/whitelist on`. 
             When using Local Linking: If you're linking a Bedrock account to an existing whitelisted Java account, you don't need to whitelist the Bedrock account separately. You can link the accounts and immediately turn the whitelist back on.
@@ -174,7 +174,7 @@ Here you can find answers to frequently asked questions about EduGeyser - if you
     <Q>
         How do I find a player's UUID without them joining when using EduFloodgate?
         <A>
-            This works for Bedrock players. The UUID of an Education player does not come from an XUID, see [Education Players](/wiki/floodgate/education).
+            This works for Bedrock players. An Education player's UUID does not come from an XUID; see [Education Players](/wiki/floodgate/education) for details.
 
             Use [this page.](https://mcprofile.io) If this doesn't work, then try this method:
         
@@ -208,7 +208,7 @@ Here you can find answers to frequently asked questions about EduGeyser - if you
     <Q>
         Can I use EduGeyser with Pterodactyl Panel?
         <A>
-            Yes, you can use EduGeyser as a plugin or a mod for your Minecraft server software running on Pterodactyl. Make sure the Bedrock port is allocated to the server and reachable over both TCP and UDP. Do not use the [eggs that GeyserMC publishes](https://github.com/GeyserMC/pterodactyl-stuff) for EduGeyser: they install and auto-update standard Geyser.
+            Yes, you can run EduGeyser as a plugin or mod for your Minecraft server software on Pterodactyl. Make sure the Bedrock port is allocated to the server and reachable over both TCP and UDP. Do not use [GeyserMC's Pterodactyl eggs](https://github.com/GeyserMC/pterodactyl-stuff) for EduGeyser, as they install and auto-update standard Geyser.
         </A>
     </Q>
     <Q>
@@ -245,7 +245,7 @@ Here you can find answers to frequently asked questions about EduGeyser - if you
     <Q>
         How can I auto-update EduGeyser?
         <A>
-            Do not use an auto-updater made for Geyser, such as GeyserUpdater. EduGeyser uses the same plugin name as Geyser, so such a tool downloads standard Geyser and replaces EduGeyser with it. Get new versions from the [download page](/download).
+            Do not use an auto-updater built for Geyser, such as GeyserUpdater. Because EduGeyser uses the same plugin name as Geyser, those tools will download standard Geyser and replace EduGeyser with it. Download new versions from the [download page](/download) instead.
         </A>
     </Q>
     <Q>
@@ -294,7 +294,7 @@ These additional frequently asked questions are not related to gameplay.
     <Q>
         What is the relationship between EduGeyser and Geyser?
         <A>
-            EduGeyser is a fork of [Geyser](https://github.com/GeyserMC/Geyser), an [Open Collaboration](https://opencollaboration.dev/) project. EduGeyser adds support for Minecraft Education Edition to it.
+            EduGeyser is a fork of [Geyser](https://github.com/GeyserMC/Geyser), an [Open Collaboration](https://opencollaboration.dev/) project, that adds support for Minecraft: Education Edition.
         </A>
     </Q>
 </Questions>

@@ -54,17 +54,17 @@ Used to send a form to the Bedrock player with the given UUID.
 Click [here](/wiki/geyser/forms/) to get more information about Forms.
 
 #### Education players {/* #education-players */}
-EduFloodgate adds methods for Minecraft: Education Edition players to the Floodgate API. They exist only in EduFloodgate, so compile against the EduFloodgate jar to use them.
+EduFloodgate extends the Floodgate API with methods for Minecraft: Education Edition players. Because these methods only exist in EduFloodgate, you need to compile against the EduFloodgate jar to use them.
 
 `FloodgateApi#createEducationPlayerId(String)`  
-Used to create the Java UUID of an Education player from the player's Entra object ID (OID). This is the UUID of the `modern` [UUID scheme](/wiki/floodgate/education#uuid-scheme).
+Creates an Education player's Java UUID from their Entra object ID (OID), using the `modern` [UUID scheme](/wiki/floodgate/education#uuid-scheme).
 
 `FloodgateApi#createLegacyEducationPlayerId(String, String)`  
-Used to create the Java UUID of an Education player from the tenant ID and the username. This is the UUID of the `legacy` UUID scheme.
+Creates an Education player's Java UUID from their tenant ID and username, using the `legacy` UUID scheme.
 
 `FloodgatePlayer#isEducationPlayer()`, `FloodgatePlayer#getTenantId()`, `FloodgatePlayer#getAdRole()`  
-Used to tell Education players apart and to read their organization and role.  
-Click [here](/wiki/floodgate/player/#education-players) to get more information, including which of these values are verified.
+Identifies Education players and retrieves their organization and role.  
+See [Education players](/wiki/floodgate/player/#education-players) for details, including which of these values are verified.
 
 ### Using the API on backend servers {/* #using-the-api-on-backend-servers */}
-In order to successfully use the API on backend Spigot servers when using a proxy, `send-floodgate-data` must be set to `true` in the EduFloodgate config of the proxy, and the `key.pem` file must be identical between all EduFloodgate instances.
+In order to successfully use the API on backend Spigot servers when using a proxy, `send-floodgate-data` must be set to `true` in your proxy's EduFloodgate config, and the `key.pem` file must be identical between all EduFloodgate instances.

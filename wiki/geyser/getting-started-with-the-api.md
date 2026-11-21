@@ -4,7 +4,7 @@ description: A primer on how to use the Geyser and Floodgate APIs.
 crowdin_page_id: 688d71d9-4619-4d95-a498-fdcf443bc267
 ---
 
-EduGeyser and EduFloodgate provide the Geyser API and the Floodgate API under the same package and class names as the upstream projects. They do not publish API artifacts of their own. Compile against the artifacts of upstream Geyser and Floodgate, as this page shows. The result runs on EduGeyser and EduFloodgate.
+EduGeyser and EduFloodgate expose the Geyser API and Floodgate API under the same package and class names as the upstream projects. Neither publishes its own API artifacts, so compile against upstream Geyser and Floodgate as shown below; your compiled code will run on EduGeyser and EduFloodgate.
 
 To start, add the Open Collaboration repository to your project:
 
@@ -59,7 +59,7 @@ GeyserConnection connection = GeyserApi.api().connectionByUuid(uuid);
 
 `GeyserApi.api()` may be null until after the Geyser plugin enables.
 
-For more information on the Geyser API, see [here](/wiki/geyser/api/). That page also describes the one addition that EduGeyser makes to the API.
+For more information on the Geyser API, see [here](/wiki/geyser/api/), which also covers the single addition EduGeyser makes to the API.
 
 ## Using Floodgate {/* #using-floodgate */}
 This page has a very simple primer for the Floodgate API. For a full breakdown, see [here](/wiki/floodgate/api/).

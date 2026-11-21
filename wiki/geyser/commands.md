@@ -23,14 +23,14 @@ on the proxy server to assign permissions to players. Assigning permissions on t
 |   `geyser` <br/> Geyser root command  |         `geyser.command`        |                                    The permission required to see/run any Geyser commands.                                    |
 |     `geyser help` <br/> `geyser ?`    |      `geyser.command.help`      |                                            Shows help for all registered commands.                                            |
 |         `geyser advancements`         |  `geyser.command.advancements`  |                                                Open the Java advancements menu.                                               |
-|        `geyser connectiontest`        | `geyser.command.connectiontest` | Not available in EduGeyser: the test pinged over RakNet, which EduGeyser does not serve. The command names the ports to open. |
+|        `geyser connectiontest`        | `geyser.command.connectiontest` | Does not run a connection test in EduGeyser (the test pinged over RakNet, which EduGeyser does not serve). Instead, it lists the ports that need to be open. |
 |             `geyser dump`             |      `geyser.command.dump`      |                                       Dumps EduGeyser debug information for bug reports.                                      |
 |           `geyser gamerules`          |    `geyser.command.gamerules`   |              Opens the Java gamerules menu. Changes only apply if the player is an operator (level 2 or higher).              |
 |             `geyser list`             |      `geyser.command.list`      |                                         List all players connected through EduGeyser.                                         |
-|           `geyser nethernet`          |    `geyser.command.nethernet`   |                Shows NetherNet signaling status and diagnostics. Console only, see [below](#geyser-nethernet).                |
+|           `geyser nethernet`          |    `geyser.command.nethernet`   |               Shows NetherNet signaling status and diagnostics (console only; see [below](#geyser-nethernet)).                |
 |            `geyser offhand`           |     `geyser.command.offhand`    |                                                 Puts an item in your offhand.                                                 |
 |            `geyser reload`            |     `geyser.command.reload`     |                               Reloads the EduGeyser configurations. Kicks all players when used!                              |
-|           `geyser settings`           |    `geyser.command.settings`    |           Opens a settings menu for the player's own options: coordinates, the cooldown indicator and custom skulls.          |
+|           `geyser settings`           |    `geyser.command.settings`    |          Opens a menu for the player's personal settings: coordinates, the cooldown indicator, and custom skulls.             |
 | `geyser stop` <br/> `geyser shutdown` |      `geyser.command.stop`      |                               Shuts down EduGeyser.<br/>*This command only works on Standalone.*                              |
 |          `geyser statistics`          |   `geyser.command.statistics`   |                                                 Open the Java statistics menu.                                                |
 |            `geyser version`           |     `geyser.command.version`    |                       Shows the current EduGeyser version and the Java and Bedrock versions it supports.                      |
@@ -42,19 +42,18 @@ on the proxy server to assign permissions to players. Assigning permissions on t
 
 ## The `geyser nethernet` command {/* #geyser-nethernet */}
 
-`geyser nethernet` only works in the server console.
+`geyser nethernet` can only be run from the server console.
 
-| Command                        | Description                                                                                                                                                                                                                                                                                            |
-|:-------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `geyser nethernet advertised`  | Shows the addresses that each running signaling source sends to joining players.                                                                                                                                                                                                                       |
-| `geyser nethernet diagnostics` | Shows the local addresses the NetherNet UDP port is open on, and the addresses it could not be opened on. In the `nxs` and `hybrid` signaling modes it also shows where NXS players connect, the connectivity checks the signaling service ran, and whether the service routes players to this server. |
-| `geyser nethernet status`      | Shows the listing the signaling service (NXS) shows for this server. Only in the `nxs` and `hybrid` signaling modes.                                                                                                                                                                                   |
-| `geyser nethernet action`      | Gets the signaling service's current link for the operator, such as one to claim this server, and stores it in `operator-link.txt` in the `nethernet` folder. Only in the `nxs` and `hybrid` signaling modes.                                                                                          |
+| Command                        | Description                                                                                                                                                                                                                                                                                               |
+|:-------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `geyser nethernet advertised`  | Shows the addresses that each running signaling source sends to joining players.                                                                                                                                                                                                                          |
+| `geyser nethernet diagnostics` | Shows which local addresses the NetherNet UDP port is open on, and any it could not open on. In `nxs` and `hybrid` signaling modes, it also shows where NXS players connect, the connectivity checks the signaling service ran, and whether the service routes players to this server.                      |
+| `geyser nethernet status`      | Shows this server's listing on the signaling service (NXS). Only available in `nxs` and `hybrid` signaling modes.                                                                                                                                                                                         |
+| `geyser nethernet action`      | Fetches the signaling service's current operator link (such as a link to claim this server) and saves it to `operator-link.txt` in the `nethernet` folder. Only available in `nxs` and `hybrid` signaling modes.                                                                                         |
 
 ## Education commands {/* #education-commands */}
 
-The `edu` commands manage join codes and the Education server list.
-[Education Connection Methods](/wiki/geyser/connection-methods) describes them. Their permissions are:
+The `edu` commands manage join codes and the Education server list; see [Education Connection Methods](/wiki/geyser/connection-methods) for details. Their permissions are:
 
 | Command          | Permission                     |
 |:-----------------|:-------------------------------|
@@ -75,8 +74,8 @@ Besides commands, there are other permissions that are used to guard specific Ed
 
 | Permission               | Description                                                                                                                                                                                                                                 |
 |--------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `geyser.settings.server` | Allow players to change the difficulty and the default game mode in the [game settings menu](/img/wiki/game_menu.png). (Also requires player to have op.)                                                                                   |
-| `geyser.update`          | Whether this player is told upon joining that a Bedrock version is out that this EduGeyser version does not support. The notification links to GeyserMC's download page: get EduGeyser updates from [our download page](/download) instead. |
+| `geyser.settings.server` | Allows players to change the difficulty and default game mode in the [game settings menu](/img/wiki/game_menu.png). (Also requires the player to have op.)                                                                                   |
+| `geyser.update`          | Controls whether this player is notified on join when a Bedrock version is out that this EduGeyser version does not support. Note that the notification links to GeyserMC's download page; get EduGeyser updates from [our download page](/download) instead. |
 
 ## Permissions when using EduGeyser-Standalone/EduGeyser-ViaProxy {/* #standalone-viaproxy-permissions */}
 EduGeyser-ViaProxy and EduGeyser-Standalone feature their own basic permission handler. To edit base permissions,
@@ -91,10 +90,10 @@ The following affects EduGeyser-BungeeCord, EduGeyser-Velocity, and EduGeyser-Fa
 These platforms unfortunately do not have built-in permission handlers. Because of that, you will need to grant permissions on those platforms
 manually using permission handlers, such as [LuckPerms](https://luckperms.net/). EduGeyser's permission are listed above. For extension permissions, consult their documentation.
 
-On Velocity, EduGeyser grants the permissions of the player commands without a permission plugin:
+On Velocity, EduGeyser grants the player command permissions by default without requiring a permission plugin:
 `geyser.command.help`, `geyser.command.advancements`, `geyser.command.offhand`, `geyser.command.settings`, `geyser.command.statistics`,
-`geyser.command.tooltips`, `geyser.command.extensions`, `geyser.command.ping`, `geyser.command.options` and `geyser.command.quickactions`.
-A permission plugin can still deny them. Every other permission needs a grant.
+`geyser.command.tooltips`, `geyser.command.extensions`, `geyser.command.ping`, `geyser.command.options`, and `geyser.command.quickactions`.
+A permission plugin can still deny them, and all other permissions must be granted explicitly.
 
 Alternatively, you can use [LuckLink](https://github.com/onebeastchris/LuckLink), a third-party Geyser extension, to automatically register permissions using [LuckPerms](https://luckperms.net/).
 - Install [LuckPerms](https://luckperms.net/) on the platform where you've installed EduGeyser (BungeeCord/Velocity/Fabric).

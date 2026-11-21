@@ -140,7 +140,7 @@ export const MDXTranslatable = {
             <Translate id="mdx.setup.https_step" values={{
                 httpsGuide: <Link to='/wiki/geyser/nethernet-https'><Translate id="mdx.setup.https_step.guide">HTTPS for NetherNet</Translate></Link>
             }}>
-                {"EduGeyser gets a certificate for your server's IP address from Let's Encrypt and serves signaling over HTTPS. For this, TCP port 80 or 443 of your server must be reachable from the internet. Without a valid certificate it uses plain HTTP, and Minecraft shows players a \"Trust on First Use?\" prompt the first time they join. To use a certificate of your own, see {httpsGuide}."}
+                {"EduGeyser obtains a certificate for your server's IP address from Let's Encrypt and serves signaling over HTTPS. For this to work, TCP port 80 or 443 on your server must be reachable from the internet. Without a valid certificate, it uses plain HTTP, and Minecraft shows players a \"Trust on First Use?\" prompt the first time they join. To use your own certificate instead, see {httpsGuide}."}
             </Translate>
         ),
         floodgate_info: () => (
@@ -279,7 +279,7 @@ export const MDXTranslatable = {
                 joinWorld: bold('Join World'),
                 guide: <Link to='/wiki/geyser/connection-methods'><Translate id="mdx.setup.connect_education.guide">Education Connection Methods</Translate></Link>
             }}>
-                {"EduGeyser prints a connection ID to the console every time it starts. Education Edition players enter it under {joinWorld} and need nothing else. For the exact steps, and for join codes and the Education Edition server list, see {guide}."}
+                {"EduGeyser prints a connection ID to the console every time it starts. Education Edition players simply enter it under {joinWorld}; they don't need anything else. See {guide} for the exact steps, as well as join codes and the Education Edition server list."}
             </Translate>
         ),
         connecting_on_bedrock: () => <Translate id="mdx.setup.connecting_on_bedrock">Connecting on Bedrock</Translate>,

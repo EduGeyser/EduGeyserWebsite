@@ -5,7 +5,7 @@ crowdin_page_id: aa554cbe-0e59-4d71-b185-59af743471d8
 ---
 
 :::info
-This page describes the public test server of the Geyser project, which does not belong to EduGeyser.
+This page describes the Geyser project's public test server; it does not belong to EduGeyser.
 :::
 
 ### Details {/* #details */}

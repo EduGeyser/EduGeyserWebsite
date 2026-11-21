@@ -3,45 +3,45 @@ title: Education Players
 description: How EduFloodgate handles usernames and UUIDs for Education Edition players.
 ---
 
-EduFloodgate gives Education Edition players a Java identity, as it does for Bedrock Edition players. This page covers what is different for them.
+Just as it does for Bedrock Edition players, EduFloodgate assigns each Education Edition player a Java identity. This page explains what works differently for them.
 
 ## Education prefix
 
-Education players get their own username prefix so they can be told apart from regular Bedrock players:
+Education players receive their own username prefix so you can tell them apart from regular Bedrock players:
 
 ```yaml
 # In the EduFloodgate config.yml:
 education-prefix: "+"
 ```
 
-The default is `+`. Regular Bedrock players keep the normal Floodgate prefix.
+The default prefix is `+`, while regular Bedrock players keep the standard Floodgate prefix.
 
 ## Username collisions
 
-Education Edition display names can collide. Bedrock Edition uses Xbox gamertags, which are unique worldwide. Education Edition uses names from Microsoft Entra ID, where any number of accounts can have the same name. When two education players with the same display name are online at the same time, EduFloodgate appends a `_N` suffix to keep them apart:
+Unlike Bedrock Edition's Xbox gamertags, which are unique worldwide, Education Edition display names come from Microsoft Entra ID, where any number of accounts can share the same name. When two Education players with the same display name are online at the same time, EduFloodgate appends a `_N` suffix to distinguish them:
 
 * First "Mark" to join: `+Mark`
 * Second "Mark" to join: `+Mark_1`
 
-The suffix depends on who is online when a player joins, so the same player can have a different username on the next join. The UUID of the player does not change.
+Because the suffix depends on who is already online when a player joins, the same player may get a different username the next time they connect. Their UUID stays the same.
 
 ## UUID scheme
 
-The UUID format for Education players is set in `uuid/scheme.yml`. The file exists in the Geyser folder and in the data folder of every EduFloodgate instance.
+The UUID format for Education players is configured in `uuid/scheme.yml`, located in the Geyser folder and in each EduFloodgate instance's data folder.
 
-* `modern`, the default, derives the UUID from the identity verified by Microsoft.
-* `legacy` derives it from the tenant and username only. It is insecure and should only be used if you have a specific reason to.
+* `modern` (default) derives the UUID from the player's Microsoft-verified identity.
+* `legacy` derives the UUID from the tenant and username alone. This option is insecure and should only be used if you have a specific reason to.
 
-If the file is missing, EduGeyser and EduFloodgate create it with `modern`. If the file exists but does not contain one of the two values, they refuse to start.
+If the file is missing, EduGeyser and EduFloodgate create it set to `modern`. If the file exists but does not contain one of these two values, they refuse to start.
 
 :::caution
-The setting must be the same in EduGeyser and in every EduFloodgate instance, on proxies and on backend servers. If it differs, a player gets different UUIDs on different servers.
+This setting must match across EduGeyser and every EduFloodgate instance, including proxies and backend servers. If it differs, a player will get different UUIDs on different servers.
 :::
 
 ## Whitelist
 
-Use `fwhitelist add <name> edu` to whitelist an Education player. EduFloodgate cannot look up an Education player before the player joins, so it stores the name and adds the player to the whitelist on the next join. See [Whitelist command](/wiki/floodgate/features#whitelist-command).
+Use `fwhitelist add <name> edu` to whitelist an Education player. Because EduFloodgate cannot look up an Education player before they have joined, it stores the name and adds them to the whitelist the next time they connect. See [Whitelist command](/wiki/floodgate/features#whitelist-command).
 
 ## Account linking
 
-[Global Linking](/wiki/floodgate/linking#what-is-global-linking) is for Bedrock players only. Education players do not sign in with an Xbox account, so EduFloodgate never looks them up in Global Linking.
+[Global Linking](/wiki/floodgate/linking#what-is-global-linking) is for Bedrock players only. Because Education players do not sign in with an Xbox account, EduFloodgate never checks Global Linking for them.

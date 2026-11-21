@@ -1,34 +1,34 @@
 ---
 title: Education Connection Methods
-description: The ways Minecraft Education Edition players can connect to an EduGeyser server.
+description: "How Minecraft: Education Edition players can connect to an EduGeyser server."
 ---
 
-Education Edition players have three ways to connect to your server. The connection ID works without any setup. Join codes and the server list are optional and need a Microsoft account sign in.
+Education Edition players have three ways to join your server. The connection ID works out of the box with no setup, while join codes and the server list are optional and require signing in with a Microsoft account.
 
-Bedrock Edition players connect with the server's address instead, see [Setup](/wiki/geyser/setup).
+Bedrock Edition players connect using your server's address instead; see [Setup](/wiki/geyser/setup).
 
 ## Connection ID
 
-The default method. The ID works for players from every organization and is generated on the first start. It is permanent: it stays the same for as long as you do not change or delete the [file that stores it](#changing-the-id). EduGeyser prints it to the console on every start:
+This is the default method. EduGeyser generates a connection ID on first startup, and it works for players from any organization. The ID is permanent and stays the same unless you edit or delete the [file where it is stored](#changing-the-id). EduGeyser prints it to the console every time the server starts:
 
 ```
 [Nethernet] Listening on connection ID: 1234567890123456785daffd38c5bbac52ba313d53d9354b58
 ```
 
-You can also run `/edu joincode` in the console to see it at any time.
+You can also view it at any time by running `/edu joincode` in the console.
 
 ### How players join
 
-1. Open Education Edition and press **Play**
-2. Press **Join World**
-3. Press the small **...** button to the right of the confirm button
-4. Enter the connection ID and confirm
+1. Open Education Edition and select **Play**.
+2. Select **Join World**.
+3. Select the small **...** button to the right of the confirm button.
+4. Enter the connection ID and confirm.
 
-Players need nothing else. They only have to be signed in to Education Edition.
+Players do not need anything else, as long as they are signed in to Education Edition.
 
 ### Changing the ID
 
-The ID is a number stored in `nethernet/connection-id.yml` inside the [Geyser folder](#files), followed by an account identifier that EduGeyser stores alongside it:
+The connection ID consists of a number stored in `nethernet/connection-id.yml` inside the [Geyser folder](#files), followed by an account identifier that EduGeyser stores alongside it:
 
 ```yaml
 # Nethernet connection ID. Clients enter this to connect via WebRTC.
@@ -37,34 +37,34 @@ The ID is a number stored in `nethernet/connection-id.yml` inside the [Geyser fo
 connection-id: "123456789012345678"
 ```
 
-Generated numbers are 18 digits; edited values may be 10 to 18 digits. Delete the file to generate a fresh one, which regenerates both halves.
+Auto-generated numbers are 18 digits long, and edited values can be between 10 and 18 digits. Delete the file to generate a fresh connection ID, which regenerates both parts.
 
-A new connection ID also replaces every join code: the old codes and share links stop working.
+Changing the connection ID also replaces all existing join codes, so the old codes and share links will stop working.
 
 :::caution
-Keep the number random. Predictable values invite collisions with other servers worldwide.
+Keep the number random. Predictable values risk colliding with other servers worldwide.
 :::
 
 ## Join Codes (optional)
 
-Join codes let players connect by entering symbols on Education Edition's join code screen, or with one click through a share link. Each code is tied to one organization: it only works for players in the same Microsoft tenant as the account that created it.
+Join codes let players connect by entering symbols on Education Edition's join code screen, or in one click using a share link. Each code is tied to a single organization and only works for players in the same Microsoft tenant as the account that created it.
 
 :::caution
-Join codes are not permanent. See [When join codes change](#when-join-codes-change). If players need something that never changes, give them the [connection ID](#connection-id).
+Join codes are not permanent (see [When join codes change](#when-join-codes-change)). If you want to give players something that never changes, use the [connection ID](#connection-id) instead.
 :::
 
 ### Quick start
 
-1. Run `/edu joincode add` from the console
-2. Sign in with any Microsoft 365 Education account when prompted
-3. The join code and share link are printed to the console
-4. Share them with players
+1. Run `/edu joincode add` from the console.
+2. When prompted, sign in with any Microsoft 365 Education account.
+3. EduGeyser prints the join code and share link to the console.
+4. Share them with your players.
 
-The connection ID, along with any active join codes and their share links, is printed to the console every 15 minutes as a reminder.
+As a reminder, EduGeyser prints the connection ID along with any active join codes and share links to the console every 15 minutes.
 
 ### Multiple organizations
 
-Run `/edu joincode add` once per tenant. Each run needs a sign in with an account from that tenant. All tenants share the same connection ID; only the join codes are per tenant.
+To support multiple organizations, run `/edu joincode add` once per tenant, signing in with an account from that tenant each time. All tenants share the same connection ID; only the join codes are specific to each tenant.
 
 ### Configuration
 
@@ -75,7 +75,7 @@ world-name: "World Name"
 host-name: "Server Name"
 ```
 
-Configure and enforce player limits in the backend server software. Discovery registration for join codes does not provide an authoritative player cap.
+Configure and enforce player limits in your backend server software. Discovery registration for join codes does not provide an authoritative player cap.
 
 ### Commands
 
@@ -87,25 +87,25 @@ Configure and enforce player limits in the backend server software. Discovery re
 
 ### When join codes change
 
-A join code and its share link change when one of these happens:
+A join code and its share link change if either of the following happens:
 
 * The server was offline for more than a few hours.
 * The same code has been in use for more than 10 days.
 
-EduGeyser then creates a new code and share link by itself, without a new sign in. Run `/edu joincode` to see them, then give them to your players again.
+When that happens, EduGeyser automatically generates a new code and share link without requiring you to sign in again. Run `/edu joincode` to view them and share them with your players again.
 
-A shorter restart does not change the code: EduGeyser restores it when it starts.
+Shorter restarts do not change the code; EduGeyser restores it when it starts back up.
 
 ### Notes
 
-* Codes stay alive through a heartbeat while the server is running
-* No Global Admin access is needed, any education account works
+* Join codes stay active via a heartbeat while the server is running.
+* No Global Admin access is required; any Education account works.
 
 ## Server List (optional)
 
-Broadcasts your server to Education Edition's own server browser. This requires Global Admin access to each Microsoft 365 Education tenant.
+This option lists your server in Education Edition's built-in server browser. Setting it up requires Global Admin access for each Microsoft 365 Education tenant.
 
-Players who join from the server list connect to the server's address directly, so the Bedrock port must be reachable over TCP and UDP, as described in [Setup](/wiki/geyser/setup).
+Players who join through the server list connect directly to your server's address, so the Bedrock port must be reachable over both TCP and UDP as described in [Setup](/wiki/geyser/setup).
 
 1. Edit `serverlist_config.yml` in the [Education folder](#files):
 
@@ -117,29 +117,29 @@ max-players: 40
 ```
 
 :::caution
-Always set `server-ip` and `server-port` explicitly. Automatic detection is best effort and picks wrong values behind NAT, tunnels, and reverse proxies, or when the external port differs from the port EduGeyser binds.
+Always set `server-ip` and `server-port` explicitly. Automatic detection is best-effort and picks wrong values behind NAT, tunnels, and reverse proxies, or whenever the external port differs from the port EduGeyser binds to.
 :::
 
 The player count shown on the server list tile is capped just below `max-players` so the server always stays joinable. Configure and enforce real player limits in the backend server software.
 
-2. Restart the server
-3. Run `/edu serverlist add` from the console
-4. Two device code prompts appear. Sign in with a Global Admin Microsoft 365 Education account
-5. The server now appears in Education Edition's server list for that tenant
+2. Restart the server.
+3. Run `/edu serverlist add` from the console.
+4. Follow the two device code prompts and sign in with a Global Admin Microsoft 365 Education account.
+5. Your server now appears in Education Edition's server list for that tenant.
 
-To broadcast to several organizations, run `/edu serverlist add` once per tenant, each with its own Global Admin account.
+To list your server for multiple organizations, run `/edu serverlist add` once per tenant using a Global Admin account from each tenant.
 
 ### Commands
 
 | Command | Description |
 |---------|-------------|
-| `/edu serverlist` | Show all registered accounts with status |
-| `/edu serverlist add` | Start the device code flow for a new tenant |
+| `/edu serverlist` | Show all registered accounts and their status |
+| `/edu serverlist add` | Start the device code sign-in flow for a new tenant |
 | `/edu serverlist remove <number>` | Remove an account by its index |
 
 ## Tenant Whitelist (optional)
 
-Restricts which organizations (Microsoft Entra tenants) are allowed to join. Edit `tenant_whitelist.yml` in the [Education folder](#files):
+Restricts which organizations (Microsoft Entra tenants) can join your server. Edit `tenant_whitelist.yml` in the [Education folder](#files):
 
 ```yaml
 enabled: true
@@ -147,18 +147,18 @@ tenants:
   - "03b5e7a1-cb09-4417-9e1a-c686b440b2c5"
 ```
 
-* `enabled` is the master switch. Set it to `false` to turn the whitelist off without deleting your list.
-* While enabled, an empty list allows everyone and a filled list allows only the listed tenants.
+* `enabled` acts as a master switch. Set it to `false` to disable the whitelist without deleting your list.
+* When enabled, an empty list allows everyone, while a non-empty list allows only the listed tenants.
 
-You can find a tenant ID with [Microsoft's guide](https://learn.microsoft.com/en-us/sharepoint/find-your-office-365-tenant-id) or [tenantidlookup.com](https://tenantidlookup.com/).
+You can look up a tenant ID using [Microsoft's guide](https://learn.microsoft.com/en-us/sharepoint/find-your-office-365-tenant-id) or [tenantidlookup.com](https://tenantidlookup.com/).
 
 :::caution
-This is an advanced feature. A wrong tenant list stops legitimate players from joining. Leave the list empty unless you specifically need it.
+This is an advanced feature. An incorrect tenant list will block legitimate players from joining, so leave the list empty unless you specifically need it.
 :::
 
 ## Files
 
-The Geyser folder is the folder that holds EduGeyser's `config.yml`. It depends on your platform:
+The Geyser folder is where EduGeyser stores its `config.yml`. Its location depends on your platform:
 
 | Platform | Geyser folder |
 |----------|---------------|
@@ -170,13 +170,13 @@ The Geyser folder is the folder that holds EduGeyser's `config.yml`. It depends 
 | ViaProxy | `plugins/Geyser/` |
 | Standalone | The folder you start EduGeyser in |
 
-The Education folder is the `education` folder inside the Geyser folder. Older EduGeyser versions keep these files in `extensions/edu`. EduGeyser moves them to the `education` folder when you update.
+The Education folder is the `education` subfolder inside the Geyser folder. Older versions of EduGeyser kept these files in `extensions/edu`; EduGeyser moves them to `education` when you update.
 
 | File | Purpose |
 |------|---------|
 | `nethernet/connection-id.yml` | The connection ID and signaling account identity |
 | `education/joincode_config.yml` | World and host names shown for join codes |
-| `education/sessions_joincode.yml` | Join code sign in tokens, managed automatically |
+| `education/sessions_joincode.yml` | Join code sign-in tokens, managed automatically |
 | `education/serverlist_config.yml` | Server list name, IP, port, and max players |
-| `education/sessions_serverlist.yml` | Server list sign in tokens, managed automatically |
+| `education/sessions_serverlist.yml` | Server list sign-in tokens, managed automatically |
 | `education/tenant_whitelist.yml` | Allowed tenants |

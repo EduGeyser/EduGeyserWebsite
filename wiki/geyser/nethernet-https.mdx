@@ -1,9 +1,9 @@
 ---
 title: HTTPS for NetherNet
 description: >-
-  EduGeyser serves its NetherNet signaling over HTTPS by itself, which removes the
-  "trust on first use" prompt for Bedrock players. Learn how the automatic certificate
-  works, and how to use your own certificate, Caddy, or nginx instead.
+  EduGeyser handles HTTPS for NetherNet signaling on its own, removing the
+  "trust on first use" prompt for Bedrock players. Learn how the automatic
+  certificate works, and how to use your own certificate, Caddy, or nginx instead.
 crowdin_page_id: fda8d3de-ab72-4d59-bc5c-ec34df34b9be
 ---
 
@@ -16,9 +16,9 @@ Over plain HTTP, Minecraft cannot verify which server it is talking to,
 so it prompts each Bedrock player on the first join whether they want to trust the server the first time they join ("trust on first use").
 Over HTTPS, the server's certificate proves its identity, so Minecraft does not show this prompt.
 
-EduGeyser's built-in signaling server uses HTTPS by itself: it gets a certificate for your server's public IP address from [Let's Encrypt](https://letsencrypt.org) and renews it.
-You do not need a domain. If TCP port 80 or 443 of your server can be reached from the internet, you do not need to set anything up.
-Plain HTTP stays on next to HTTPS, so players can join either way. Without a valid certificate, they see the prompt.
+EduGeyser's built-in signaling server handles HTTPS on its own by obtaining and renewing a certificate for your server's public IP address from [Let's Encrypt](https://letsencrypt.org).
+You do not need a domain name. As long as TCP port 80 or 443 on your server is reachable from the internet, no setup is required.
+Plain HTTP stays enabled alongside HTTPS, so players can connect either way; without a valid certificate, they will see the prompt.
 
 This page is for people who **host EduGeyser themselves**. When using a hosting provider, ask your host instead for how you could use HTTPS.
 To learn what signaling is, read [Preparing your Geyser server for NetherNet](/blog/preparing-for-nethernet).
@@ -27,34 +27,33 @@ To learn what signaling is, read [Preparing your Geyser server for NetherNet](/b
 **Only for built-in signaling!**
 
 This page only matters if EduGeyser is configured to use **built-in signaling**: `mode` in the `signaling` section is `builtin` (the default) or `hybrid`.
-Players who join with a connection ID, a join code or the Xbox friends list do not use built-in signaling.
+Players who join with a connection ID, a join code, or the Xbox friends list do not use built-in signaling.
 :::
 
 ## The automatic certificate {/* #automatic-certificate */}
 
-As long as you do not supply a certificate yourself, EduGeyser manages one for you:
+Unless you provide your own certificate, EduGeyser manages one for you:
 
-- EduGeyser looks up your server's public IPv4 address and requests a certificate for that address from Let's Encrypt.
-  By doing so, it accepts the [Let's Encrypt Subscriber Agreement](https://letsencrypt.org/repository/) for you.
-- Let's Encrypt checks that your server controls the address. For this check, **TCP port 80 or TCP port 443** of your server has to be reachable from the internet.
-  One of the two is enough. EduGeyser opens the port only for the check and closes it right after.
-  - If your server is behind a router, forward port 80 or 443 to it like your EduGeyser port.
-  - If another program on the machine, such as a web server, uses one of the two ports, the other one has to be free.
-  - On Linux, a program that does not run as root cannot open ports below 1024 by default.
-- EduGeyser stores the certificate and its keys in the `nethernet/acme` folder, next to the Geyser config.
-- A certificate for an IP address is valid for about 6.5 days. EduGeyser renews it about every 4.5 days, so the port has to stay reachable after the first start.
+- EduGeyser looks up your server's public IPv4 address and requests a certificate for it from Let's Encrypt, accepting the [Let's Encrypt Subscriber Agreement](https://letsencrypt.org/repository/) on your behalf.
+- To verify that your server controls the address, **TCP port 80 or TCP port 443** on your server must be reachable from the internet.
+  Either port is enough; EduGeyser only opens it during the check and closes it immediately afterward.
+  - If your server is behind a router, forward port 80 or 443 to it just like your EduGeyser port.
+  - If another program on the machine (such as a web server) already uses one of these ports, the other must be free.
+  - On Linux, programs not running as root cannot open ports below 1024 by default.
+- EduGeyser stores the certificate and its keys in the `nethernet/acme` folder alongside the Geyser config.
+- IP address certificates are valid for about 6.5 days. EduGeyser renews the certificate roughly every 4.5 days, so the port needs to stay reachable after initial startup.
 - If EduGeyser cannot get or renew the certificate, it logs a `Certificate maintenance failed` warning once and tries again, after 15 minutes at first and at most every 6 hours.
-  Until it succeeds, players can still join over plain HTTP, with the prompt. A certificate that could not be renewed stays in use until it expires.
+  Until it succeeds, players can still join over plain HTTP (with the trust prompt). If a renewal fails, the existing certificate stays in use until it expires.
 
-The automatic certificate is made for the IP address, not for a domain. Players who add the server with a **domain name** still get the prompt.
-To remove it for them, use your own certificate for that domain, as described below.
+Because the automatic certificate is issued for your IP address rather than a domain, players who add the server using a **domain name** will still see the prompt.
+To remove it for them, use your own certificate for that domain as described below.
 
-There is no config option that turns the automatic certificate off. EduGeyser stops managing one when you supply your own certificate.
+There is no config option to disable the automatic certificate. EduGeyser stops managing one when you provide your own certificate.
 
 ## What you need for your own certificate {/* #what-you-need */}
 
-Your own certificate is optional. Use one if players connect with a domain name.
-While you supply your own certificate, EduGeyser does not get the automatic one, so players who connect with the IP address get the prompt, unless your certificate names the IP address as well.
+Providing your own certificate is optional; use one if players connect with a domain name.
+While you are using your own certificate, EduGeyser will not obtain an automatic one, so players who connect using your IP address will see the prompt unless your certificate also covers the IP address.
 
 1. **A domain name** that points to your server, like `play.example.com`.
    Players must connect with this name, not with an IP address, because the certificate is made for the name.
@@ -69,13 +68,13 @@ While you supply your own certificate, EduGeyser does not get the automatic one,
 
 EduGeyser can serve HTTPS itself with a certificate set in its config. Alternatively, a reverse proxy such as Caddy or nginx can handle HTTPS in front of EduGeyser.
 
-[External signaling](/wiki/geyser/geyser-command-line-arguments-and-system-properties#nethernet-system-properties) (`mode: nxs`) does not replace a certificate on an EduGeyser server.
-In that mode built-in signaling does not run, so players cannot join with the server's address or from the Education server list. The default signaling service, [Warden](https://warden.cloud), also does not take Education players.
+On an EduGeyser server, [external signaling](/wiki/geyser/geyser-command-line-arguments-and-system-properties#nethernet-system-properties) (`mode: nxs`) is not a substitute for a certificate.
+In that mode, built-in signaling does not run, so players cannot join using the server's address or from the Education server list, and the default signaling service ([Warden](https://warden.cloud)) does not accept Education players.
 
 <Tabs groupId="https-method" queryString="method">
 <TabItem value="geyser" label="Certificate in the EduGeyser config" default>
 
-EduGeyser serves HTTPS on the same port as HTTP, so no extra port is needed. EduGeyser reads the certificate files again when they change, so a renewal needs no restart.
+EduGeyser serves HTTPS on the same port as HTTP, so no extra port is needed. It reloads the certificate files whenever they change, so you do not need to restart after a renewal.
 
 **1. Obtain a certificate**
 
@@ -117,13 +116,13 @@ bedrock:
         password: ''
 ```
 
-- Paths can be relative to the folder of the Geyser config, or absolute.
+- Paths can be absolute or relative to the Geyser config folder.
 - A PKCS12 file (`.p12` or `.pfx`) works as well: put it in `certificate`, leave `private-key` empty, and set its `password`.
   Use `file:/path/to/password.txt` to keep the password out of the config.
-- Instead of setting paths in the config, you can put the certificate chain and its key into the `nethernet` folder next to the Geyser config, as `cert.pem` and `key.pem`.
-  This key cannot be encrypted. Files set in the config take priority.
-- EduGeyser only serves a certificate that is currently valid, matches its key, and comes from a certificate authority that Java trusts by default.
-  It does not serve an expired or self-signed certificate. It then logs a warning. Players join over plain HTTP, with the prompt.
+- Instead of setting paths in the config, you can place the certificate chain and its key in the `nethernet` folder alongside the Geyser config as `cert.pem` and `key.pem`.
+  This key must be unencrypted, and paths set in the config take priority.
+- EduGeyser only serves a certificate if it is currently valid, matches its key, and is issued by a certificate authority that Java trusts by default.
+  If a certificate is expired or self-signed, EduGeyser will not serve it; it logs a warning instead, and players connect over plain HTTP with the prompt.
 
 </TabItem>
 <TabItem value="proxy" label="Reverse proxy">
@@ -169,8 +168,8 @@ advanced:
 
 Leave `address` in the `bedrock` section at `0.0.0.0`. NetherNet does not work if EduGeyser only listens on `127.0.0.1`.
 
-EduGeyser still tries to get its [automatic certificate](#automatic-certificate), although nobody uses it behind the proxy.
-If it cannot open port 80 or 443, for example because the proxy uses them, the console shows a `Certificate maintenance failed` warning that you can ignore.
+EduGeyser will still try to obtain its [automatic certificate](#automatic-certificate) even though it is not used behind the proxy.
+If it cannot open port 80 or 443 (for example, because the proxy is already using them), you can safely ignore the `Certificate maintenance failed` warning in the console.
 
 **2. Set up the proxy**
 
@@ -400,20 +399,20 @@ nginx -t && brew services restart nginx
 
 ## Checking that it works {/* #checking */}
 
-1. Look at the console when EduGeyser starts. The line that starts with `[Nethernet] HTTP signaling on TCP port` says where the certificate comes from:
-   - `automatic certificate management`: EduGeyser gets the certificate itself. Once it has one, a line with `HTTP signaling certificate issued` or `HTTP signaling certificate loaded` follows.
-   - `TLS, certificate from`: EduGeyser serves your own certificate.
-   - `plaintext`: EduGeyser cannot use your own certificate. The line says why.
+1. Check the console when EduGeyser starts. The line beginning with `[Nethernet] HTTP signaling on TCP port` indicates where the certificate comes from:
+   - `automatic certificate management`: EduGeyser manages the certificate itself. Once it has one, you will also see a line containing `HTTP signaling certificate issued` or `HTTP signaling certificate loaded`.
+   - `TLS, certificate from`: EduGeyser is serving your own certificate.
+   - `plaintext`: EduGeyser could not use your certificate; the log line explains why.
 
-   When using a reverse proxy, the line shows port 19133.
-2. On Bedrock, add the server with port `19132`. Use your **IP address** with the automatic certificate, and your **domain name** with your own certificate.
-   Join it: Minecraft should not ask whether you trust the server.
+   If you are using a reverse proxy, this line shows port 19133.
+2. On Bedrock, add the server using port `19132`. Enter your **IP address** if you are using the automatic certificate, or your **domain name** if you are using your own certificate.
+   When you join, Minecraft should not ask whether you trust the server.
 
 | What you see | What to do |
 |---|---|
-| Players still get the trust prompt | With the automatic certificate, make sure they use the IP address, and look for a `Certificate maintenance failed` warning in the console. With your own certificate, make sure they use the domain name, not the IP address. |
-| Console: "Certificate maintenance failed" | EduGeyser could not get the automatic certificate. The warning says why. Check that TCP port 80 or 443 is forwarded to this machine, that it is free, and that EduGeyser is allowed to open it. |
-| Console: "The HTTPS certificate from … cannot be used" or "… is not served" | There is a problem with your own certificate, such as a wrong file path or password, an expired certificate, or a key that does not match. The warning says which. EduGeyser reads the files again when you change them. |
-| Console: "HTTP signaling unavailable on TCP …" | Another program uses the TCP port of signaling, for example the reverse proxy. Check `port` in the `signaling` section. |
+| Players still get the trust prompt | If you use the automatic certificate, make sure players connect with the IP address and check the console for a `Certificate maintenance failed` warning. If you use your own certificate, make sure they connect with the domain name rather than the IP address. |
+| Console: "Certificate maintenance failed" | EduGeyser could not obtain the automatic certificate (the warning explains why). Make sure TCP port 80 or 443 is forwarded to this machine, is not in use by another program, and can be opened by EduGeyser. |
+| Console: "The HTTPS certificate from … cannot be used" or "… is not served" | There is an issue with your certificate, such as an incorrect file path or password, an expired certificate, or a mismatched key (the warning explains which). EduGeyser reloads the files once you update them. |
+| Console: "HTTP signaling unavailable on TCP …" | Another program (such as your reverse proxy) is already using the signaling TCP port. Check `port` in the `signaling` section. |
 | Caddy or certbot cannot get a certificate | Check that TCP port 80 is forwarded to this machine, and that your domain points to your current IP. |
 | Server shows up, but joining times out | UDP 19132 is not reachable, or Caddy uses it. Check the `protocols h1 h2` line, and your firewall. |

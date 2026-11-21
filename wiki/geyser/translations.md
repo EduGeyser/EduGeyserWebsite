@@ -55,10 +55,10 @@ These languages are also supported, and are available in the Bedrock client usin
 | Hindi               | hi_in |
 
 ## Where do the translations come from? {/* #how-can-i-help-translate-geyser */}
-EduGeyser uses the translations of the Geyser project, unchanged. They are in Geyser's [languages repository](https://github.com/GeyserMC/languages),
-and the Geyser project manages them on its [Crowdin](https://translate.geysermc.org/). A translation that is added or corrected there reaches EduGeyser when EduGeyser updates its copy of that repository.
+EduGeyser uses the Geyser project's translations unchanged. They live in Geyser's [languages repository](https://github.com/GeyserMC/languages)
+and are managed on Geyser's [Crowdin](https://translate.geysermc.org/). Any translation added or corrected there reaches EduGeyser when EduGeyser updates its copy of that repository.
 
-Some messages exist only in EduGeyser, such as the output of `geyser nethernet`. These are in English only.
+Some messages exist only in EduGeyser, such as the output of `geyser nethernet`; these are available in English only.
 
 ## Adding custom EduGeyser translation overrides {/* #adding-custom-geyser-translation-overrides */}
 These strings are only for places where EduGeyser uses them. To edit Minecraft Java translations, see the section below.

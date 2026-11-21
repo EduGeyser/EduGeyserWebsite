@@ -1,8 +1,8 @@
 # EduGeyser Website
 
-The website of [EduGeyser](https://github.com/EduGeyser/EduGeyser), online at [edugeyser.org](https://edugeyser.org). It is built with [Docusaurus 3](https://docusaurus.io/).
+The website for [EduGeyser](https://github.com/EduGeyser/EduGeyser), live at [edugeyser.org](https://edugeyser.org) and built with [Docusaurus 3](https://docusaurus.io/).
 
-This repository is a fork of [GeyserMC/GeyserWebsite](https://github.com/GeyserMC/GeyserWebsite). The wiki keeps upstream's structure and documents EduGeyser: pages are rewritten where EduGeyser differs from Geyser, and the rest still applies as upstream wrote it.
+This repository is a fork of [GeyserMC/GeyserWebsite](https://github.com/GeyserMC/GeyserWebsite). The wiki keeps upstream's structure while documenting EduGeyser: pages are rewritten where EduGeyser differs from Geyser, and the rest still applies as written upstream.
 
 ## Contributing
 
@@ -23,9 +23,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
     - [`css/`](/src/css/): Styles
     - [`data/`](/src/data/): Data files, such as hosting providers and supported Minecraft versions
     - [`pages/`](/src/pages/): Pages of the website
-    - [`plugins/`](/src/plugins/): Docusaurus plugins of this site
+    - [`plugins/`](/src/plugins/): Docusaurus plugins for this site
     - [`renderer/`](/src/renderer/): Renderer for thumbnails
-    - [`theme/`](/src/theme/): Overrides to the base Docusaurus theme, such as Font Awesome icons
+    - [`theme/`](/src/theme/): Overrides for the base Docusaurus theme, such as Font Awesome icons
     - [`types/`](/src/types/): TypeScript types
 - [`static/`](/static/): Static content
     - [`img/`](/static/img/): Images
@@ -43,17 +43,17 @@ The REST API pages in `wiki/api/` are generated from the OpenAPI files in `opena
 yarn re-gen
 ```
 
-`yarn re-gen` deletes the generated pages (`yarn clean-all`) and creates them again (`yarn gen-all`).
+`yarn re-gen` deletes the generated pages (`yarn clean-all`) and regenerates them (`yarn gen-all`).
 
 ## Quick Start
 
-You need Node.js 22 or later. Yarn 4 runs through [Corepack](https://github.com/nodejs/corepack). Node.js 25 and later do not include Corepack, so install it first on those versions:
+You need Node.js 22 or later. Yarn 4 runs through [Corepack](https://github.com/nodejs/corepack), which is no longer included in Node.js 25 and later. If you are on Node.js 25 or later, install Corepack first:
 
 ```sh
 npm install --global corepack
 ```
 
-Then enable Corepack, clone the repository, install the dependencies and start the development server:
+Then enable Corepack, clone the repository, install the dependencies, and start the development server:
 
 ```sh
 corepack enable
@@ -70,4 +70,4 @@ yarn build
 yarn serve
 ```
 
-The production build finds broken links, which the development server does not. If the build runs out of memory, set `NODE_OPTIONS=--max-old-space-size=8192`, as the deploy workflow does.
+Unlike the development server, the production build checks for broken links. If the build runs out of memory, set `NODE_OPTIONS=--max-old-space-size=8192` (the same setting used by the deploy workflow).

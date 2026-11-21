@@ -16,7 +16,7 @@ the [setup](/wiki/geyser/setup) page. Following these will most likely resolve t
 If you are not using a Minecraft server hosting provider, carry on.
 
 :::info
-EduGeyser cannot test by itself whether players can reach your server. Run `geyser connectiontest` in your server console to see which ports have to be open and forwarded.
+EduGeyser cannot test on its own whether players can reach your server. Run `geyser connectiontest` in your server console to see which ports need to be open and forwarded.
 :::
 
 ### Java Edition players can't connect! {/* #java-edition-players-cant-connect */}
@@ -29,7 +29,7 @@ Contact your hosting provider or look elsewhere for fixing this connection issue
 If this occurred after updating a plugin version of EduGeyser, ensure that you shut off your server, swapped the EduGeyser jar, and then started up your server. 
 Incase you reset your configuration file, check out the [setup guide](/wiki/geyser/setup/) again.
 
-Also check that the jar is still EduGeyser. Hosts and tools that update Geyser automatically can replace EduGeyser with standard Geyser, because the plugin name is the same.
+Also make sure the jar is still EduGeyser. Because both use the same plugin name, hosts and tools that update Geyser automatically can replace EduGeyser with standard Geyser.
 
 ### There are errors in my console! {/* #there-are-errors-in-my-console */}
 
@@ -42,8 +42,8 @@ Especially on mobile devices, sometimes just restarting Minecraft fixes the issu
 ### Is it the server or the client? {/* #is-it-the-server-or-the-client */}
 
 Run your Java server IP here: https://mcsrvstat.us/. It's a great way of determining if the server is reachable in the first place. 
-Do not rely on a status checker for the Bedrock address: a checker that pings Bedrock servers over RakNet reports an EduGeyser server as offline, because EduGeyser serves NetherNet only.
-To check the TCP side of the Bedrock port instead, open `http://<your server IP>:19132` in a web browser on another network. An error page such as "404 Not Found" means that signaling is reachable. A timeout means that it is not. This does not check UDP.
+Do not rely on a status checker for the Bedrock address. Any checker that pings Bedrock servers over RakNet will report an EduGeyser server as offline, because EduGeyser serves NetherNet only.
+To test the TCP side of your Bedrock port instead, open `http://<your server IP>:19132` in a web browser from another network. Seeing an error page such as "404 Not Found" means signaling is reachable, while a timeout means it is not. Keep in mind that this does not check UDP.
 Additionally, check if you can see a connection attempt in the server console. If you can't, it's likely a network issue.
 
 For console players specifically: If only they can't join, while other Bedrock players can, it is likely an issue with their console connecting method.
@@ -54,7 +54,7 @@ For console players specifically: If only they can't join, while other Bedrock p
 
 You should be connecting with the Java server IP and the Bedrock port (set in the Geyser config). If you port forwarded 19132, for example, you should specify port 19132 when connecting from Bedrock.
 
-Education Edition players do not enter an IP address. They join with a connection ID, a join code or the Education server list, see [Connection Methods](/wiki/geyser/connection-methods).
+Education Edition players do not enter an IP address; they join with a connection ID, a join code, or the Education server list (see [Connection Methods](/wiki/geyser/connection-methods)).
 
 ### I'm using a hosting provider or VPS! {/* #im-using-a-hosting-provider-or-vps */}
 
@@ -70,8 +70,8 @@ Your server does need to be port forwarded to allow connections from outside the
 
 ### Forwarding only TCP or only UDP {/* #using-tcp-in-dns-optionsport-forwarding-instead-of-udp */}
 
-Minecraft: Java Edition uses TCP for connecting. EduGeyser uses the Bedrock Edition port over both TCP and UDP: players find the server over TCP (signaling) and play on it over UDP.
-Forward your Bedrock Edition port with `TCP/UDP` (both protocols). With only TCP, no player can join. With only UDP, players cannot join with the server's address or from the Education server list.
+Minecraft: Java Edition uses TCP for connections, whereas EduGeyser uses the Bedrock Edition port over both TCP and UDP: players find the server over TCP (signaling) and play on it over UDP.
+Forward your Bedrock Edition port for `TCP/UDP` (both protocols). If you forward only TCP, no player can join. If you forward only UDP, players cannot join using the server's address or through the Education server list.
 
 ### Bedrock port is less than 10000 {/* #bedrock-port-is-less-than-10000 */}
 

@@ -15,17 +15,17 @@ If you still can't make it work, join [our Discord](https://edugeyser.org/discor
 # Education Edition
 
 ### "An error occurred" immediately after connecting {/* #an-error-occurred-immediately-after-connecting */}
-This usually means the server is not running EduGeyser. Verify you are using the EduGeyser jar, not standard Geyser.
-Hosts and tools that update Geyser automatically can replace EduGeyser with standard Geyser, because both use the same plugin name.
+This usually means the server is not actually running EduGeyser. Make sure you are using the EduGeyser jar rather than standard Geyser.
+Because both use the same plugin name, hosts and tools that update Geyser automatically can replace EduGeyser with standard Geyser.
 
 ### Education players have usernames like `+Mark` or `+Mark_1` {/* #education-players-have-usernames-like-mark-or-mark_1 */}
-This is expected. Education players get a prefix (configurable in the EduFloodgate config), and a `_N` suffix appears when two education players with the same display name are online at the same time. See [Education Players](/wiki/floodgate/education).
+This is expected behavior. Education players receive a prefix (which you can configure in the EduFloodgate config), and EduFloodgate appends a `_N` suffix when two Education players with the same display name are online at the same time. See [Education Players](/wiki/floodgate/education).
 
 ### Regular Bedrock players can no longer connect {/* #regular-bedrock-players-can-no-longer-connect */}
 EduGeyser supports Education and Bedrock clients at the same time. If Bedrock players cannot connect, make sure EduFloodgate is installed alongside EduGeyser and set up as described in the [Floodgate setup guide](/wiki/floodgate/setup/).
 
 ### Players get "Invalid Tenant ID" or are disconnected immediately {/* #players-get-invalid-tenant-id-or-are-disconnected-immediately */}
-The player's education sign in may have expired. Have them restart Education Edition to get a fresh session.
+The player's Education sign-in may have expired. Have them restart Education Edition to start a fresh session.
 
 # EduFloodgate {/* #floodgate */}
 For EduFloodgate issues see: [EduFloodgate: Known Issues/Caveats](/wiki/floodgate/issues/).
@@ -40,7 +40,7 @@ EduGeyser does not announce itself on the local network, so it does not appear i
 
 - *If using Windows 10, iOS, or Android*: add the server to the Servers list in-game.
 - *If using a console* (Xbox One, PS4, or Nintendo Switch): see the [console guide](/wiki/geyser/using-geyser-with-consoles/) for how to connect.
-- *If Bedrock players should join from their Xbox friends list*: use MCXboxBroadcast. The standard extension works, but we recommend the [EduGeyser build](/wiki/other/mcxboxbroadcast). Education Edition has no Xbox friends list.
+- *If you want Bedrock players to join from their Xbox friends list*: use MCXboxBroadcast. The standard extension works, though we recommend the [EduGeyser build](/wiki/other/mcxboxbroadcast). Note that Education Edition does not have an Xbox friends list.
 
 *If the EduGeyser instance is locally hosted:* try using `localhost` or `0.0.0.0` as the IP address.
 *If that doesn't work, or your EduGeyser instance is on another computer in the network*: use your **local** IPv4 address.
@@ -54,30 +54,30 @@ See [here](/wiki/geyser/fixing-unable-to-connect-to-world/) for fixing "Unable t
 ### `java.net.BindException: Address already in use: bind` on startup. {/* #javanetbindexception-address-already-in-use-bind-on-startup */}
 This means something (likely another instance of EduGeyser) is running on the port you have specified in the config. Please make sure you close all applications running on this port. If you don't recall opening anything, usually restarting your computer fixes this.
 
-EduGeyser uses the Bedrock port over both TCP and UDP. If another program holds the TCP side, such as a Java server on the same port number, EduGeyser logs `HTTP signaling unavailable on TCP` with the address. Joins by address and from the Education server list then do not work. In that case, set `port` under `bedrock.signaling` in the config to another TCP port, and open that port.
+EduGeyser uses the Bedrock port over both TCP and UDP. If another program is already using the TCP side (such as a Java server on the same port), EduGeyser logs `HTTP signaling unavailable on TCP` along with the address, and players will not be able to join by address or from the Education server list. To fix this, set `port` under `bedrock.signaling` in the config to a different TCP port and open that port.
 
 ### [...]` has been compiled by a more recent version of the Java Runtime (class file version 69.0)` {/* #-has-been-compiled-by-a-more-recent-version-of-the-java-runtime */}
 
-EduGeyser and EduFloodgate need Java 25 or newer. See this link for updating Java: https://docs.papermc.io/misc/java-install.
+EduGeyser and EduFloodgate require Java 25 or newer. See this link for updating Java: https://docs.papermc.io/misc/java-install.
 
 ### Hosting provider will not immediately open up UDP. {/* #hosting-provider-will-not-immediately-open-up-udp */}
 
 These steps only apply for the standalone version of EduGeyser.
 This usually has something to do on your host's end. Most commonly, it's because they do not open up ports over the UDP protocol, which carries all Bedrock and Education player traffic, opposed to Minecraft: Java Edition using TCP.
-EduGeyser also uses the Bedrock port over TCP, for HTTP signaling, so the port must be open over both.
+EduGeyser also uses the Bedrock port over TCP for HTTP signaling, so the port must be open for both protocols.
 One way to get around this (if you're using an online host) is to shut down your server, and when asking for a server jar, select Nukkit, or any other Bedrock edition server software (you won't actually be switching to Nukkit). Afterward, open up your FTP file manager and find the Nukkit jar. Then, replace this jar with the server software you're using. Upon starting up the server, it should open up ports over UDP whilst still allowing you to use the server jar you desire.
 
 **PLEASE NOTE:** If your server automatically redownloads jars upon startup, such as with an autoupdate system, this workaround will not work. Please contact your host if this does not work for you as there is nothing we can do.
 
 # Stuck on "Locating Server" with no errors
 
-You may need to update your Java version: EduGeyser and EduFloodgate need Java 25 or newer. If so, update at [Adoptium.net](https://adoptium.net/).
+You may need to update your Java version, as EduGeyser and EduFloodgate require Java 25 or newer. You can download an update at [Adoptium.net](https://adoptium.net/).
 
-The `mtu` option of older versions is gone: it was for RakNet, which EduGeyser does not serve. To see what a connection attempt does, enable `advanced.bedrock.nethernet-debug` in the EduGeyser config, and run `geyser nethernet diagnostics` in the server console.
+The `mtu` option from older versions has been removed because it was only for RakNet, which EduGeyser does not serve. To inspect what happens during a connection attempt, enable `advanced.bedrock.nethernet-debug` in your EduGeyser config and run `geyser nethernet diagnostics` in the server console.
 
 # Login Failed
 
-***If you are using EduGeyser-Standalone:*** make sure that `java.address` and `java.port` in your EduGeyser config point to your Java server. The plugin versions connect to the server they run on and have no such setting.
+***If you are using EduGeyser-Standalone:*** make sure `java.address` and `java.port` in your EduGeyser config point to your Java server. The plugin versions connect to the server they run on and do not have these settings.
 
 ### Cannot reply to EncryptionRequestPacket without profile and access token {/* #cannot-reply-to-encryptionrequestpacket-without-profile-and-access-token */}
 

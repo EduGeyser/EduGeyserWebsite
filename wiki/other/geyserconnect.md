@@ -9,11 +9,11 @@ crowdin_page_id: 2cb4e25c-82d5-48a2-b0b5-92239e82e845
 GeyserConnect is a extension for Geyser that allows you to join multiple servers using a single GeyserMC proxy.
 
 :::note
-GeyserConnect is a GeyserMC project made for Geyser. EduGeyser keeps Geyser's API, so it loads extensions made for Geyser. Whether every feature of GeyserConnect works with EduGeyser has not been verified.
+GeyserConnect is a GeyserMC project built for Geyser. Because EduGeyser keeps Geyser's API, it loads extensions made for Geyser, but it has not been verified whether every feature of GeyserConnect works with EduGeyser.
 :::
 
 ## Setup {/* #setup */}
-(For GeyserConnect to work you need an open port, by default it's `19132`, on both TCP and UDP).
+(For GeyserConnect to work, you need an open port on both TCP and UDP; the default is `19132`.)
 1. Download the latest EduGeyser build from the [downloads page](/download)
 2. Download the latest build from [here](https://geysermc.org/download/?project=other-projects&geyserconnect=expanded)
 3. Extract the downloaded ZIP file, and put the extracted JAR file into the `extensions` folder in your EduGeyser standalone installation.

@@ -16,10 +16,10 @@ If you are using a Minecraft server hosting provider (e.g. Aternos, or Nodecraft
 
 :::info[Ports that need to be opened]
 
-The EduGeyser port (by default 19132) has to be open for **both TCP and UDP**: players find the server over TCP (signaling) and play on it over UDP.
-If you set `webrtc-port` or `port` under `signaling` in the `bedrock` section of the config, open those ports instead: the `webrtc-port` for UDP, and the signaling `port` for TCP.
-In the `nxs` signaling mode, EduGeyser does not use the TCP port, so only UDP is needed. Education players cannot join through the default signaling service, [Warden](https://warden.cloud), so they can then only join with a connection ID or a join code.
-For the [automatic HTTPS certificate](/wiki/geyser/nethernet-https), TCP port 80 or 443 also has to reach this machine. This is optional: without it, players see a trust prompt on their first join.
+The EduGeyser port (19132 by default) must be open for **both TCP and UDP**: players find the server over TCP (signaling) and play on it over UDP.
+If you configured a separate `webrtc-port` or `signaling` `port` under the `bedrock` section of the config, open those instead (`webrtc-port` for UDP and the signaling `port` for TCP).
+In `nxs` signaling mode, EduGeyser does not use the TCP port, so only UDP is needed. However, Education players cannot join through the default signaling service ([Warden](https://warden.cloud)), leaving them limited to joining with a connection ID or join code.
+For the [automatic HTTPS certificate](/wiki/geyser/nethernet-https), TCP port 80 or 443 must also be reachable on this machine. This is optional; without it, players simply see a trust prompt on their first join.
 
 :::
 
@@ -103,7 +103,7 @@ See [here](https://pterodactyl.io/community/games/minecraft.html#allocations-in-
 
 ![Pterodactyl panel, Network section](/img/wiki/port-forwarding/pterodactyl-1.png)
 
-GeyserMC's [Geyser eggs for Pterodactyl](https://github.com/GeyserMC/pterodactyl-stuff) download standard Geyser, not EduGeyser, so do not use them to install EduGeyser.
+Do not use GeyserMC's [Geyser eggs for Pterodactyl](https://github.com/GeyserMC/pterodactyl-stuff) to install EduGeyser, as they download standard Geyser instead.
 
 :::caution
 

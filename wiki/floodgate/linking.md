@@ -10,9 +10,9 @@ crowdin_page_id: 34a0347b-bc2a-4239-a663-1a831e503ad6
 
 Instructions and information about how to link can also be found here: [https://link.geysermc.org/](https://link.geysermc.org/)
 
-Global Linking is a service of GeyserMC, which EduFloodgate uses in the same way as Floodgate does. Before GeyserMC introduced Global Linking, you always had to link your Java and Bedrock account on every individual server you visited (that has Floodgate). Global Linking is here to fix that problem. Link once, join everywhere.  
+Global Linking is a GeyserMC service that EduFloodgate uses in the same way Floodgate does. Before GeyserMC introduced Global Linking, you always had to link your Java and Bedrock account on every individual server you visited (that has Floodgate). Global Linking is here to fix that problem. Link once, join everywhere.  
 
-Global Linking is for Bedrock players only. Education players do not sign in with an Xbox account, so EduFloodgate never looks them up in Global Linking.
+Global Linking is for Bedrock players only. Because Education players do not sign in with an Xbox account, EduFloodgate never checks Global Linking for them.
 
 Keep in mind: While having your accounts linked, you will use the Java account's location, inventory data, and achievements etc. regardless of which platform you sign in from (therefore, "synchronising" the player data). The player data from the Bedrock account will not be accessible until you unlink again. As a result, you should transfer everything (ender chest contents, items, armor) to the Java account before linking to not "lose" your Bedrock progress. If you forgot to do this, you can unlink, transfer everything over, and link again.
 
