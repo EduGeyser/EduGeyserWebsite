@@ -1,9 +1,9 @@
 {
     "bedrock": {
-        "supported": "26.30-26.63",
+        "supported": "26.30-26.66",
         "latest": {
             "id": 2225,
-            "name": "26.63"
+            "name": "26.66"
         }
     },
     "education": {
