@@ -8,6 +8,8 @@ import HeroImage from '@site/static/img/site/geyser.webp';
 
 import styles from './index.module.scss';
 import Translate from '@docusaurus/Translate';
+import Admonition from '@theme/Admonition';
+import Link from '@docusaurus/Link';
 import { HomepageFeature } from '../components/HomepageFeature';
 
 function HomepageHeader() {
@@ -39,6 +41,12 @@ export default function Home(): JSX.Element {
 
             <main>
                 <div className={clsx(styles.features, "container")}>
+                    <Admonition type="warning" title="EduGeyser is an independent fork">
+                        EduGeyser is a fork of Geyser. It isn't affiliated with Microsoft or with the GeyserMC project.
+                        Please don't ask GeyserMC for help with EduGeyser, because they can't help you.
+                        Ask on the <Link to="https://edugeyser.org/discord">EduGeyser Discord</Link> instead.
+                    </Admonition>
+
                     <HomepageFeature
                         title="What is EduGeyser?"
                         image={Crossplatform2Img}
