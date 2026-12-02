@@ -48,7 +48,9 @@ Unless you provide your own certificate, EduGeyser manages one for you:
 Because the automatic certificate is issued for your IP address rather than a domain, players who add the server using a **domain name** will still see the prompt.
 To remove it for them, use your own certificate for that domain as described below.
 
-There is no config option to disable the automatic certificate. EduGeyser stops managing one when you provide your own certificate.
+There's no config option to disable the automatic certificate, because it's purely additive. Plain HTTP stays enabled alongside it.
+If EduGeyser can't obtain a certificate, it handles that for you by retrying in the background while players keep joining over plain HTTP.
+EduGeyser stops managing one when you provide your own certificate.
 
 ## What you need for your own certificate {/* #what-you-need */}
 
