@@ -389,7 +389,19 @@ const config: Config = {
     } satisfies Preset.ThemeConfig,
 
     future: {
-        faster: true,
+        faster: {
+            swcJsLoader: true,
+            swcJsMinimizer: true,
+            // The SWC HTML minifier drops optional </p> tags. docusaurus-og then rewrites each page
+            // with a parser that doesn't know they are optional and nests the next list or quote inside the paragraph.
+            swcHtmlMinimizer: false,
+            lightningCssMinimizer: true,
+            mdxCrossCompilerCache: true,
+            rspackBundler: true,
+            rspackPersistentCache: true,
+            ssgWorkerThreads: true,
+            gitEagerVcs: true,
+        },
         v4: true,
     },
 };
